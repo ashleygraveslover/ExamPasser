@@ -31,7 +31,7 @@ ExamPasser робить скриншот поточної вкладки вру�
 
 ## Встановлення у Chrome або Opera GX
 
-Готові архіви можна завантажити зі сторінки [Releases](https://github.com/AGraves2347/ExamPasser/releases):
+Готові архіви можна завантажити зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases):
 
 - `ExamPasser-Chrome.zip` — для Chrome;
 - `ExamPasser-Opera.zip` — для Opera GX.
@@ -49,7 +49,7 @@ ExamPasser робить скриншот поточної вкладки вру�
 
 ## Встановлення у Firefox або Zen Browser
 
-Завантаж `File for quick download FireFox.xpi` зі сторінки [Releases](https://github.com/AGraves2347/ExamPasser/releases). Файл уже підписаний Mozilla і встановлюється без повторної перевірки. `ExamPasser-Firefox.zip` призначений для розроблення.
+Завантаж `File for quick download FireFox.xpi` зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases). Файл уже підписаний Mozilla і встановлюється без повторної перевірки. `ExamPasser-Firefox.zip` призначений для розроблення.
 
 1. Відкрий `about:addons`.
 2. Натисни шестерню → **Install Add-on From File**.
@@ -60,9 +60,27 @@ ExamPasser робить скриншот поточної вкладки вру�
 - Стандартна команда: `Alt+Q`.
 - Альтернативна команда: `Alt+Shift+Q`.
 - Видалення розширення: `Alt+Shift+K` без додаткового підтвердження.
-- Власну гарячу клавішу можна налаштувати в меню розширення або браузері.
+- У Chrome і Opera гарячу клавішу можна застосувати прямо в меню розширення; сторінка `chrome://extensions/shortcuts` теж підходить.
+- Firefox і Zen не дозволяють розширенню змінювати клавіші самостійно, тому комбінація задається в `about:addons` → меню шестірні → **Керування сполученнями клавіш**.
 - Ручний режим запускає аналіз за гарячою клавішею.
 - Автоматичний режим запускає аналіз через вибраний інтервал.
+
+## Структура проєкту
+
+- `manifest.json` — основний manifest для Chrome.
+- `manifest.chrome.json` — manifest для Chrome.
+- `manifest.opera.json` — manifest для Opera/Opera GX.
+- `manifest.firefox.json` — manifest для Firefox/Zen Browser.
+- `background.js` — фонова логіка, скриншоти, розклад і запити до Gemini.
+- `content.js` — ізольований оверлей відповіді.
+- `popup.html` — інтерфейс налаштувань.
+- `popup.js` — логіка налаштувань, локалізація та збереження даних.
+- `icon.svg` і `icon-*.png` — іконки розширення.
+- `ExamPasser-Firefox-signed.xpi` — підписаний пакет Firefox для швидкого встановлення.
+
+## Історія змін
+
+Див. [CHANGELOG.md](CHANGELOG.md).
 
 ## Приватність
 
