@@ -25,7 +25,7 @@ ExamPasser робить скриншот поточної вкладки вру�
 2. Увійди у Google-акаунт.
 3. Натисни **Create API key**.
 4. Скопіюй ключ і встав його в ExamPasser.
-5. Натисни **Зберегти налаштування**.
+5. Налаштування зберігаються автоматично.
 
 Не публікуй і не передавай API-ключ. Кожен користувач має використовувати власний ключ.
 
@@ -33,8 +33,8 @@ ExamPasser робить скриншот поточної вкладки вру�
 
 Готові архіви можна завантажити зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases):
 
-- `ExamPasser-Chrome.zip` — для Chrome;
-- `ExamPasser-Opera.zip` — для Opera GX.
+- `ExamPasser-chrome.zip` — для Chrome;
+- `ExamPasser-opera.zip` — для Opera GX.
 
 Для встановлення розпакованої версії:
 
@@ -49,11 +49,11 @@ ExamPasser робить скриншот поточної вкладки вру�
 
 ## Встановлення у Firefox або Zen Browser
 
-Завантаж `File for quick download FireFox.xpi` зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases). Файл уже підписаний Mozilla і встановлюється без повторної перевірки. `ExamPasser-Firefox.zip` призначений для розроблення.
+Завантаж `FireFox_signed.xpi` зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases). Файл уже підписаний Mozilla і встановлюється без повторної перевірки. `ExamPasser-firefox.zip` містить файли розширення для тимчасового встановлення або розроблення.
 
 1. Відкрий `about:addons`.
 2. Натисни шестерню → **Install Add-on From File**.
-3. Вибери `File for quick download FireFox.xpi`.
+3. Вибери `FireFox_signed.xpi`.
 
 ## Керування
 
@@ -67,7 +67,6 @@ ExamPasser робить скриншот поточної вкладки вру�
 
 ## Структура проєкту
 
-- `manifest.json` — основний manifest для Chrome.
 - `manifest.chrome.json` — manifest для Chrome.
 - `manifest.opera.json` — manifest для Opera/Opera GX.
 - `manifest.firefox.json` — manifest для Firefox/Zen Browser.
@@ -76,7 +75,7 @@ ExamPasser робить скриншот поточної вкладки вру�
 - `popup.html` — інтерфейс налаштувань.
 - `popup.js` — логіка налаштувань, локалізація та збереження даних.
 - `icon.svg` і `icon-*.png` — іконки розширення.
-- `ExamPasser-Firefox-signed.xpi` — підписаний пакет Firefox для швидкого встановлення.
+- `FireFox_signed.xpi` — підписаний пакет Firefox для швидкого встановлення.
 
 ## Історія змін
 

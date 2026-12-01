@@ -25,7 +25,7 @@ ExamPasser captures the current tab manually or on a schedule, sends the screens
 2. Sign in with your Google account.
 3. Click **Create API key**.
 4. Copy the key and paste it into ExamPasser.
-5. Click **Save settings**.
+5. Settings are saved automatically.
 
 Never publish or share your API key. Each user should use their own key.
 
@@ -33,8 +33,8 @@ Never publish or share your API key. Each user should use their own key.
 
 For a ready-made package, open the [Releases](https://github.com/ashleygraveslover/ExamPasser/releases) page and download:
 
-- `ExamPasser-Chrome.zip` for Chrome;
-- `ExamPasser-Opera.zip` for Opera GX.
+- `ExamPasser-chrome.zip` for Chrome;
+- `ExamPasser-opera.zip` for Opera GX.
 
 To install an unpacked version:
 
@@ -49,10 +49,10 @@ Keep the selected folder in place because the browser loads the extension direct
 
 ## Install on Firefox or Zen Browser
 
-For a ready-made package, download `FireFox_signed.xpi` from the [Releases](https://github.com/ashleygraveslover/ExamPasser/releases) page. This file is already signed by Mozilla and can be installed directly in Firefox or Zen Browser.
+For a ready-made package, download `FireFox_signed.xpi` from the [Releases](https://github.com/ashleygraveslover/ExamPasser/releases) page. This file is already signed by Mozilla and can be installed directly in Firefox or Zen Browser. The `ExamPasser-firefox.zip` archive contains the extension files at the archive root for temporary installation or development.
 1. Open `about:addons`.
 2. Select the gear menu → **Install Add-on From File**.
-3. Choose `File for quick download FireFox.xpi`.
+3. Choose `FireFox_signed.xpi`.
 
 ## Controls
 
@@ -70,7 +70,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the project history.
 
 ## Project structure
 
-- `manifest.json` — Chrome manifest.
+- `manifest.chrome.json` — Chrome manifest.
 - `manifest.opera.json` — Opera manifest.
 - `manifest.firefox.json` — Firefox/Zen Browser manifest.
 - `background.js` — background logic, screenshots, scheduling, and Gemini requests.

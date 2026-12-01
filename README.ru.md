@@ -25,7 +25,7 @@ ExamPasser делает скриншот текущей вкладки вруч�
 2. Войди в Google-аккаунт.
 3. Нажми **Create API key**.
 4. Скопируй ключ и вставь его в ExamPasser.
-5. Нажми **Сохранить настройки**.
+5. Настройки сохраняются автоматически.
 
 Не публикуй и не передавай API-ключ. Каждый пользователь должен использовать собственный ключ.
 
@@ -33,8 +33,8 @@ ExamPasser делает скриншот текущей вкладки вруч�
 
 Готовые архивы можно скачать на странице [Releases](https://github.com/ashleygraveslover/ExamPasser/releases):
 
-- `ExamPasser-Chrome.zip` — для Chrome;
-- `ExamPasser-Opera.zip` — для Opera GX.
+- `ExamPasser-chrome.zip` — для Chrome;
+- `ExamPasser-opera.zip` — для Opera GX.
 
 Для установки распакованной версии:
 
@@ -49,11 +49,11 @@ ExamPasser делает скриншот текущей вкладки вруч�
 
 ## Установка в Firefox или Zen Browser
 
-Скачай `File for quick download FireFox.xpi` со страницы [Releases](https://github.com/ashleygraveslover/ExamPasser/releases). Файл уже подписан Mozilla и устанавливается без повторной проверки. `ExamPasser-Firefox.zip` предназначен для разработки.
+Скачай `FireFox_signed.xpi` со страницы [Releases](https://github.com/ashleygraveslover/ExamPasser/releases). Файл уже подписан Mozilla и устанавливается без повторной проверки. `ExamPasser-firefox.zip` содержит файлы расширения для временной установки или разработки.
 
 1. Открой `about:addons`.
 2. Нажми шестерёнку → **Install Add-on From File**.
-3. Выбери `File for quick download FireFox.xpi`.
+3. Выбери `FireFox_signed.xpi`.
 
 ## Управление
 
@@ -67,7 +67,6 @@ ExamPasser делает скриншот текущей вкладки вруч�
 
 ## Структура проекта
 
-- `manifest.json` — основной manifest для Chrome.
 - `manifest.chrome.json` — manifest для Chrome.
 - `manifest.opera.json` — manifest для Opera/Opera GX.
 - `manifest.firefox.json` — manifest для Firefox/Zen Browser.
@@ -76,7 +75,7 @@ ExamPasser делает скриншот текущей вкладки вруч�
 - `popup.html` — интерфейс настроек.
 - `popup.js` — логика настроек, локализация и сохранение данных.
 - `icon.svg` и `icon-*.png` — иконки расширения.
-- `ExamPasser-Firefox-signed.xpi` — подписанный пакет Firefox для быстрой установки.
+- `FireFox_signed.xpi` — подписанный пакет Firefox для быстрой установки.
 
 ## История изменений
 

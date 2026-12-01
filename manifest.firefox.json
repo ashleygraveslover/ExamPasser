@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "ExamPasser Experiments",
-  "version": "1.0.4",
+  "name": "ExamPasser",
+  "version": "1.0.4.1",
   "description": "Analyze the visible area of the current tab with Gemini.",
   "permissions": ["activeTab", "storage", "scripting", "alarms"],
   "host_permissions": ["<all_urls>", "https://generativelanguage.googleapis.com/*"],
@@ -14,7 +14,7 @@
     }
   },
   "action": {
-    "default_title": "ExamPasser Experiments",
+    "default_title": "ExamPasser",
     "default_icon": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png" },
     "default_popup": "popup.html"
   },

@@ -37,7 +37,7 @@ jobs:
               zip -qr "../ExamPasser-${browser}.zip" .
             )
           done
-          cp ExamPasser-Firefox-signed.xpi dist/ExamPasser-Firefox-signed.xpi
+          cp FireFox_signed.xpi dist/FireFox_signed.xpi
 
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
@@ -45,7 +45,7 @@ jobs:
           name: ExamPasser-browser-packages
           path: |
             dist/*.zip
-            dist/ExamPasser-Firefox-signed.xpi
+            dist/FireFox_signed.xpi
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''
@@ -57,4 +57,4 @@ jobs:
           overwrite_files: true
           files: |
             dist/*.zip
-            dist/ExamPasser-Firefox-signed.xpi
+            dist/FireFox_signed.xpi
