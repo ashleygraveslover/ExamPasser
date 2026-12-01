@@ -24,11 +24,25 @@
     .guide-toggle { width: 29px; height: 29px; flex: 0 0 29px; display: grid; place-items: center; margin: 0 0 0 auto; padding: 0; color: #aaa6c0; background: #191927; border: 1px solid #35344c; border-radius: 8px; box-shadow: none; transition: color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease; }
     .guide-toggle:hover, .guide-toggle[aria-expanded="true"] { color: #fff; border-color: #7968ff; background: #24213e; transform: translateY(-1px); }
     .guide-toggle svg { width: 16px; height: 16px; }
-    .language-select { width: auto; min-width: 86px; margin-left: 0; padding: 6px 7px; font-size: 10px; transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease, transform .2s ease; }
-    .language-select:hover { border-color: #7968ff; background-color: #171629; transform: translateY(-1px); }
-    .language-select:focus-visible { transform: translateY(-1px) scale(1.015); }
-    .language-select:focus:not(:focus-visible) { border-color: #35344c; box-shadow: none; transform: none; }
-    .language-select.language-changed { animation: language-change .42s ease; }
+    .language-picker { position: relative; flex: 0 0 86px; margin-left: 0; }
+    .language-select { display: none; }
+    .language-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 0; padding: 6px 7px; color: #f4f2ff; background: #11111b; border: 1px solid #35344c; border-radius: 8px; box-shadow: none; font-size: 10px; font-weight: 500; transition: border-color .2s ease, background-color .2s ease, transform .2s ease; }
+    .language-toggle:hover, .language-toggle[aria-expanded="true"] { border-color: #7968ff; background: #171629; transform: translateY(-1px); }
+    .language-toggle.language-changed { animation: language-change .42s ease; }
+    .language-toggle > span:last-child { transition: transform .2s ease; }
+    .language-toggle[aria-expanded="true"] > span:last-child { transform: rotate(180deg); }
+    .language-menu { position: absolute; z-index: 50; top: calc(100% + 4px); right: 0; left: 0; padding: 3px; border: 1px solid #35344c; border-radius: 8px; background: #11111b; box-shadow: 0 10px 24px #0008; }
+    .language-menu[hidden] { display: none; }
+    .language-option { display: flex; align-items: center; justify-content: flex-start; gap: 7px; width: 100%; margin: 0; padding: 6px 7px; border: 0; border-radius: 5px; color: #f4f2ff; background: transparent; box-shadow: none; text-align: left; font-size: 10px; font-weight: 500; }
+    .language-option:hover, .language-option[aria-selected="true"] { background: #2b2a3d; }
+    .language-option:active { background: #393653; box-shadow: none; }
+    .language-flag { position: relative; display: inline-block; flex: 0 0 14px; width: 14px; height: 10px; overflow: hidden; border-radius: 2px; box-shadow: 0 0 0 1px #ffffff24; }
+    .language-flag-uk { background: linear-gradient(#1683df 0 50%, #ffd700 50%); }
+    .language-flag-ru { background: linear-gradient(#fff 0 33.33%, #2878d0 33.33% 66.66%, #e34242 66.66%); }
+    .language-flag-en { background: #17468d; }
+    .language-flag-en::before, .language-flag-en::after { position: absolute; content: ""; }
+    .language-flag-en::before { inset: 0; background: linear-gradient(90deg, transparent 35%, #fff 35% 65%, transparent 65%), linear-gradient(transparent 27%, #fff 27% 73%, transparent 73%), linear-gradient(31deg, transparent 40%, #fff 40% 47%, #d9273e 47% 53%, #fff 53% 60%, transparent 60%), linear-gradient(149deg, transparent 40%, #fff 40% 47%, #d9273e 47% 53%, #fff 53% 60%, transparent 60%); }
+    .language-flag-en::after { inset: 0; background: linear-gradient(90deg, transparent 45%, #d9273e 45% 55%, transparent 55%), linear-gradient(transparent 42%, #d9273e 42% 58%, transparent 58%); }
     @keyframes language-change { 0% { transform: scale(1); } 45% { transform: scale(1.06); box-shadow: 0 0 0 3px #7968ff33, 0 0 16px #7968ff44; } 100% { transform: scale(1); } }
     .section { margin-top: 13px; padding: 11px; border: 1px solid #2b2a3d; border-radius: 13px; background: #191927; }
     .guide-panel { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; transition: grid-template-rows .34s cubic-bezier(.22, .75, .25, 1), opacity .24s ease, margin .34s cubic-bezier(.22, .75, .25, 1); }
@@ -167,9 +181,9 @@
     button.select-toggle:active { color: #f4f2ff; background: #11111b; border-color: #7968ff; box-shadow: none; }
     button.select-option:active { color: #f4f2ff; background: #393653; border-color: #7968ff; box-shadow: none; }
     button.instruction-toggle:active { color: #fff; background: #2b2a3d; border-color: #7968ff; box-shadow: none; }
-    .instruction-content { display: grid; grid-template-rows: 1fr; margin-top: 0; opacity: 1; transform: translateY(0); transition: grid-template-rows .4s cubic-bezier(.22, .8, .25, 1), margin-top .4s cubic-bezier(.22, .8, .25, 1), opacity .25s ease, transform .4s cubic-bezier(.22, .8, .25, 1); will-change: grid-template-rows, opacity, transform; }
-    .instruction-content-inner { min-height: 0; overflow: hidden; }
-    .instruction-content.collapsed { grid-template-rows: 0fr; margin-top: -6px; opacity: 0; pointer-events: none; transform: translateY(-7px); }
+    .instruction-content { max-height: 2000px; overflow: hidden; margin-top: 0; opacity: 1; transform: translateY(0); transition: max-height .4s cubic-bezier(.22, .8, .25, 1), margin-top .4s cubic-bezier(.22, .8, .25, 1), opacity .25s ease, transform .4s cubic-bezier(.22, .8, .25, 1); will-change: max-height, opacity, transform; }
+    .instruction-content-inner { overflow: visible; }
+    .instruction-content.collapsed { max-height: 0; margin-top: -6px; opacity: 0; pointer-events: none; transform: translateY(-7px); }
     .instruction-label-row label.label-animate { animation: instruction-label-swap .3s ease; }
     @keyframes instruction-label-swap { 0% { opacity: .35; transform: translateY(3px); } 100% { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { .instruction-content { transition: none; } .instruction-toggle.feedback-show, .instruction-toggle.feedback-hide { animation: none; } }
@@ -204,11 +218,19 @@
     <button id="guide-toggle" class="guide-toggle" type="button" aria-expanded="false" aria-controls="guide-panel" data-i18n-title="guideToggle" title="Інструкція" aria-label="Інструкція">
       <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 4.5h9M6.5 9.5h9M6.5 14.5h9M3.5 4.5h.01M3.5 9.5h.01M3.5 14.5h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
     </button>
-    <select id="language" class="language-select" aria-label="Мова">
-      <option value="uk">🇺🇦 UA</option>
-      <option value="ru">🇷🇺 RU</option>
-      <option value="en">🇬🇧 EN</option>
-    </select>
+    <div class="language-picker" id="language-picker">
+      <select id="language" class="language-select" aria-label="Мова" tabindex="-1" aria-hidden="true">
+        <option value="uk">UA</option><option value="ru">RU</option><option value="en">EN</option>
+      </select>
+      <button id="language-toggle" class="language-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Мова">
+        <span class="language-current"><span class="language-flag language-flag-uk" aria-hidden="true"></span><span>UA</span></span><span aria-hidden="true">⌄</span>
+      </button>
+      <div id="language-menu" class="language-menu" role="listbox" aria-label="Мова" hidden>
+        <button class="language-option" type="button" role="option" data-value="uk" aria-selected="true"><span class="language-flag language-flag-uk" aria-hidden="true"></span><span>UA</span></button>
+        <button class="language-option" type="button" role="option" data-value="ru" aria-selected="false"><span class="language-flag language-flag-ru" aria-hidden="true"></span><span>RU</span></button>
+        <button class="language-option" type="button" role="option" data-value="en" aria-selected="false"><span class="language-flag language-flag-en" aria-hidden="true"></span><span>EN</span></button>
+      </div>
+    </div>
   </header>
   <div id="guide-panel" class="guide-panel" hidden>
     <div class="guide-panel-inner" role="region" aria-labelledby="guide-heading">
@@ -237,7 +259,7 @@
       <div class="api-warning" data-i18n="apiHelpWarning">Не передавайте API-ключ іншим і не публікуйте його в інтернеті.</div>
     </div>
     <div class="instruction-label-row">
-      <label id="system-instruction-label" for="system-instruction" aria-expanded="false"><span id="easter-letter" class="easter-letter" role="button" tabindex="0" aria-label="Пасхалка">С</span><span id="system-instruction-label-text">истемна інструкція</span></label>
+      <label id="system-instruction-label" for="system-instruction" aria-expanded="true"><span id="easter-letter" class="easter-letter" role="button" tabindex="0" aria-label="Пасхалка">С</span><span id="system-instruction-label-text">истемна інструкція</span></label>
       <button id="toggle-instruction" class="instruction-toggle" type="button" aria-expanded="true">Сховати</button>
       <button id="snowflake-trigger" class="snowflake-trigger" type="button" hidden aria-label="Відкрити режим зимового вайбу" title="Відкрити режим зимового вайбу">❄</button>
     </div>

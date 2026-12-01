@@ -19,6 +19,9 @@ Object.assign(TRANSLATIONS.ru, { tagline: "Самые быстрые ответ�
 Object.assign(TRANSLATIONS.en, { tagline: "The fastest answers — honestly!!!)" });
 Object.assign(TRANSLATIONS.ru, { apiHelpTitle: "Где получить API-ключ?" });
 Object.assign(TRANSLATIONS.en, { apiHelpTitle: "Where to get an API key?" });
+Object.assign(TRANSLATIONS.uk, { guideToggle: "Інструкція", guideTitle: "Як працює ExamPasser", guideFlow: "Розширення захоплює вибрану область або видиму вкладку, надсилає зображення налаштованій моделі ШІ та показує відповідь у вибраному кутку.", guideBang: "«!» означає, що зображення не розпізнано як тест або на ньому немає тестового запитання.", guideQuestion: "«?» означає, що не вдалося отримати придатну відповідь. Перевірте ключ, з’єднання або ліміт моделі. Часто достатньо просто повторити запит." });
+Object.assign(TRANSLATIONS.ru, { guideToggle: "Инструкция", guideTitle: "Как работает ExamPasser", guideFlow: "Расширение захватывает выбранную область или видимую вкладку, отправляет изображение настроенной модели ИИ и показывает ответ в выбранном углу.", guideBang: "«!» означает, что изображение не распознано как тест или на нём нет тестового вопроса.", guideQuestion: "«?» означает, что не удалось получить подходящий ответ. Проверьте ключ, соединение или лимит модели. Часто достаточно просто повторить запрос." });
+Object.assign(TRANSLATIONS.en, { guideToggle: "Instructions", guideTitle: "How ExamPasser works", guideFlow: "The extension captures the selected area or visible tab, sends the image to the configured AI model, and shows the answer in the selected corner.", guideBang: "“!” means the image was not recognized as a test or contains no test question.", guideQuestion: "“?” means a usable answer could not be retrieved. Check your key, connection, or model limit. Often, simply retrying is enough." });
 Object.assign(TRANSLATIONS.uk, { precisionMode: "Точність аналізу", fastPrecision: "Швидкий режим", precisionPrecision: "Точний режим" });
 Object.assign(TRANSLATIONS.ru, { precisionMode: "Точность анализа", fastPrecision: "Быстрый режим", precisionPrecision: "Точный режим" });
 Object.assign(TRANSLATIONS.en, { precisionMode: "Analysis accuracy", fastPrecision: "Fast mode", precisionPrecision: "Precision mode" });
@@ -56,6 +59,8 @@ const apiKeyInput = document.getElementById("api-key");
 const hideApiKeyInput = document.getElementById("hide-api-key");
 const apiHelpToggle = document.getElementById("api-help-toggle");
 const apiHelpContent = document.getElementById("api-help-content");
+const guideToggle = document.getElementById("guide-toggle");
+const guidePanel = document.getElementById("guide-panel");
 const instructionInput = document.getElementById("system-instruction");
 const instructionContent = document.getElementById("instruction-content");
 const restoreDefaultInstructionButton = document.getElementById("restore-default-instruction");
@@ -96,6 +101,9 @@ const selfUninstallEnabledInput = document.getElementById("self-uninstall-enable
 const uninstallShortcutInput = document.getElementById("uninstall-shortcut");
 const applyUninstallShortcutButton = document.getElementById("apply-uninstall-shortcut");
 const languageInput = document.getElementById("language");
+const languageToggle = document.getElementById("language-toggle");
+const languageMenu = document.getElementById("language-menu");
+const languageOptions = [...document.querySelectorAll(".language-option")];
 const status = document.getElementById("status");
 const systemInstructionLabel = document.getElementById("system-instruction-label");
 const systemInstructionLabelText = document.getElementById("system-instruction-label-text");
@@ -129,13 +137,41 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
 languageInput.addEventListener("change", async () => {
   const language = languageInput.value === "en" ? "en" : languageInput.value === "ru" ? "ru" : DEFAULT_LANGUAGE;
   applyLanguage(language);
-  languageInput.classList.remove("language-changed");
-  void languageInput.offsetWidth;
-  languageInput.classList.add("language-changed");
-  setTimeout(() => languageInput.classList.remove("language-changed"), 500);
-  languageInput.blur();
+  languageToggle.classList.remove("language-changed");
+  void languageToggle.offsetWidth;
+  languageToggle.classList.add("language-changed");
+  setTimeout(() => languageToggle.classList.remove("language-changed"), 500);
+  languageToggle.blur();
   await loadRequestUsage();
   await chrome.storage.local.set({ language });
+});
+
+languageToggle.addEventListener("click", () => {
+  const expanded = languageToggle.getAttribute("aria-expanded") === "true";
+  languageToggle.setAttribute("aria-expanded", String(!expanded));
+  languageMenu.hidden = expanded;
+});
+
+languageOptions.forEach((option) => option.addEventListener("click", () => {
+  languageInput.value = option.dataset.value;
+  languageMenu.hidden = true;
+  languageToggle.setAttribute("aria-expanded", "false");
+  languageInput.dispatchEvent(new Event("change", { bubbles: true }));
+}));
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("#language-picker")) {
+    languageMenu.hidden = true;
+    languageToggle.setAttribute("aria-expanded", "false");
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && languageToggle.getAttribute("aria-expanded") === "true") {
+    languageMenu.hidden = true;
+    languageToggle.setAttribute("aria-expanded", "false");
+    languageToggle.focus();
+  }
 });
 
 hideApiKeyInput.addEventListener("change", async () => {
@@ -144,6 +180,20 @@ hideApiKeyInput.addEventListener("change", async () => {
 });
 
 apiKeyInput.addEventListener("input", scheduleSettingsSave);
+
+guideToggle.addEventListener("click", () => {
+  const expanded = guideToggle.getAttribute("aria-expanded") === "true";
+  guideToggle.setAttribute("aria-expanded", String(!expanded));
+  if (expanded) {
+    guidePanel.classList.remove("open");
+    setTimeout(() => {
+      if (guideToggle.getAttribute("aria-expanded") !== "true") guidePanel.hidden = true;
+    }, 360);
+  } else {
+    guidePanel.hidden = false;
+    requestAnimationFrame(() => guidePanel.classList.add("open"));
+  }
+});
 
 apiHelpToggle.addEventListener("click", () => {
   const expanded = apiHelpToggle.getAttribute("aria-expanded") === "true";
@@ -187,10 +237,10 @@ document.addEventListener("click", (event) => {
 toggleInstructionButton.addEventListener("click", () => {
   const willCollapse = !instructionCollapsed;
   setInstructionCollapsed(willCollapse);
-  toggleInstructionButton.classList.remove("flash-show", "flash-hide");
+  toggleInstructionButton.classList.remove("feedback-show", "feedback-hide");
   void toggleInstructionButton.offsetWidth;
-  toggleInstructionButton.classList.add(willCollapse ? "flash-hide" : "flash-show");
-  setTimeout(() => toggleInstructionButton.classList.remove("flash-show", "flash-hide"), 600);
+  toggleInstructionButton.classList.add(willCollapse ? "feedback-hide" : "feedback-show");
+  setTimeout(() => toggleInstructionButton.classList.remove("feedback-show", "feedback-hide"), 600);
   void chrome.storage.local.set({ systemInstructionCollapsed: instructionCollapsed });
 });
 restoreDefaultInstructionButton.addEventListener("click", () => {
@@ -378,8 +428,10 @@ async function loadShortcut() {
 function applyLanguage(language) {
   const selectedLanguage = TRANSLATIONS[language] ? language : DEFAULT_LANGUAGE;
   languageInput.value = selectedLanguage; document.documentElement.lang = selectedLanguage;
+  updateLanguagePicker(selectedLanguage);
   document.querySelectorAll("[data-i18n]").forEach((element) => { const value = TRANSLATIONS[selectedLanguage][element.dataset.i18n]; if (value) element.textContent = value; });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => { const value = TRANSLATIONS[selectedLanguage][element.dataset.i18nPlaceholder]; if (value) element.placeholder = value; });
+  document.querySelectorAll("[data-i18n-title]").forEach((element) => { const value = TRANSLATIONS[selectedLanguage][element.dataset.i18nTitle]; if (value) { element.title = value; element.setAttribute("aria-label", value); } });
   snowflakeTrigger.title = TRANSLATIONS[selectedLanguage].snowflakeHint;
   snowflakeTrigger.setAttribute("aria-label", TRANSLATIONS[selectedLanguage].snowflakeHint);
   updateInstructionLabelText();
@@ -387,6 +439,18 @@ function applyLanguage(language) {
   updateCaptureScopePicker();
   renderShortcutNote();
   setRandomAnswerLetter();
+}
+
+function updateLanguagePicker(language) {
+  const languageLabels = { uk: "UA", ru: "RU", en: "EN" };
+  const current = languageToggle.querySelector(".language-current");
+  const currentFlag = current.querySelector(".language-flag");
+  currentFlag.className = `language-flag language-flag-${language}`;
+  current.lastElementChild.textContent = languageLabels[language];
+  languageOptions.forEach((option) => {
+    const selected = option.dataset.value === language;
+    option.setAttribute("aria-selected", String(selected));
+  });
 }
 
 function updateInstructionLabelText() {
