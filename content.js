@@ -9,6 +9,12 @@
   let label = null;
   let hideTimer = null;
   let renderVersion = 0;
+  let previewHost = null;
+  let previewShadow = null;
+  let previewContainer = null;
+  let previewLabel = null;
+  let previewHideTimer = null;
+  let previewVersion = 0;
 
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (message?.type === "ping") {
@@ -27,6 +33,8 @@
     }
     if (message?.type === "show-loading") showLoading();
     if (message?.type === "show-result") showResult(message.text);
+    if (message?.type === "preview-answer") showPreview(message);
+    if (message?.type === "preview-answer-clear") clearPreview();
   });
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
@@ -65,6 +73,79 @@
     }
   }
 
+  function ensurePreview() {
+    if (previewHost?.isConnected && previewLabel) return;
+    previewHost = document.createElement("div");
+    previewHost.setAttribute("aria-hidden", "true");
+    previewHost.style.cssText = "position:fixed;bottom:8px;right:10px;z-index:9999;pointer-events:none;user-select:none;opacity:1;transition:opacity 120ms ease;";
+    previewShadow = previewHost.attachShadow({ mode: "closed" });
+    previewContainer = document.createElement("span");
+    previewContainer.style.cssText = "all:initial;display:block;position:relative;box-sizing:border-box;max-width:70vw;overflow:visible;color:#777;font:11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;";
+    previewLabel = document.createElement("span");
+    previewLabel.style.cssText = "all:initial;display:block;box-sizing:border-box;max-width:70vw;overflow:visible;color:inherit;font:inherit;line-height:inherit;white-space:inherit;overflow-wrap:inherit;";
+    previewContainer.append(previewLabel);
+    previewShadow.append(previewContainer);
+    (document.documentElement || document.body)?.append(previewHost);
+  }
+
+  function setPreviewPosition(position) {
+    if (!previewHost) return;
+    const isLeft = position === "bottom-left";
+    previewHost.style.right = isLeft ? "auto" : "10px";
+    previewHost.style.left = isLeft ? "10px" : "auto";
+  }
+
+  function normalizePreviewOpacity(value) {
+    const opacity = Number(value);
+    return Number.isFinite(opacity) ? Math.min(1, Math.max(0.1, opacity)) : 0.45;
+  }
+
+  function applyAnswerLabelStyle(target, value, opacity) {
+    if (!target) return;
+    target.textContent = typeof value === "string" && value ? value : "?";
+    target.style.width = "auto";
+    target.style.height = "auto";
+    target.style.borderRadius = "0";
+    target.style.background = "transparent";
+    target.style.opacity = String(normalizePreviewOpacity(opacity));
+  }
+
+  function showPreview(message) {
+    const version = ++previewVersion;
+    clearTimeout(previewHideTimer);
+    ensurePreview();
+    setPreviewPosition(message?.answerPosition === "bottom-left" ? "bottom-left" : "bottom-right");
+    applyAnswerLabelStyle(previewLabel, message?.text || "Д, Б", message?.opacity);
+    previewHost.style.opacity = "1";
+    previewHideTimer = setTimeout(() => {
+      if (version === previewVersion) clearPreview();
+    }, 3000);
+  }
+
+  function clearPreview() {
+    const version = ++previewVersion;
+    clearTimeout(previewHideTimer);
+    previewHideTimer = null;
+    const hostToRemove = previewHost;
+    const labelToClear = previewLabel;
+    if (!hostToRemove) return;
+
+    hostToRemove.style.transition = "opacity 220ms ease";
+    hostToRemove.style.opacity = "0";
+    previewHideTimer = setTimeout(() => {
+      if (version !== previewVersion || previewHost !== hostToRemove) return;
+      labelToClear?.replaceChildren();
+      hostToRemove.style.visibility = "hidden";
+      hostToRemove.style.display = "none";
+      hostToRemove.remove();
+      previewHost = null;
+      previewShadow = null;
+      previewContainer = null;
+      previewLabel = null;
+      previewHideTimer = null;
+    }, 240);
+  }
+
   async function showLoading() {
     const version = ++renderVersion;
     ensureOverlay();
@@ -91,13 +172,7 @@
     await applyIndicatorPosition();
     const settings = await chrome.storage.local.get({ opacity: 0.45 });
     if (version !== renderVersion || !label) return;
-    const opacity = Number(settings.opacity);
-    label.textContent = typeof value === "string" ? value : "?";
-    label.style.width = "auto";
-    label.style.height = "auto";
-    label.style.borderRadius = "0";
-    label.style.background = "transparent";
-    label.style.opacity = String(Number.isFinite(opacity) ? Math.min(1, Math.max(0.1, opacity)) : 0.45);
+    applyAnswerLabelStyle(label, value, settings.opacity);
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => {
       if (!host) return;

@@ -21,13 +21,28 @@
     .hero img { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 5px 18px #5c4dce55; }
     .hero h1 { margin: 0; font-size: 17px; letter-spacing: -.02em; }
     .hero p { margin: 2px 0 0; color: #9d9ab6; font-size: 10px; }
-    .language-select { width: auto; min-width: 86px; margin-left: auto; padding: 6px 7px; font-size: 10px; transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease, transform .2s ease; }
+    .guide-toggle { width: 29px; height: 29px; flex: 0 0 29px; display: grid; place-items: center; margin: 0 0 0 auto; padding: 0; color: #aaa6c0; background: #191927; border: 1px solid #35344c; border-radius: 8px; box-shadow: none; transition: color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease; }
+    .guide-toggle:hover, .guide-toggle[aria-expanded="true"] { color: #fff; border-color: #7968ff; background: #24213e; transform: translateY(-1px); }
+    .guide-toggle svg { width: 16px; height: 16px; }
+    .language-select { width: auto; min-width: 86px; margin-left: 0; padding: 6px 7px; font-size: 10px; transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease, transform .2s ease; }
     .language-select:hover { border-color: #7968ff; background-color: #171629; transform: translateY(-1px); }
     .language-select:focus-visible { transform: translateY(-1px) scale(1.015); }
     .language-select:focus:not(:focus-visible) { border-color: #35344c; box-shadow: none; transform: none; }
     .language-select.language-changed { animation: language-change .42s ease; }
     @keyframes language-change { 0% { transform: scale(1); } 45% { transform: scale(1.06); box-shadow: 0 0 0 3px #7968ff33, 0 0 16px #7968ff44; } 100% { transform: scale(1); } }
     .section { margin-top: 13px; padding: 11px; border: 1px solid #2b2a3d; border-radius: 13px; background: #191927; }
+    .guide-panel { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; transition: grid-template-rows .34s cubic-bezier(.22, .75, .25, 1), opacity .24s ease, margin .34s cubic-bezier(.22, .75, .25, 1); }
+    .guide-panel.open { grid-template-rows: 1fr; margin-top: 10px; opacity: 1; }
+    .guide-panel[hidden] { display: none; }
+    .guide-panel-inner { min-height: 0; overflow: hidden; padding: 0 10px; border: 1px solid #2b2a3d; border-radius: 10px; background: #191927; color: #aaa6c0; font-size: 10px; line-height: 1.45; opacity: 0; transform: translateY(-5px); transition: padding .34s cubic-bezier(.22, .75, .25, 1), opacity .22s ease, transform .34s cubic-bezier(.22, .75, .25, 1); }
+    .guide-panel.open .guide-panel-inner { padding: 9px 10px; opacity: 1; transform: translateY(0); }
+    .guide-panel p { margin: 0 0 6px; }
+    .guide-panel p:last-child { margin-bottom: 0; }
+    .guide-panel strong { color: #c5c0df; }
+    .guide-symbol-row { display: flex; align-items: flex-start; gap: 7px; margin: 0 0 6px; }
+    .guide-symbol { display: inline-grid; flex: 0 0 18px; width: 18px; height: 18px; place-items: center; border: 1px solid #514b7d; border-radius: 6px; background: #24213e; color: #c9c4ff; font-size: 12px; font-weight: 800; line-height: 1; }
+    .guide-symbol-description { flex: 1; }
+    @media (prefers-reduced-motion: reduce) { .guide-panel, .guide-panel-inner, .guide-toggle { transition: none; transform: none; } }
     .section-title { margin-bottom: 8px; color: #bcb8d2; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     .response-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .response-title-row .section-title { margin-bottom: 0; }
@@ -91,7 +106,7 @@
     input[type="range"]:hover::-webkit-slider-thumb, input[type="range"]:focus-visible::-webkit-slider-thumb { width: 6px; box-shadow: none; }
     input[type="range"]:hover::-moz-range-thumb, input[type="range"]:focus-visible::-moz-range-thumb { width: 6px; box-shadow: none; }
     #opacity-value { min-width: 30px; color: #c9c4ff; text-align: right; font-variant-numeric: tabular-nums; }
-    .opacity-preview { margin-top: 6px; color: #ddd9f2; font-size: 11px; line-height: 1.3; transition: opacity .2s ease, color .2s ease; }
+    .opacity-preview-hint { max-width: 230px; margin: 4px auto 0; color: #77758d; font-size: 10px; line-height: 1.3; text-align: center; opacity: .72; }
     .range-letter-mask { position: absolute; z-index: 2; inset: 0 auto 0 0; width: var(--range-progress, 45%); overflow: hidden; pointer-events: none; }
     .range-glint { position: absolute; z-index: 2; top: 50%; left: 0; width: 20px; height: 18px; color: #eeeaff; opacity: .9; pointer-events: none; transform: translateY(-50%); animation: range-glint-run 4.2s ease-in-out 1.2s infinite; }
     .range-door { position: absolute; z-index: 3; top: 50%; left: var(--range-thumb-position, 45%); width: 6px; height: 18px; border-radius: 999px; background: linear-gradient(180deg, #f0edff, #8c7cff); box-shadow: 0 0 5px #a99dff, 0 0 12px #7968ff99; pointer-events: none; transform: translate(-50%, -50%); }
@@ -105,13 +120,15 @@
     button:active, button.pressed { transform: translateY(1px) scale(.985); color: #fff; background: linear-gradient(135deg, #604fd1, #3979df); box-shadow: 0 0 0 2px #8f83ff44, 0 4px 12px #5d55da55; }
     button.secondary { margin-top: 8px; color: #c9c4ff; background: #222139; border: 1px solid #393653; box-shadow: none; }
     button.secondary:active, button.secondary.pressed { color: #fff; background: #302d50; border-color: #7968ff; box-shadow: 0 0 0 2px #7968ff33, 0 4px 12px #5d55da44; }
-    #apply-shortcut, #apply-uninstall-shortcut { transition: transform .24s cubic-bezier(.22, .8, .25, 1), color .24s ease, background .24s ease, border-color .24s ease, box-shadow .24s ease, filter .24s ease; }
-    #apply-shortcut, #apply-uninstall-shortcut { --apply-button-start: #222139; --apply-button-end: #222139; background: linear-gradient(135deg, var(--apply-button-start), var(--apply-button-end)); transition: --apply-button-start .65s ease, --apply-button-end .65s ease, transform .24s cubic-bezier(.22, .8, .25, 1), color .24s ease, border-color .24s ease, box-shadow .24s ease, filter .24s ease; }
-    #apply-shortcut.success, #apply-uninstall-shortcut.success { --apply-button-start: #35c878; --apply-button-end: #19a968; background: linear-gradient(135deg, var(--apply-button-start), var(--apply-button-end)); }
-    #apply-shortcut:hover, #apply-uninstall-shortcut:hover { transform: translateY(-1px); box-shadow: 0 5px 14px #5d55da33; }
-    #apply-shortcut:active, #apply-uninstall-shortcut:active { transform: translateY(1px) scale(.982); transition-duration: .1s; }
+    #apply-shortcut, #apply-uninstall-shortcut, #restore-default-instruction { transition: transform .24s cubic-bezier(.22, .8, .25, 1), color .24s ease, background .24s ease, border-color .24s ease, box-shadow .24s ease, filter .24s ease; }
+    #apply-shortcut, #apply-uninstall-shortcut, #restore-default-instruction { --apply-button-start: #222139; --apply-button-end: #222139; background: linear-gradient(135deg, var(--apply-button-start), var(--apply-button-end)); transition: --apply-button-start .65s ease, --apply-button-end .65s ease, transform .24s cubic-bezier(.22, .8, .25, 1), color .24s ease, border-color .24s ease, box-shadow .24s ease, filter .24s ease; }
+    #apply-shortcut.success, #apply-uninstall-shortcut.success, #restore-default-instruction.success { --apply-button-start: #35c878; --apply-button-end: #19a968; background: linear-gradient(135deg, var(--apply-button-start), var(--apply-button-end)); }
+    #apply-shortcut:hover, #apply-uninstall-shortcut:hover, #restore-default-instruction:hover { transform: translateY(-1px); box-shadow: 0 5px 14px #5d55da33; }
+    #apply-shortcut:active, #apply-uninstall-shortcut:active, #restore-default-instruction:active { transform: translateY(1px) scale(.982); transition-duration: .1s; }
     #apply-shortcut.success, #apply-uninstall-shortcut.success { animation: apply-button-success .8s cubic-bezier(.22, .8, .25, 1); }
+    #restore-default-instruction.success { animation: restore-button-success .8s cubic-bezier(.22, .8, .25, 1); }
     @keyframes apply-button-success { 0% { transform: scale(1); } 35% { transform: scale(1.025); box-shadow: 0 0 0 3px #57e39a33, 0 7px 18px #23bd7544; } 100% { transform: scale(1); } }
+    @keyframes restore-button-success { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-1px); box-shadow: 0 0 0 2px #57e39a33, 0 7px 18px #23bd7544; } }
     button.success { color: #fff; background: linear-gradient(135deg, #35c878, #19a968); border-color: #57e39a; box-shadow: 0 0 0 2px #57e39a33, 0 7px 18px #23bd7544; }
     button.success { transition: color .55s ease, background .55s ease, border-color .55s ease, box-shadow .55s ease, transform .55s ease; }
     #status { min-height: 15px; margin-top: 9px; color: #7ee2b8; text-align: center; font-size: 11px; }
@@ -121,6 +138,16 @@
     .instruction-toggle { flex: 0 0 auto; width: auto; margin: 0; padding: 4px 8px; color: #aaa6c2; background: #222139; border: 1px solid #393653; box-shadow: none; font-size: 10px; white-space: nowrap; }
     .instruction-toggle:hover { color: #fff; background: #2b2a3d; }
     .instruction-toggle:active { color: #fff; background: #2b2a3d; border-color: #7968ff; box-shadow: none; }
+    .instruction-toggle.feedback-show { animation: instruction-toggle-show .6s ease both; }
+    .instruction-toggle.feedback-hide { animation: instruction-toggle-hide .6s ease both; }
+    @keyframes instruction-toggle-show {
+      0%, 100% { color: #aaa6c2; background: #222139; border-color: #393653; box-shadow: none; }
+      35% { color: #fff; background: #35c878; border-color: #57e39a; box-shadow: 0 0 0 2px #57e39a33, 0 5px 14px #23bd7544; }
+    }
+    @keyframes instruction-toggle-hide {
+      0%, 100% { color: #aaa6c2; background: #222139; border-color: #393653; box-shadow: none; }
+      35% { color: #fff; background: #d95668; border-color: #ff8794; box-shadow: 0 0 0 2px #ff879433, 0 5px 14px #d9566844; }
+    }
     .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .field-label-row label { margin-bottom: 5px; }
     .beta-badge { padding: 2px 5px; border: 1px solid #ff5c6c99; border-radius: 4px; color: #ff6675; background: #ff33441a; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
@@ -138,12 +165,12 @@
     button.select-toggle:active { color: #f4f2ff; background: #11111b; border-color: #7968ff; box-shadow: none; }
     button.select-option:active { color: #f4f2ff; background: #393653; border-color: #7968ff; box-shadow: none; }
     button.instruction-toggle:active { color: #fff; background: #2b2a3d; border-color: #7968ff; box-shadow: none; }
-    button.instruction-toggle.flash-show { animation: instruction-show .55s ease; }
-    button.instruction-toggle.flash-hide { animation: instruction-hide .55s ease; }
+    .instruction-content { display: grid; grid-template-rows: 1fr; margin-top: 0; opacity: 1; transform: translateY(0); transition: grid-template-rows .4s cubic-bezier(.22, .8, .25, 1), margin-top .4s cubic-bezier(.22, .8, .25, 1), opacity .25s ease, transform .4s cubic-bezier(.22, .8, .25, 1); will-change: grid-template-rows, opacity, transform; }
+    .instruction-content-inner { min-height: 0; overflow: hidden; }
+    .instruction-content.collapsed { grid-template-rows: 0fr; margin-top: -6px; opacity: 0; pointer-events: none; transform: translateY(-7px); }
     .instruction-label-row label.label-animate { animation: instruction-label-swap .3s ease; }
-    @keyframes instruction-show { 0%, 100% { color: #aaa6c2; background: #222139; border-color: #393653; } 35% { color: #fff; background: #35c878; border-color: #57e39a; box-shadow: 0 0 0 2px #57e39a44, 0 5px 14px #23bd7555; } }
-    @keyframes instruction-hide { 0%, 100% { color: #aaa6c2; background: #222139; border-color: #393653; } 35% { color: #fff; background: #d94b61; border-color: #ff7182; box-shadow: 0 0 0 2px #ff718244, 0 5px 14px #d94b6155; } }
     @keyframes instruction-label-swap { 0% { opacity: .35; transform: translateY(3px); } 100% { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .instruction-content { transition: none; } .instruction-toggle.feedback-show, .instruction-toggle.feedback-hide { animation: none; } }
     .snowflake-trigger { position: absolute; z-index: 25; width: 26px; height: 26px; margin: 0; padding: 0; border: 1px solid #8fdcff66; border-radius: 50%; color: #dff8ff; background: #4daeff33; box-shadow: 0 0 14px #62dfff66; font-size: 16px; line-height: 1; }
     .snowflake-trigger:hover { filter: brightness(1.2); transform: rotate(12deg) scale(1.08); }
     .snowflake-trigger:active { background: #4e8dff; border-color: #8fdcff; }
@@ -172,12 +199,23 @@
   <header class="hero">
     <img src="icon.svg" alt="">
     <div><h1>ExamPasser</h1><p data-i18n="tagline">Швидкий погляд на екран</p></div>
+    <button id="guide-toggle" class="guide-toggle" type="button" aria-expanded="false" aria-controls="guide-panel" data-i18n-title="guideToggle" title="Інструкція" aria-label="Інструкція">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 4.5h9M6.5 9.5h9M6.5 14.5h9M3.5 4.5h.01M3.5 9.5h.01M3.5 14.5h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
     <select id="language" class="language-select" aria-label="Мова">
       <option value="uk">🇺🇦 UA</option>
       <option value="ru">🇷🇺 RU</option>
       <option value="en">🇬🇧 EN</option>
     </select>
   </header>
+  <div id="guide-panel" class="guide-panel" hidden>
+    <div class="guide-panel-inner" role="region" aria-labelledby="guide-heading">
+      <p id="guide-heading"><strong data-i18n="guideTitle">Як працює ExamPasser</strong></p>
+      <p data-i18n="guideFlow">Розширення захоплює вибрану область або видиму вкладку, надсилає зображення налаштованій моделі ШІ та показує отриману відповідь у вибраному кутку.</p>
+      <div class="guide-symbol-row"><span class="guide-symbol" aria-hidden="true">!</span><span class="guide-symbol-description" data-i18n="guideBang">Індикатор «!» з’являється, коли зображення не розпізнано як тест або на ньому немає тестового запитання.</span></div>
+      <div class="guide-symbol-row"><span class="guide-symbol" aria-hidden="true">?</span><span class="guide-symbol-description" data-i18n="guideQuestion">Індикатор «?» означає, що не вдалося отримати придатну відповідь. Перевірте ключ, з’єднання або ліміт моделі. Часто достатньо просто повторити запит.</span></div>
+    </div>
+  </div>
   <section class="section">
     <div class="section-title"><span data-i18n="connection">Підключення</span> · Gemini</div>
     <label for="api-key" data-i18n="apiKey">Gemini API Key</label>
@@ -201,8 +239,12 @@
       <button id="toggle-instruction" class="instruction-toggle" type="button" aria-expanded="true">Сховати</button>
       <button id="snowflake-trigger" class="snowflake-trigger" type="button" hidden aria-label="Відкрити режим зимового вайбу" title="Відкрити режим зимового вайбу">❄</button>
     </div>
-    <textarea id="system-instruction" spellcheck="false"></textarea>
-    <button id="restore-default-instruction" class="secondary" type="button" data-i18n="restoreDefaultInstruction">Вставити стандартну інструкцію</button>
+    <div id="instruction-content" class="instruction-content" aria-hidden="false">
+      <div class="instruction-content-inner">
+        <textarea id="system-instruction" spellcheck="false"></textarea>
+        <button id="restore-default-instruction" class="secondary" type="button" data-i18n="restoreDefaultInstruction">Вставити стандартну інструкцію</button>
+      </div>
+    </div>
     <label id="winter-vibe-row" class="checkbox-row winter-vibe-row" hidden>
       <input id="winter-vibe" type="checkbox">
       <span data-i18n="winterVibe">Режим зимового вайбу</span>
@@ -244,7 +286,7 @@
     </div>
     <label for="opacity" data-i18n="opacity">Прозорість тексту</label>
     <div class="range-row"><div class="range-shell"><input id="opacity" type="range" min="0.1" max="1" step="0.05"><span class="range-letter-mask" aria-hidden="true"><span class="range-glint"><span class="range-answer-letter">А</span></span></span><span class="range-door" aria-hidden="true"></span></div><span id="opacity-value">0.45</span></div>
-    <div id="opacity-preview" class="opacity-preview" data-i18n="opacityPreview">Приклад відповіді: Д, Б</div>
+    <div class="opacity-preview-hint" data-i18n="opacityPreviewHint">Приклад з’явиться в куточку сторінки під час зміни положення маркера *</div>
     <label for="answer-position" data-i18n="answerPosition">Місце відповіді</label>
     <div id="answer-position-switch" class="mode-switch position-switch" role="group" aria-label="Місце відповіді">
       <button class="mode-button position-button" type="button" data-position="bottom-right" data-i18n="bottomRight">Правий нижній</button>

@@ -46,7 +46,11 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   const commandName = message.commandName === "uninstall-extension" ? "uninstall-extension" : "analyze-screen";
   updateCommandShortcut(message.shortcut, commandName)
     .then(() => sendResponse({ ok: true, shortcut: message.shortcut }))
-    .catch((error) => sendResponse({ ok: false, error: error?.message || "Не удалось изменить shortcut" }));
+    .catch((error) => sendResponse({
+      ok: false,
+      code: error?.code || "shortcut-update-failed",
+      error: error?.message || "Не удалось изменить shortcut"
+    }));
   return true;
 });
 
@@ -539,9 +543,13 @@ function getPacificDateKey(date = new Date()) {
 }
 
 function updateCommandShortcut(shortcut, commandName = "analyze-screen") {
-  const commandsApi = globalThis.browser?.commands ?? chrome.commands;
+  const browserCommands = globalThis.browser?.commands;
+  const chromeCommands = globalThis.chrome?.commands;
+  const commandsApi = browserCommands?.update ? browserCommands : chromeCommands;
   if (typeof commandsApi?.update !== "function") {
-    throw new Error("Zen не поддерживает программную настройку shortcut");
+    const error = new Error("Этот браузер требует изменить горячую клавишу на странице настроек расширения.");
+    error.code = "shortcut-settings-required";
+    throw error;
   }
   const details = { name: commandName, shortcut };
   if (commandsApi.update.length < 2) return Promise.resolve(commandsApi.update(details));

@@ -1,0 +1,5 @@
+    .api-help-content[hidden] { display: none; }
+    #system-instruction { max-height: 0; overflow: hidden; opacity: 0; transform: translateY(-6px); transition: max-height .35s cubic-bezier(.22,.8,.25,1), opacity .25s ease, transform .35s cubic-bezier(.22,.8,.25,1), padding .35s ease, margin .35s ease, border-color .35s ease; padding: 0 9px; margin: 0; border-color: transparent; }
+    #system-instruction.open { max-height: 500px; opacity: 1; transform: translateY(0); padding: 8px 9px; margin-top: 9px; border-color: #35344c; }
+    #system-instruction:focus { border-color: #7968ff; box-shadow: 0 0 0 3px #7968ff22; }
+    @keyframes api-help-pulse { 0% { transform: scale(1); } 45% { transform: scale(1.04); } 100% { transform: scale(1); } }

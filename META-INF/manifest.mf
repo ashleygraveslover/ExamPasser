@@ -1,0 +1,1582 @@
+Manifest-Version: 1.0
+
+Name: manifest.chrome.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: tUPuUKdJAJfpjNacTLhXNwvP5ZA=
+SHA256-Digest: fhUwWyUKp/czakLoHbxOrrxZNMQd00FqidqEHBh78w4=
+
+Name: .gitignore
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: pyYR1l+eb0CPHqvrMhtsAyKGlBs=
+SHA256-Digest: NX11DL8QLarsVcRNiUHUQzfHf3m9Uqf7QCetmV2JI1s=
+
+Name: LICENSE.md
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: SAOb9ljXzDK7H2w3lgK2FLlOoog=
+SHA256-Digest: EXv8ZQB4ZDTF+gjyEcKPUDg14Y2JZbcswmJRy/oPMZ8=
+
+Name: icon-128.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: dSw0oxrtVth1ttUHsrpkTxU4PFQ=
+SHA256-Digest: yaxqg64NVpLR3h+2pS/hHRhLZQId2tAg1rc/btD3BDM=
+
+Name: background.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 0Zoe9GEu5nRlwlBjd0jXYOQgiFs=
+SHA256-Digest: q/WaKnr4bdExj4gGVnDBnMx28IQgE5p5BCa49gDonKM=
+
+Name: popup.html
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 0OqLNJzwRjZKSBGHL/+xyLj/RSg=
+SHA256-Digest: 2/T76XIdWc3Ts33fDhuxtz0xxag0dv4QqVQVF5Ffw7U=
+
+Name: README.md
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: DZ2Nxwj0OKk9lFXDS3WtyXkZLpg=
+SHA256-Digest: qFyOWuNSlK7fNkJqBn2eCjssMCyZNIbBFRT4XYB5F1s=
+
+Name: manifest.opera.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: tUPuUKdJAJfpjNacTLhXNwvP5ZA=
+SHA256-Digest: fhUwWyUKp/czakLoHbxOrrxZNMQd00FqidqEHBh78w4=
+
+Name: icon-48.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Xc9suAGHloScS1F4oCM8x8D+yxA=
+SHA256-Digest: srjQAZHqlGYc0Ebc7d7Rm3UnLDJgE88db4M6DbVnJYo=
+
+Name: File for quick download FireFox.xpi
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: XgyvkFisEQ/1xEntMZ8Dy1cfb0o=
+SHA256-Digest: Y0cKZiHEUToVcUB+NXoZKPYzGr/qvv8ZXx0VaBJx1qM=
+
+Name: manifest.firefox.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: TAmUqsd/w6rfpd0j3k/IgBce5MQ=
+SHA256-Digest: kQqEelt8Pm/BYeVfjrfJsDRvXChJ4N/0RWkz4pdr2UQ=
+
+Name: README.uk.md
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: vmWyDpz/cWnGkG9U+1Kef8NOHZU=
+SHA256-Digest: Go3V3AZDkeDZFp5gmAZwkQcqz2r8zjovSkVGUI1zSyY=
+
+Name: .json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: lo0DzXuPmnG3i0m7oKnntPO1bRs=
+SHA256-Digest: TzPYSbswgnMQZgiE/EKX+uoDXMTF9DLUaxy5TXH5iE8=
+
+Name: icon-16.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: rfkDw7HCkuleiGYiWDwUHzPX9Js=
+SHA256-Digest: JT1p+bLIFGFQweQP4Hi5e97ws8Ub/4IhdHCXONMnMZQ=
+
+Name: ExamPasser-Firefox-signed.xpi
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: JRZdBC2EosBLAfdb625yJkElYck=
+SHA256-Digest: 3/FBkKgal2STKdhdNzZEi5cAe2vRcAH0Yn29THHpcKg=
+
+Name: content.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: li4WcHT7HhyMujstBPkLF4YjtBk=
+SHA256-Digest: soh1o2E/PQ51KnTJq2P+Ubj9keH3BeCESg+w1gYk+h4=
+
+Name: popup.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: RQZYxnxnbgzD8Frb6UP6DQdTzEg=
+SHA256-Digest: 8iFumnzZzCW3h5F9xr+bKd7o+LV1RDmz1kqQ56HaymE=
+
+Name: manifest.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: YHHjaxm64fGN0aheGSC2NT47+qY=
+SHA256-Digest: xTvNsciecbZbXfx9ZLWIxn7tITRkueiwBszFzo2LPo8=
+
+Name: icon-32.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: GYRoelG2E3X2Mf0mPmcS8sfmr4I=
+SHA256-Digest: mId5v/hcuSV9mCmxaInAiP6McLMts754pAISXeeQlIE=
+
+Name: README.ru.md
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: gM0NDmiOzbIcKoZLe2ifhM+58TI=
+SHA256-Digest: 5zkiYgm4LTXpBgFppwkY/iK5erWjJhxwn6LyjFKQ+Ls=
+
+Name: icon.svg
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: sXooXSgG+YHPUIWPtudsjdtdYqg=
+SHA256-Digest: YUuMuRwv6uR2nd+qiVBgbP9aPPnJdij3e5+he5Vm4HQ=
+
+Name: .git/HEAD
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: nx337qQVa+ioccKStUmzMl5CWqI=
+SHA256-Digest: KNJb+Cr0wOK3L1CVmyvrhZ4+YLljCl6MYD2tTdsrboA=
+
+Name: .git/ORIG_HEAD
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Mx60taZhqhCi7gCjNPba7HGk/bA=
+SHA256-Digest: oUybJzpE2olUCYIdeAJuctboclIf07tILw3IBTAwzQo=
+
+Name: .git/description
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: ljXxt+EsBFISgZ3ZNNgJ7wfvovQ=
+SHA256-Digest: hatsFj1DoX6pz3eIMIvKFGbxsKjRzJLibpv2PaQGKu4=
+
+Name: .git/index
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: EDPqWOgFu5weJjateoqouVQjMBA=
+SHA256-Digest: AIKz+OLlwDqv/dZ//ueVklTmjVVszbICrnxgh+5jijg=
+
+Name: .git/FETCH_HEAD
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: PVcOxr4BvPHfH2Qqu70fHyEnulU=
+SHA256-Digest: fhVKMRRF34n940YZ+zP6vSPGhPu3u+6750MSYv96iSo=
+
+Name: .git/COMMIT_EDITMSG
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 3UeURqtQ+vBPkQqbxkJvioZbUj4=
+SHA256-Digest: tCauYj5BiSm9GD03QSmkLF7D4R7Lq/sbZcIwfRo3kkI=
+
+Name: .git/config
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: L/MxTjagW617Qb11n4AsXiYCNPc=
+SHA256-Digest: HlQLr7GckR+Kqxw+6Q4YKf0GhGVR5l8RC2F3rP2loqA=
+
+Name: .git/.COMMIT_EDITMSG.swp
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: y1V7VS4LdYfs736/MiTcW56z9nw=
+SHA256-Digest: ka8pEDiurx1U66CcsiWZmbBMKVJlEmeQK/x0TARY1WU=
+
+Name: .git/hooks/post-update.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: thTC9j2n3Knx2y563mHvMESPyWw=
+SHA256-Digest: gXZa8trvMjBh3LxeYfwWSBy3SzusmtihdLGGUjWG9sU=
+
+Name: .git/hooks/pre-merge-commit.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: BMZOWLwlwUlILtRdvXnkDv+4nrc=
+SHA256-Digest: 04JacDN5QOu9ClwHKYThMkWSDN+ImL0iXI0npt/Jy1M=
+
+Name: .git/hooks/update.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: cw5r1SJUeLq2FHt6YqbiriHUBQc=
+SHA256-Digest: jV8vqD4QPPCLV+qmdSHfkZT0XL28s32lKtWGCXoU0QY=
+
+Name: .git/hooks/pre-commit.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: gJPWjhQttS3KsiFedwugu+TPvyQ=
+SHA256-Digest: Vxhbe58FI516tS2wRfW4nrMTSNeyF36rIU9euHLhlxs=
+
+Name: .git/hooks/pre-push.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: pZm3c7kwyoPbw6XHwTBZrEpurtw=
+SHA256-Digest: 7M6cfgTT9d2ditqBdT3R1UmpY0smdwBCtY3aACF9CGo=
+
+Name: .git/hooks/commit-msg.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: ExyAFU7vSDvqFjbcsb50aEhCuBs=
+SHA256-Digest: 78FAGw6Z0f9RSU0VTZi0bB6ZBZvNi/n3POzeGf0+sjs=
+
+Name: .git/hooks/prepare-commit-msg.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: JYSAa6FHFSrgBctnWqTwHV0GhFY=
+SHA256-Digest: 6d3KpBif3dJe2X/Ix4nsp7bKFjkLI5KuMnbwyOGqRhk=
+
+Name: .git/hooks/applypatch-msg.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: TeiOuVpek/0n54tfs7UjGo2JF90=
+SHA256-Digest: AiNJeguLAzqlijpSG4YphpOGz3qw4vEBlj0yiqYhk/c=
+
+Name: .git/hooks/pre-receive.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: cFoX0lnniW8Agv4unywMOxJ75aw=
+SHA256-Digest: pMPSuce7P9jRRBwxvU7nGlldZrRPz0ndsxAlIyAWmYk=
+
+Name: .git/hooks/push-to-checkout.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: UIJAMoyLVfgVfJPEO/XikeXS+8s=
+SHA256-Digest: pT0HQXmLKHxt16+mSu5HPzBeZdP0lGO7nXQI7DsSv18=
+
+Name: .git/hooks/pre-rebase.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: KI79wAJ9tM/Yt8R8Su3boJtt7RI=
+SHA256-Digest: T+vOhneQBSM4B29OZsxH77FIedGAl9HWHIJhhZ6qp7M=
+
+Name: .git/hooks/fsmonitor-watchman.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: NWxDhRinY/xts4LvCXFl8LOJzec=
+SHA256-Digest: kVlyAJmtVZW45mZFy/1Hdjwekg9G4LUK515kK77FfvA=
+
+Name: .git/hooks/sendemail-validate.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: dM8dVBWlwDwRAkD3SUkSl9ZcTJg=
+SHA256-Digest: ROv8kj3FRmvACWAvDs8Ge5xlRZq/6IaN3Em3jmztepI=
+
+Name: .git/hooks/pre-applypatch.sample
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 8ggofBqSUl3p9UYukFqdMd4eLXU=
+SHA256-Digest: 4VxbRp6j4KaVvqbyyCvPjmKCEHSTnd2Ft34AB/8WVHU=
+
+Name: .git/info/exclude
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: yHnfAV2XYVBQr6e5ZB4zUqHnAaw=
+SHA256-Digest: ZnH+g7egfIky7okWTR8nk7IxgFjri5jcXAbuClo7DsE=
+
+Name: .git/refs/tags/v1.0.2
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: FH3fr90BP72rBADHyOlQpJTNexg=
+SHA256-Digest: xfYCoYWaoz9tcKZntEoMCIrbuy5xnEcnwM9hsVp3fRY=
+
+Name: .git/refs/tags/v1.0.3
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: MXeZfttsk2mPtX0ld2hNU5JSXrU=
+SHA256-Digest: gfjIvc57t1Re+IwfmtsgjR7C1Ccs28kRmhTEGSr7tq4=
+
+Name: .git/refs/remotes/origin/main
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: vO6q3/1oxn0xv8WwUxqN6XOKYnE=
+SHA256-Digest: 1/I5L8VMxKw9H9UHfG16oSQ5ZeGBs5jVOhsGKYlrGtU=
+
+Name: .git/refs/codex/turn-diffs/captures/1795814638844/f4d29d9e-be16-4
+ 0ba-8569-80c2614c0632/base
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 7DgrDrdm/B+A5jycEhdYud+tdWE=
+SHA256-Digest: BkGguEZVj01beRkOKf5f8HCYzxCa9tinL/2BynoXnI0=
+
+Name: .git/refs/codex/turn-diffs/checkpoints/3d47843f1ce5226f83bdee1c58
+ 4378bb/07520cd78f505f1d131483522d5e8b1e/1795692384096/54829e14-d625-41
+ 73-bdfc-35b1e05fb50f
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: rM+94hGE9B0FRTIUy1TfM0CQg04=
+SHA256-Digest: mz2m44SY7RySDJElqnCxJrFSdEx4ltvQ5BjFkKHW1to=
+
+Name: .git/refs/codex/turn-diffs/checkpoints/8525f8d815f5fcd1f323c12c74
+ 4e50ea/af364004d8a0167f73844f625300458e/1795814592072/07449dbb-8c5d-4b
+ 62-a61f-ca876fad93c3
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 7DgrDrdm/B+A5jycEhdYud+tdWE=
+SHA256-Digest: BkGguEZVj01beRkOKf5f8HCYzxCa9tinL/2BynoXnI0=
+
+Name: .git/refs/heads/main
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: vO6q3/1oxn0xv8WwUxqN6XOKYnE=
+SHA256-Digest: 1/I5L8VMxKw9H9UHfG16oSQ5ZeGBs5jVOhsGKYlrGtU=
+
+Name: .git/objects/96/0adcc7d760c47315412ce802a6545bf57d70fe
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: UPlJSyGz1wteGYJMBNJCek8+OE4=
+SHA256-Digest: p5pw+FzXdptlsIadwFMOH3VCazt0tB9gEWdmaGPQT5E=
+
+Name: .git/objects/ca/9bb887ff2b496888dca43f9d8d5cd83d940fca
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: PALJRl6IH2CJBHC9s6dtJIItHF4=
+SHA256-Digest: MCZqsks3925j4/F0Y+gBLXHF4FqCF3ojGcUy1XLsEXQ=
+
+Name: .git/objects/ca/ffe6e3c7cbb3c312b5bfb173e4fc33ec3b0398
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 8BYEGea30hTmBEZl0g4cEWyuLHg=
+SHA256-Digest: 4cuI4CQ1VKkljuH5t9WT9oLt6F/MQUlK5pmZ08kC1NA=
+
+Name: .git/objects/ca/ac3adbfc60721f5fb9cf2f1c38138d43e5eba3
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: bgB1DYYCaTjwrW8yzbyYN6q4nNQ=
+SHA256-Digest: tTjs20d435GYBJsCWGNn1fiDP4tjBEl8VjeQk5uL/Pw=
+
+Name: .git/objects/ca/7411a84be721f5024dcdc3f27cf2eed7682b11
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: o7ryY3cT9HWb2b2MJhk0Oy+6pQE=
+SHA256-Digest: GMHSoXwDGunlesE7F5U2n2VT2NNC/yMaCVZId+JbtYk=
+
+Name: .git/objects/c9/ac81ef4f464b7fec17efce5eb3f8d1fb78c092
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: IdWKzGEjaVDvjyXD3bKp/XmQOj4=
+SHA256-Digest: H7qLMJe0pmlvv2vM4UXT/w0p/Y2sBCGX3ULIo4471Bs=
+
+Name: .git/objects/c9/968b7771bfc2be12d9d29b559b75740acac7ea
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: mWyRqWjJGaNdxtc/Zxt5GMGlpkQ=
+SHA256-Digest: N9ufYFPECN5fqID0THtLbg7O2aiwyITzLq4ryKYl8uw=
+
+Name: .git/objects/b1/e6375e8aa70a8619eb878dec5cc8d0add48573
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 18bPxj6av83zq08pCGhE5DxEn7s=
+SHA256-Digest: 5zJkRL8MhWxe/0ck/ygm6NPsYWSNaZqnZYqVIfcBOT8=
+
+Name: .git/objects/b1/6be19e76ebf9ba7c0c95069581f35c9c86d064
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: em+L/m9GdVfxv1kW0Dn99RdxcGU=
+SHA256-Digest: cPXE4X5z2WsFztfjgQ4NVDgJ0bZZtZ1Z7py1pVNecL8=
+
+Name: .git/objects/b2/34510e0964b763966cdbaceecf1328b0176283
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: E6u/1QvFLFOXX02Nsg0kyqIqs9s=
+SHA256-Digest: /BWEgn/pUzNK3/bItDvEAbT6eZclVLaERpPiQ3h/ymU=
+
+Name: .git/objects/cf/cd22ee5726377fcffd882a730e2f86dba26804
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: KXB95Jy4YZY0CFF/WZLOUDkYVdA=
+SHA256-Digest: TkvTyziqkI5B1GOAj/suLSxSKkyr3q68iuyBV0bwyo4=
+
+Name: .git/objects/cf/0598cc04d7bd6c57a1df24cd47331ec507bd38
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: ec9JbNsSKA8uMQGGMWl06NuqFcE=
+SHA256-Digest: Rnccoo9CBLS1buMS3dGL6521wGd4tO5bMJxcz1W9tDo=
+
+Name: .git/objects/0a/24b06f4205726bcf807bdffddd8fb7b76564f3
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: C/SWOrEt9v78DGPZ68GtW89tUZ8=
+SHA256-Digest: mnyX0ntalWTiC6boXZF90KBGujoztGf5vtlmR/WdfgE=
+
+Name: .git/objects/24/c96125d5b888839ef1b69a40d70a80266d4b29
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: zecsUJzCHq9xhnjAove9Qz5jxeQ=
+SHA256-Digest: 7JAKLyr/s+aCxq29TrIPxqelZoVrbHe/DYW09YWV+Lo=
+
+Name: .git/objects/33/4a9c192f3e21518a0b3b8124b6a3dd1589b220
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Ian/RbTc2+Q5+qU9+L8D+u2Df/s=
+SHA256-Digest: nT3ifb0y5vWFcIJUrBBaNqnTPIAszE6AvqIEMJfPfU4=
+
+Name: .git/objects/9f/44aca6418ff3b550a2f7ccc0eec8809d8b8615
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: vLLreV3ds14YoFrIXuHeonLuiHg=
+SHA256-Digest: 1yl1C140DAvZrFpjI8Kzm8QtJMXMyi/dY7LgRMDtGH0=
+
+Name: .git/objects/9f/2e5815c298f8a899d86be65402582b24caeb7a
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: c1unsRXcmic0rGUdFY40TCy+Nps=
+SHA256-Digest: mFJdk6Cc2FBIFFqpNJvBBLA22z9n5xi9IuHDp8hMnCY=
+
+Name: .git/objects/b0/ce84ba28dda41d8d35c66751ccebd96bb3176c
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: JIMXw+3aOTlpUOQHAvBvGPMZdvc=
+SHA256-Digest: Pb2D7Ys5QNEpRzTKEpOa0JBD3Wr6eU29nmKGt8U8xeo=
+
+Name: .git/objects/09/6be75930a4b4c2e59833d48928c4069e85c80b
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: KEPY1UqZgLzH+eWZhXJrF2URYWo=
+SHA256-Digest: sk79NiPcf3jSHTFTt0wIK4oxPla7LQuF4LOaT4fxpkI=
+
+Name: .git/objects/90/119406851bf6219d04afb6fc48f15d4aef2a42
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: mBday6nergRimC4x5J2vfnMfPD8=
+SHA256-Digest: QVt533RHhcfLjyKr5VBwgz3Z/B0DesPWR1fLW+wLeNA=
+
+Name: .git/objects/90/f06974f4be033dff9a17b9f73fc333405dd96c
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: KsQ7IEr3vac64odL/ziwqeShIfY=
+SHA256-Digest: gH5aozj2FFMjegiz1jleId3J153b501kzm3e9ePgM9E=
+
+Name: .git/objects/90/773a6bab7b21490f2de6cfb2d6462a4b1ace36
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: SUoGXmNwAA5iYGpGOZ0HO6JJSQ8=
+SHA256-Digest: QXKFoDWX8BnDqguP4cYz3THWizLm9gqIAqB/JeUQgLI=
+
+Name: .git/objects/e1/f4d61257b9ccea5325912de517400df37fb045
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 3uG/g+xC35+rYBuP2DVvAFnjKTk=
+SHA256-Digest: 5BFQEkDWP9lRXq8TEjVAYvxqcihzYOkU7+WY0Enkolk=
+
+Name: .git/objects/6e/272a4c39b5588bd73220decdef81e66b6f5930
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: ztXG4MA6RvKWZfr0t9O0I2BxjGQ=
+SHA256-Digest: jZD7RGHq3ZZMf40xO2qlCACxIQWp3l51E42lPqRM164=
+
+Name: .git/objects/6e/29047a46e00c32bcfca0bfdcb2c92b82b82c2a
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: BbbmowE6md3bOMK2WRkLPA5KLwM=
+SHA256-Digest: pXWEG9iDUn0j780ICk6ZpyCSgMrZkJUrRY2hvin1G5Y=
+
+Name: .git/objects/4f/e314a5d09692e36fa326c4a0fd1e97a9afc5c1
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: PR3UV59XXr8HOYDDCTEb7NxKTQI=
+SHA256-Digest: XNmbL/DWhAebbxg2nJRPWO0EJA+Deol2pUEEEJAaUCc=
+
+Name: .git/objects/32/f0cffd85c0475fc72870cddb017374c9b12368
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: tBA8nksemr3pSFqlwzje+uLeQ+s=
+SHA256-Digest: /8h4qscdRCvM/XwrVXTRCFPA8pNwFlVOUyt1LIwrBPc=
+
+Name: .git/objects/36/f1c275ae3c785a6ebb8f65ba1ae2251f796be0
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: VtNI67HLVtsuQeu0ayOQMVyaP+Q=
+SHA256-Digest: NH4r4JWp6Z3HfukIONZZZf5WoUp96+ihGLf29z8UYnw=
+
+Name: .git/objects/6f/6bd627d531acf797f0c99f31fda0efbe91a7f9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 9o5T40YGYoqwthxSG4arNb6VkCs=
+SHA256-Digest: iTs0X1wctsK1MBAOUnLoXVDpzMZicWGaKGh5PpoyJVA=
+
+Name: .git/objects/5b/fb00a2e05c771d814e803b258bbdd0d95ca5e6
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: UUM8UIRhYgZKBtVB3Y0AqHT7a4E=
+SHA256-Digest: 5FdageImN4/h8pQTZXF4rP3XKDNdOk8j/UjOykLAZ6Q=
+
+Name: .git/objects/ac/dd187a0705271b20e659a34b5d39689f472202
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Ke+w692LTdR10MiUmB1m3J0YAUg=
+SHA256-Digest: DoDXSEbXs6pC6qlNzf/L6Wbnghl1AFRYsGs6CfHco1A=
+
+Name: .git/objects/ac/2b5f892d6bae69c069903db3a63aa76732dee7
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: YLZthq2TRCfMJ9Vg6htsCgzIuiU=
+SHA256-Digest: RtsMcsSBMQ8KEKGRUeYFd9UcX9wJU397TnjrLjtNi10=
+
+Name: .git/objects/f0/8570a33fd09ceb1008fdd7ee197170ca5be143
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: pBK80Ajv43Cxos5NNqSrxGH3JI0=
+SHA256-Digest: IBxF78KhDaN0bSfG5u4hLi8NP6GMpefC8rtv8iq9dpc=
+
+Name: .git/objects/f5/63d551942c50ece299415174db267425ccf051
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: LY7YpdocHiL6cM+x0nqEV5I1zxc=
+SHA256-Digest: YZZybaqDP50Lbjx9rkBx0Ig8kEogI7JET1u/BzXIPrE=
+
+Name: .git/objects/f5/a73b5627c231bc9d276def34b353254f84b834
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: NkWjnh0NP0X0SCD+achk2l2vpJU=
+SHA256-Digest: hsW+B+H9ancc3wFYeGW7oJWJtLYqgOz14ypXeq8L56s=
+
+Name: .git/objects/0c/70cf6588ff85a2a4c1f52807b890c87943b4e1
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: b+vpYQAzevaZncSutzg+OBOjVTc=
+SHA256-Digest: fSeX+xgqhXdKBz+HNsK1HrydwZyuge7IqdNTf/qxCp4=
+
+Name: .git/objects/74/15febb000b765145ec2e6f7d28ad75a78445b3
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: /oDnabfO2m4tApLimzJ8GCYGNeM=
+SHA256-Digest: Ge1QR4VTnoA+r7QYfwYtMftQdyyhPs6LAYgpuagkJNY=
+
+Name: .git/objects/b7/da385f841fc77f84e1ca50228a8ffb81bf079a
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: YGRt3FsAt58lwIJDSzOJYbtDdtU=
+SHA256-Digest: pVzFR/RuGmciOiKiHw+K8DiXHbnBoKsniq5Gk9pwcyg=
+
+Name: .git/objects/b7/441994785f608c2a79450275520401e18d7983
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: D52hHklrMAYV22wvDXoHtQ6WUEc=
+SHA256-Digest: LF7mC8iuQa0TQPCWo4bVzXdbFJFDFeDfrraG67GYaiA=
+
+Name: .git/objects/b7/699b9ec6bd34294b366d73b433aefd50a0cc82
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: T9ZKfj6zJpBVrMyHoe34UN2a+iQ=
+SHA256-Digest: kUdK7ExkrUT2xoHbeF+eYNIEsPfyohbRcA89MTtc/p8=
+
+Name: .git/objects/b7/ec15b81d31cfe4b5cbd1d50127c45f9612d408
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: zl5x4t8EyfgLdqPQB2zAo14pW7Q=
+SHA256-Digest: J11tNAQaZ6GOVNosIdJQPG7HvB03I+1cR0t+QP9UO0o=
+
+Name: .git/objects/0e/84b28547da798fb5996690a202fbc78629f7fd
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: H4nlehJpZujkkhJgzBLMF5XMXtY=
+SHA256-Digest: qB8xcRouZCU7F3+EmIu015ZNdV7s3eMY9nRhDtgavfk=
+
+Name: .git/objects/66/587c9340280e76359d21337c20e90caaea0958
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: cMsIhQ24v4Pj0wZpTKjPtRN+L1U=
+SHA256-Digest: LovHIPETyFZ6ZMqlIYY5FtCgKTBrLn8fURKPJuDCud4=
+
+Name: .git/objects/66/ba6e094fe4d0faf4ee703357661a864fc10b8f
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: M6bhlc+Hn+8RULVUwK2EpENJIRA=
+SHA256-Digest: jYVA4qH6FRzZDKTbgOLhY47FQHjKRzQubr9pXi5wrZU=
+
+Name: .git/objects/63/a7cac91bcb13172679e267e49db3bd914b8403
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: GJsNRrrUyCXxqu+cYSqiYahNHyo=
+SHA256-Digest: xZ9G5ShK0xuO0WVDLcjPUh9wA/Da/mJEd5NtIyVPKKs=
+
+Name: .git/objects/b5/db0b2a386d5c75cb2d0fadfd479411a0232a4b
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Hnettf5zryPVeclUAF0P3MeoWRA=
+SHA256-Digest: ZHYdYdTLIxy6Likay0cQZuXdQ1CQzAwbsd8OiOXhpn4=
+
+Name: .git/objects/31/74c2c6caac866c409ed561c5d489e1d2171400
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: IAz37jFYEga7vtEVpqhT53pxXhA=
+SHA256-Digest: EyJ1qfYa5+orAcmpRZZkvXoKOEV9CY06eTfWKQMGnHg=
+
+Name: .git/objects/31/51eef97fc6dfe36aa06cb79958fb6fe5157814
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 6n01H/nVz1mGFTXHmgS+axBCT5A=
+SHA256-Digest: zME+GLU2ickd28ZwGRhW8uwqXdBtPYkNhJnw+ZBpusQ=
+
+Name: .git/objects/aa/fb6291e7049b60a7f3f5f52ee02b54886220d5
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: fXOFcMnSGjECrgTtVrBzqR8MhVw=
+SHA256-Digest: 7zc3O3YH1eHTTNYQSn4znWCGvKZ5vxB6VDjBnPfIbAM=
+
+Name: .git/objects/45/aed758e9defb6272a464902125c4344a502df9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Zol87tpO4QZ46hWBUuC+Zqz1Ibw=
+SHA256-Digest: 1MGQo36TWIJyFWWNRGbIdD5jI8k+qNFNIo6MZhEwRRg=
+
+Name: .git/objects/35/4933ae3ff6a00ff137945034856ec88840bd2a
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: lq0Ynm9ju3Rvi2IDss6qRM9IgRQ=
+SHA256-Digest: sDSze3CDwQIoI+N+oAQSJ7dqQ6pMWZMcSgLMBoXVH6k=
+
+Name: .git/objects/00/461779f0e99ce94acb27dd537c933602c3e673
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: WndNF8rHIE2134v0Rtr3v+d3+SA=
+SHA256-Digest: Y6KqUGwrnp90GZhdkUWAeSoZ5jj1BH9OLuljt7lh3Ik=
+
+Name: .git/objects/ec/d3077b4a6062f359e705ff79916e24e8bb9d36
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: H2SW+S7BRWo0gpMeaLKUPcUellI=
+SHA256-Digest: X+Nw3Nly6sFBsToA3KjqlO9USRzxCJl/lDDtnk64ejg=
+
+Name: .git/objects/ed/49605bafcbab2ba66aecb6c9e318ac73a6695a
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 7z5pqutUhVIf7OPCyUPzWxJHHZo=
+SHA256-Digest: g56bH7b10fgeKRdGXRkLJ+9Ts78q2mY2CCABIkTzBVk=
+
+Name: .git/objects/ed/1aa4cb3a64afa24af6cf857e657b6206f63706
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: kqPEiVN40XhrZDV7eKY4CTd9Oz0=
+SHA256-Digest: XWbDnjt4HWW01gOTFVnzkoha3x8i9hRxewkyoGpFf80=
+
+Name: .git/objects/28/79863877d0d6051e588475d3596c1037be0215
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: UEDHaDXI5RBrAex/CsYQuyAZeq8=
+SHA256-Digest: bWNOulSTRcEsoQAMOw45Hpe6RTkS97ZzNyC18JyETKQ=
+
+Name: .git/objects/28/9ed85a638622ded954f71909f98da2c8c2d5da
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: J0p/bMFdu0gNB6jaKq8fMoJh5y0=
+SHA256-Digest: a2nC0lxP/3611HskImZvPMgrW/V+jhZemaL79hdNbuA=
+
+Name: .git/objects/29/f8f4bebe6578bd25ca8728ceabf577cbf5a098
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: RDGHak7NZXLkNhEBjadjM6kbuFQ=
+SHA256-Digest: ekzEbobnB6tihaXTMuJeOGjB+cn8zlqSbG/H9J4IQTE=
+
+Name: .git/objects/29/1a4db28352c117949244af1fc640437c3d5067
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: JYtJemA4XnmEc6X9OH+1e+O3JJw=
+SHA256-Digest: y7ZUzC3oOp/KNDuhRfDXqVvpiXoF7qVotxe9o+zNyVA=
+
+Name: .git/objects/d2/da122ef7bf8ea4664d57561567ab6552f4da67
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: vaVAGNoZjUOOuNIrRFPrRVjVUrw=
+SHA256-Digest: vhP3ankoDHad9STUKooeOXzjRsam7A8Rs9icL5Vd6Kg=
+
+Name: .git/objects/d2/91918867c0202d03ae05ceb5b7c5b3560d33d8
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: gvK+2fPGflV+NuEwEYWNs7wq9mA=
+SHA256-Digest: WiXct1Qxh9lN5KAT4uHh8IQyDxyJPFdyH8zg6Cv10sU=
+
+Name: .git/objects/d2/722070845befc97b0030a1dc2d5898c881be99
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Z6Vj3PMiA3PimUwzZ2i4iayacqk=
+SHA256-Digest: W+EcnXnUeCbr5fZhpPkwdO0pEHs+xmIYpItVsXfBjDg=
+
+Name: .git/objects/47/a9fc4c369a428e26501172f398a8f9f2d6b73b
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: qO1lKCwR6RbX8nnefJRu4do8rvg=
+SHA256-Digest: w5ET7riWduK2yb2n1ZrvGPM3Drgk4Q86iDOMK0KXQY0=
+
+Name: .git/objects/85/fbb1f7de8ca355443899da6f936335331311a4
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: b5auPD4so8y1q+7VQGiCB6TXlGA=
+SHA256-Digest: 195IQsgNPZJh/uQdpqxbzQeRJEHM82V6G/sGUAYBwBY=
+
+Name: .git/objects/85/08ada3d666bb2fa08d4a68f73c6cfcad7bfdd9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Oo89Juo4NjmMUMyB9cFoA4Jndf0=
+SHA256-Digest: t+6GtaZ69oRRBsirat+7Q+pK5H8WrZ3oMt3iso2PtRs=
+
+Name: .git/objects/3d/ec4deabf38a7416f05e308b2c6b76fc4d34ef5
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: KCedVqGvnVOEfrND5EKqnyrmtZQ=
+SHA256-Digest: IECNU3rxb8zKJEFVN8NdsuCDGV8vBRAWNMezMb5l2L4=
+
+Name: .git/objects/76/6728e3c7b5f2ab9e18e811b30d4c3ff4dadacd
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 41s7eLHHoN/EqCbl8OhiWMPvapw=
+SHA256-Digest: OxyRXJYcixPotWIJ5jqgxONCeA2CRGSjsLQRxLqzaXo=
+
+Name: .git/objects/97/5da4faca881883f332b5b9b00286bc6d35d238
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: tEiOHz0LrsRwWknmzQVx5dLqnME=
+SHA256-Digest: s1kd6bYRfIZ/5tVBBpt/yEhwSnVQUxDR2jmSRZ2H5jQ=
+
+Name: .git/objects/70/d4b8cfa98a1b4844ed763b0a817848a02f58db
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: SlVj96EOfn2pOOxfG4L+lRO+vbA=
+SHA256-Digest: tWFEI3KhkxHwPOE0+GG+bRV8KIj71XEw2NqAuoRBowE=
+
+Name: .git/objects/70/8aadd5dd9ee7a2b356f0b8584dacc1bfa97514
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: AZSOqH0pZijfkrepvEdBSKD/r8g=
+SHA256-Digest: ZRCZ8W46Ke7axwwhDiZ+pGiWPXkV6Hc9H2kwyiZYCK0=
+
+Name: .git/objects/99/da29251a644a5524dfed9abc2a84ee4959aea4
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Hj3BY71MyksxVRJSDAEhZ2O53BM=
+SHA256-Digest: 78J3KEzu0pBCQxU/bhSdvtnQuVaBVmx21ydI3v+JiNg=
+
+Name: .git/objects/25/e78ca9e35e662d4c67809fc24dd2b232f07166
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: PYAjrMirsvO78/ciBgfHG5cBduY=
+SHA256-Digest: 8QFn0UT19mQGDjvEU9r1ckLNdzSTIh/uHYHV1eThF50=
+
+Name: .git/objects/51/21d8c8e40dd3aeb1438a2b27dbec2e795873fa
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: iUIiHVRN1ABPTMjrj51dIZZwPr4=
+SHA256-Digest: vQ6GfxVwqKbsaq+BX8wxfI/YFcfTvb8iu3QYQV4cNNE=
+
+Name: .git/objects/a5/a257ec5b5527f95c52948d0f0f80eda8ecb237
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: RJHS4yYlcOkgsrKARNzqGsNG16w=
+SHA256-Digest: H0kygjc1Z8TPAPu1dloRbTJ/S4iqQxZycAWo3LWl1UY=
+
+Name: .git/objects/a5/25db080f6d5b8993114e350993e52e8ec334c7
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 1EsACe6rfpQC9yM0hF+gwRr6CTY=
+SHA256-Digest: vgVCP76JxsQUatFJhhmhXGNfEhxijgfKUpp/8a4aJ9I=
+
+Name: .git/objects/5c/2115737f5a72bb12b3741021e906eb69f092eb
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: xlqXo3nVPQfzxxrUNzKTNKJF59E=
+SHA256-Digest: jmlqtGsa6EJTz97sJ4tGmG5Qs+aCcQLtu1Ti5NbubRE=
+
+Name: .git/objects/5c/9b11a42b285253fa45fec9291ac9da43c12dd0
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: ZbHvkI8+cFNLtQ2dRIZPZwQzO94=
+SHA256-Digest: xfwsJ2Qy4EvlQsLtroA3amA5jd7lhJnOKODQpoHXMic=
+
+Name: .git/objects/03/df20962239a49457cc4f0572504a80e9b99b78
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 5jc/mg07s6QDmKlWJ82I85tFlz8=
+SHA256-Digest: MLCSqDt11IVcLl8BLVH73RHaziMyWTA98t0GfMUnFFI=
+
+Name: .git/objects/a2/a4834a95de6fa908c57607cfee7d5743e2d0f8
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: tBa75Fx1oxKaKeefGSUWvd4wMJw=
+SHA256-Digest: 2yuP+IIj4qBNSxm7d0g56blnG+ZwxYVkGR90KfXGZBQ=
+
+Name: .git/objects/67/7428f49972fed6b664edf80ac9eda7f4977901
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 9TcbcDCGmVhIsseiibezmoXFjE8=
+SHA256-Digest: tE81KzbnncMax4/4WQrqmb2VRXDl9hzD77qBqlGsu28=
+
+Name: .git/objects/91/7887e951111f87e0f04df46c09831af2b4a1f1
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: ZqZclZjEI9ld4aPioYUudxQKyDQ=
+SHA256-Digest: i6im88jnOtAaz7YaNKV/Ijt2ROVh1mmC88Z0n5a6w7I=
+
+Name: .git/objects/21/80a1226a87ddbdf015b3661e33f759dbc432bf
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: QZE3+X9FUG7KAHpgtxknVbhWRZU=
+SHA256-Digest: Yu9CSOypVP8QJo59LD2ZPtOh/t5Ffko47cz9tXdksI8=
+
+Name: .git/objects/21/2b133c7ae63e16248b0c66f17e8c5255a903bd
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 0XxlOcdWDqumLACshu52B/6dH6I=
+SHA256-Digest: BY3rE218LHyBMd8zFBITts1+CY4y3fqzdzzOlq09UL4=
+
+Name: .git/objects/21/4ad2fa44535a34a14d73fb1b8a3f4c26251019
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: jGZNshvwAPkJOyGnOp/oHqC+cXo=
+SHA256-Digest: 1mjhgO30mom2foM8hG3GOmSCS+8ZtbUXGlqatkapB+0=
+
+Name: .git/objects/e7/2871ad212bad2164cb3d7a39bbb71360af87fe
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: wtTqNcpZSXzIQ/cU+HIuHYtUIrs=
+SHA256-Digest: cWyzUqcsrb23dV7zij4LNbVy3WlTfqxj+dLeyicXa+M=
+
+Name: .git/objects/95/35e7dbed61d845d39ac757f91aa0d3a9624f3a
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: ZmMR7j+DLHZQUqD0Yj0EheDO7+s=
+SHA256-Digest: zPgfLS3z2U6AN8ZkeGnLXzEKuwiLR8+DfCaXPl2mNC0=
+
+Name: .git/objects/95/28782d83a1d879f54677d9c4614c93e93efa8d
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: kYN4Cr+aYj3s43YzXo+EZP2RJUc=
+SHA256-Digest: 2fPrY9UbIHDFsf/Iem8gVIWmk0/LTZHtTBxRXJSPJ0E=
+
+Name: .git/objects/95/c91d8daebe296daf4d3388a7921fdefeef0657
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: MhLuRd7qY1WVYhNQ3+sYiz2/C20=
+SHA256-Digest: OEET1r+jdEN5tXoyMeqeCW/8GXQptYlTRZovuhXeYoA=
+
+Name: .git/objects/fd/60463537b8eb6fb313bc2ba50260140df04289
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: r+awwZ3Eu/EqORcefnRHP347Muc=
+SHA256-Digest: bo0MBxVeDnCDp0r1BTtRekHudadkoQcfsH0dDhkbITQ=
+
+Name: .git/objects/fd/33856da57701021ad9fb899f6a054657b49fa2
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: sljMyOyAQ0tKJ4GKzlWzFnOVIN0=
+SHA256-Digest: 6sxKKof3IVC8i1hPB7PZMshzHZOc9TjQ60yQO1ADd/g=
+
+Name: .git/objects/1f/fdd2ecb3b48c9c700b1846eb63cd70101ea728
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: /DwaKheK2ftZ8OXu1lfmFeb8xio=
+SHA256-Digest: 5Cihtys0lkIi2nBaDKKxkny6Hh5t+4nSJpD8hr6Ove4=
+
+Name: .git/objects/58/4fc82f9da38d0a872a5c9ccbd1cfa994bb330c
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: yOSc3q4wM7KIOkxtRI4k7x9oNrc=
+SHA256-Digest: tKYTywMQd0zb/1YYkgCIR+jnVMqqmS0DvJ36Odmijak=
+
+Name: .git/objects/77/519807f12ce36bb806f3b128eade0ba37d92fe
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: tF5FbbKzzT89vYleukUFzG+08mY=
+SHA256-Digest: 6J6d2SMiU7CoZuaQ/Y0GLeIsHHUMGQjAWO1S8m72OXw=
+
+Name: .git/objects/cb/a31d06935eca7b3a742fba11461b3ac47d9500
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: rpxnPBlL8gnjWcK2zm0E2utU0xY=
+SHA256-Digest: EQrHiRsDLcBl4/y0TDXOqUmc/tpWcE38nVddCSedKwk=
+
+Name: .git/objects/c8/635d8efad599c15103719f178294fc970942d2
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: gLK6fEvknqFL2pI2rUwpsg7vA4E=
+SHA256-Digest: XYB+ZsSE/RisN3/x0B8aNqlR9jTKB+P1VRrYG88duMg=
+
+Name: .git/objects/0b/44b1567f4013bd33f44e749f5eb4e1cdd59df0
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: VjpFgDhAGc+8z0uDSeqkEt/eduU=
+SHA256-Digest: ctpJxYng8ujj8SWVoVOkC6m1CPyPTW4dbEJyJ4a+KIo=
+
+Name: .git/objects/0b/35e323dd4edeed02923a8d17ba58d424b1ee2f
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: NHLbONK7512M0vk5A33n5eieGxc=
+SHA256-Digest: pXaEKKtX2M2ujrNWtgS7KINDZzpU4WgVQ5NDwRMX324=
+
+Name: .git/objects/1b/dd93686295eb97d1d31624bf94d806d87d99e6
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: rsCt79WhlxgKp/fmPGaQAPyeMBY=
+SHA256-Digest: HCWf+8j99OoPNOIdzq6HOQcIztgQNN8cQu3/j/ANQyk=
+
+Name: .git/objects/e5/a457ce4e56496a45fdc33690e991a59f29fa58
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: jllTSWwnVQJy9DF2yis9lD6RSHQ=
+SHA256-Digest: UgjOk38M273yd67kJtVo1VvANxSzIv7YuiZQ4qSCGz0=
+
+Name: .git/objects/60/29741ac4bb7b33f2b69b07d8c6843b6b525696
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: IqdLFuNpJ1bFDPJ3Sj5JE/P659Q=
+SHA256-Digest: /UZ1teQEXzpXem/tgOlUjQxlWixTfVi5WNzWt0IBcjc=
+
+Name: .git/objects/9c/62fd3372e0d04276d97580fabd4610ce0cb72f
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: zJ8vaTwvwqhcBAEQAhsWrpMYSSc=
+SHA256-Digest: M3aTjC47qvdveKpreGZGInD9dz0pGkoTLyuHAi6cfPI=
+
+Name: .git/objects/7d/d04c03a1aeeaa29e88f7f6238c8fcb0c7b7f8b
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: PVsqjNFIWoYU9HjdrMXqT7NmxWI=
+SHA256-Digest: b7PZeNZOFoN9U0hkuKRmT9QEmpJJ1KAPnXrD0YJ5+GY=
+
+Name: .git/objects/bb/d54695a645b4c979f1fe64f8546c95e41a1b32
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: fLNnj63uUMSTIdp9CxkXw7oMJ30=
+SHA256-Digest: yir8forw2bQu9OuIX8Fb+c9kIKPc6QP3tUUAtB9j8cc=
+
+Name: .git/objects/d9/b059d420cfe19285af497486a1c1a080f74adc
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: wdtvB3xHFmbq1nau6pPILi3ylWE=
+SHA256-Digest: fJczXncieppZbwsCmRUOsw7JLbEK5lCR88GPyjFaYfA=
+
+Name: .git/objects/7e/db263e3b12379a3fe3a197025f8a8482be1e3e
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: hK1EZtLJCMXLBBfYKtNbon57XN8=
+SHA256-Digest: aNQhystCTE4sR/3Hjntpb9YtT2XRALYaipVkgjO+Gog=
+
+Name: .git/objects/12/a0f4e7c8fc24d2822d62b661af2fcd75cdba7b
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 1L06BBWfBWUaUxhK4ADcwHWWA4Q=
+SHA256-Digest: 85Q/h0gJlWUj+Iy6SByIqyj+JAOOiNHIvd277rRs6Gc=
+
+Name: .git/objects/f7/b0ac517951b72676a67596445f7365d5c69a08
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: FP2eJTnOcifpegB92ZhC2jUUe6s=
+SHA256-Digest: WdWp2sH6SQ9DbliJwWQSjL5OU08B7l4rZXIaydJZxaw=
+
+Name: .git/objects/1a/0a400c48a8cb4c25b85d655c43e0737b854ebd
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: huz8x+n3YAtZakabSh+HH2nkozA=
+SHA256-Digest: bNNiYqDuRf/wv7rFjVmoUhPVQroOGdwHoh+z6JtPgvI=
+
+Name: .git/objects/1a/57973242eae739181940dff26aa284ecedaa25
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 8KYAnfIl8Z6Akm1MSOAdZahvcck=
+SHA256-Digest: hkYYJyD7qwrhW8hSHr8dCDT7oCKKnJ3pgriGrNaFUmM=
+
+Name: .git/objects/d6/6e9b13854826475740b6d456241950dec74adb
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: JTn2bGziTfnZgjCfOi/tgB5B9hg=
+SHA256-Digest: 7dMA8rZ8/oJak5Teb3qKUFeywd/6ehlt32PXDJvHFjg=
+
+Name: .git/objects/d6/a4a308bdbac224c696f12ca117a8a5c02cfcd9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: m/XiYLpLilxviwNwpVACrI3dhPE=
+SHA256-Digest: hEvkddxWwvTgQ9ZrxBABL/r4DmkWTWwsRZ1eG0Lg17g=
+
+Name: .git/objects/9d/6aa76ab29222727ee0d032397eec5e1014f883
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: zpf+t+dFvgOSDU+msVIatt4HXGA=
+SHA256-Digest: kTtKt9lrRn8RyVkbab4ytAlfZ6L1u49Y97P0A8OGiA4=
+
+Name: .git/objects/9d/5216ecb2d780baee9e914614f386e0c25e2f25
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: oJJNCcNEJ8UoaFRwSh8VnWjXNaU=
+SHA256-Digest: 6GP/k9lbedxyQcnXFc03HarLrNW//uM4NrDuny6Mle0=
+
+Name: .git/objects/9d/3b846f45b7b22a1090e56f1e1ce7bd7a09fe2d
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: xD78RL23Rk9lXYlJYzcaWlSZ2aQ=
+SHA256-Digest: MZ3FzITOi8SyR0SLEgGQQCQsfTaxSDAHcBA0h+zt/QQ=
+
+Name: .git/objects/9d/65b7dc7001cbe89483af1bf3e6319ed5b55988
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: yKsNYiEGHuQqDUL+pIbLZGDokhM=
+SHA256-Digest: agNHi48K6tekenKQKcotRGDMbKs2VMP2oALXN5OAxsM=
+
+Name: .git/objects/9d/1fead90f858131fa979b7e68ff1e1bb0103bc8
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: IoIBIblE3EHBJdOkS0iNW4RUoLk=
+SHA256-Digest: OxDwisPQGuhEFyQfjsPTyCsX3Ez7wgZ91sr6IvVvyx8=
+
+Name: .git/objects/9d/7ab2e000affb80e123dd7be0a305b9f1d07280
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: cq8uKp+4/pLi8kW2ETugs7nACDs=
+SHA256-Digest: 69LPxjpLccGKxtaZBy7wCawxHuMpNneL67ROVeBZV/s=
+
+Name: .git/objects/1c/3b34d30808c7844cd993078d07b31f25d9e26f
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: GWSoK/xtD1oJ3i+wPtFT5471ZRY=
+SHA256-Digest: OW7784sQP4RYxn16suY8ICXPHY76Mz5EtRzc1lPbRM4=
+
+Name: .git/objects/1c/e0b18542bc59e03de09e957ac357e380c42314
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: MVVbCkXZZvtYuuGxtZzd1HU5szM=
+SHA256-Digest: IJ0pV6Qq/1Nnm0mxL5jFVZ0Cm65x1oSiL1Dxu7+9VW4=
+
+Name: .git/objects/1c/9499580069e73c78cdcb5b644f1430b1dc067a
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: PfplLrEuwxNRhZn1pZQqQKLleaU=
+SHA256-Digest: g+kayqqz6FyOclxyfgANMMNbzfbs6ZGT4Mvcth/9mPc=
+
+Name: .git/objects/1c/31278b2a068f8539ce902def7c124581fec585
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: oL5PBMKywAodw2qZ8pgig+GUc5s=
+SHA256-Digest: gTJKykCmbvf3ZBN4u42Q7ZceUK0D8gaJEokq6i5GgbA=
+
+Name: .git/objects/8c/48ffa2d36d9100ee1cecf2cda0e4492398f997
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: fSIVWxbc9EVgmypCEF+0Mb1i8Vo=
+SHA256-Digest: oDpB+vf/fc6ee8aT8aDINnpg9IcRJ8C5+CE3+GtVbvQ=
+
+Name: .git/objects/fb/28f969797e8738a7a45d67203c2186d442d6bc
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 5W28p29AhVg36I1VbbgTQjSRKiI=
+SHA256-Digest: 3nqzfMnyfkrsvAtuR5PcvOP69XVfNQe4CuzJHmiVy74=
+
+Name: .git/objects/e8/51b89fe67d1892a4c516a313cbe26c9a660cbd
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: E35EoKQa79MpSHYqu1YYxgPrSG0=
+SHA256-Digest: t53uEJ2p2xKqcSv0qW4X36RYOl7hkStq2ePXZcsEqrg=
+
+Name: .git/objects/f3/9d11751c10d5b0eb7e679cee9bb0cb259e44d4
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: yYuMRj4lHhKfYE9rstH38nj+Few=
+SHA256-Digest: SNBgFZzLFfZjmYzHA1sG1Kw9v5JUlGWhcXPKjiGHSk0=
+
+Name: .git/objects/7a/f295f91b241e2a9433b6d7cfb43e2a6b00fba0
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 22UV5Cdy+A+pdaM/mH0zl9egwvs=
+SHA256-Digest: ZRlNfo+CUxCJ0alfnyHOCEREBZlkLEcgp6xefS1Zark=
+
+Name: .git/objects/7a/aad765f59ad29106b59d599941bf218a9c402c
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: oeav+Q3MUzBH1z7KAdSBRfAhkW0=
+SHA256-Digest: t03UBTaEGxpt6sx2yGS1gEs4ckh0ojKVSHdMH7jsdMQ=
+
+Name: .git/objects/7a/fe5a2022e439d92169b9c946af4614a40960b9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: nQYrEC0chslkyMAkmqKWmJfVo6g=
+SHA256-Digest: tb5MBZxZlLl/+Qa8rQVTDyilkB9Uo2ryeVbvvR7cKdk=
+
+Name: .git/objects/7a/fae16b7b91b9b4b0284d84e7ee6bfa15c05bd9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: O6ikb3g1GOf42HUmcuxeIw+nSFs=
+SHA256-Digest: dPaU3VwRaRzjexJsHZh/ILNGng8D6Myde+K72quc0WE=
+
+Name: .git/objects/df/3567d4acf1f8ec555c924131a90c55b8551417
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: DMJCtOAx6VpJDMwvrDcD7XzmWu8=
+SHA256-Digest: sZEkGLMT+UgJMMMZYoT4xN83EMJXghHbAkftcsIEBzA=
+
+Name: .git/objects/df/05c16e635a6e4036cdd07dad1524070ae7acb3
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: T9jnBkYWM5s1AiKYseu/eoGkYNc=
+SHA256-Digest: Ui0l5jRIbxtclmkEtpKeEe62q7/mMtJbuZ0abdj9bt0=
+
+Name: .git/objects/c3/fd9c72287f01fe84fe85ee2460cd800a98d0f0
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: B0EVcbIcYUAsZUU0bZlUVeP+Rvk=
+SHA256-Digest: Wj7EAWOOWjOI9ZCPDHth1NWBwCL+HxB/vxBOXtxANQc=
+
+Name: .git/objects/c3/1a1b8bf42013380458fc9e76890352ac9dcfb4
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: XLuqwC1t2dX3gpFTy+1nvcwhq9o=
+SHA256-Digest: 9MpCvow6YHpGTEruVmn/PltkC4yHb8Ihfr/xtWCJ3kY=
+
+Name: .git/objects/50/2b0717c1eba5e650c3398a954ba4316a9982d9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: G3oE3xLtxBwhjO/6BFoOLh8RHcE=
+SHA256-Digest: ppBzLclWFarkNLit/qiMX9fsIR52YVF7Gcx+ECZuypU=
+
+Name: .git/objects/2e/82c34f8e1160e15c0b9f2d567afd190bd8b2aa
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: ODjKqNPtrRofay9evSsnb5nTe5g=
+SHA256-Digest: X4qhHiMGz/e/wc7+A9PYdFJoLaGTEjp5KLB9CI3TW0M=
+
+Name: .git/objects/b3/9f33383248fb66255259823fbf39892882511d
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Q+9QHg4xvhH7qeV2svL45SX0r/0=
+SHA256-Digest: 6QRb71K5RGKIgldtoEwNnv/lqfzBsokU0KHNZz40y7k=
+
+Name: .git/objects/4b/c6329eb971b9efd66e98b90e50ed86f9839538
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Ip0ltcBLEu8kA/mlneWVKDxR9kA=
+SHA256-Digest: 5F2brPHMAtyujdTfLMalGloQkpyJYNO1sQo3kV/mlaQ=
+
+Name: .git/objects/a7/4128b43b7a8d16967eb4fff1c6f19d24c89313
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: lSLIF8Cx+jV20KyttIMRrUkp9+M=
+SHA256-Digest: dqWquxNBSHaY4QrG9GY9f8EialgQhzu2eQ/AruQFpEo=
+
+Name: .git/objects/cd/c2f9e5459521b3479e2e0a098669d75843828c
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: EEfUlkdYj9sLthAxEpeRSt9FoUk=
+SHA256-Digest: Pq7ek6T56tCBv2xxv9b+z3hs0MAO2q1nGYxWoiEIucc=
+
+Name: .git/objects/ad/0fe86c867bbfd3f418175752602b0f808bb7c7
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: StrX+218VfO67Y3rwObfuI6YEAE=
+SHA256-Digest: rd3YmDCCjR93jz+6bosliNmtk3BrqcUOMsJbX56YX5o=
+
+Name: .git/objects/69/d86bdf55c2e510ca7f85d3347e3b8733ad41cc
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: GKdGPW0CUtHGoV2BMD56KzhkGxw=
+SHA256-Digest: FvAINwD3PEsekG+4mdBALPSHvtZitUf8kgYzE4m7T2k=
+
+Name: .git/objects/f4/a964ad9c4fad7c1b0ebe557701abc36325a4a2
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 1FSFhOGmuGlGd8ozrHpWkwk0rqM=
+SHA256-Digest: dvo1J2yCpGL382L4QXF3sRy25GVkbHJIyThMqe9KtOc=
+
+Name: .git/objects/8b/18da9cc40bbcfd78de8be9e860ca45745b9280
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 4oivKzvk1Df/CLhnf/8MylFHL1A=
+SHA256-Digest: IUyhIIs4saCswI6dKCQOrLZTPDymSvR2/85CBkBx8t4=
+
+Name: .git/objects/e4/881c70fc497e1eb4b60aa489284948546e30ed
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: qR75z9NwXnx623WO0yrESczjg1k=
+SHA256-Digest: sKTbsHkWeAW0W1N/c+wL/nhdczFTC4a838ew2xJJ8OU=
+
+Name: .git/objects/1d/7abdb79805f194145b76549c4d3b407b76c3c5
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: NFafJ2CBDJwI2LpguQvOWI9mEK8=
+SHA256-Digest: wvxjtIkaLblRpVwCOiNyFXYlJQKUPFKW7zsqyJKmBUY=
+
+Name: .git/objects/c1/b3792bae080fb14d5b5763d21533cf2bdc0f2c
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 6AdIisePKSDM7HTvxJkoPoyscZo=
+SHA256-Digest: gSXX+sBi+JEPzSJWhxZxxy+vLGTlRTW5zWcdIsb3c9k=
+
+Name: .git/objects/4d/5a8e5e908bf5e8ffc4c3b7c2910ce26ed83d6f
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: yU3Of2fQPoHFQZtN8Xdw1KOYZ3g=
+SHA256-Digest: PLE04QRAoNtZHwV9S0X2e6v/R3A7+L5iZW5PpHTpLBQ=
+
+Name: .git/objects/2a/95a3b5393d29d77dce1ecae8abbc6e67d311f6
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 2KpV8gVaxMZamHUNfDJ2mvPBEbI=
+SHA256-Digest: KC16LOMpROTPaI0ZcCJZcq20C2a9rN0It2dTtPy0gOI=
+
+Name: .git/objects/82/10d7dc95d15783cff231f40283f529512d8df4
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 9A2jpZolCNmjdq8j3ejzLcgangQ=
+SHA256-Digest: n9GKi53nHqnSlEW0ZBgVsY45jNQbwPOXpNlTrqcuw1w=
+
+Name: .git/objects/fe/2b9269df635f28c0cc8ffaa937ebd3f269fea5
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: j1A2nW6J9LInflYb0PJvDCDlgAs=
+SHA256-Digest: 1U1Yg1XcqDANBH0+LRShbUZX5oqHYnm4bO4AjUUSmOU=
+
+Name: .git/objects/fe/b005c763c3f3e08bc6fe1fc50fcf1918d8a330
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: I/J5aMN/8anNYjgIDANMOI7IaGU=
+SHA256-Digest: yKSuML67VG/csy/VAsETzPLikqrt/+4h20ZqI5aWeQg=
+
+Name: .git/objects/d8/faafd4dcc6f62e13c17c5b2c8679990dcababb
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: qJGca7O6Djq2Nm7kBmFvfsfjMew=
+SHA256-Digest: C1QNqaRZDnIzYubaopAf8GyeJLheHZZBwnhzHLeQByA=
+
+Name: .git/objects/d8/36ac0e8e2d36f904827673c8f60024907d47a5
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 1IGum0BEaI7rjB7oauzUSDv/NoU=
+SHA256-Digest: o0YHL/BfnLReXe/oDoMyQNfm/Fb1/K0IDJQ+fkm9i8k=
+
+Name: .git/objects/c5/298137aec8bcc037011ee03e7777e41b3fc0da
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: v8J15cEp690ffAJGO2eT960o8b4=
+SHA256-Digest: Xt6mfrJKhiIqH/9ALmccM5BPIdB6OYeEwrWer7dj2us=
+
+Name: .git/objects/8f/514ddc5bb95e772e135440522adcd9baa648d8
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: zfZ3YyEx0ekW0ov+rpX1Xtw9NA0=
+SHA256-Digest: YTjRv1r25xonrPqJ1u1aYTbBRBVKMV7pDDxSz4/uyyU=
+
+Name: .git/objects/8f/f532d3c3609b4109d5d7e09549b2d92994a847
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 7QkClgZbyII2DSr05uqXKOBXWf8=
+SHA256-Digest: r5xO6Y5rBfFARedQ1u8pDo2p2Y3weRFCmKnRvVCw9X0=
+
+Name: .git/objects/23/a5ae728d0a0d6fb82b28684f203a7b0f779735
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Swn6ZhpLL4Ps+EgQE662L+ErPwU=
+SHA256-Digest: EGOaZHS4jCRyxGB76qNYCuizHnDb6Pztp3JxknP/mKk=
+
+Name: .git/objects/23/60329f8a74ebdabc5f5a629b0f4be38a1204b6
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: aYIQWeJDnjnHAw6HYlBQ00BvT14=
+SHA256-Digest: Vyj6U6v6O10CpBg+LY96QZ3Krx6W2eiUgeeeP4POv54=
+
+Name: .git/objects/1e/47b942bc7e7e70e73706e9e6f41dd9eaf021c0
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Z9x7qQJfwX/SBUT/ssE96zKFDT0=
+SHA256-Digest: sFqmnAlZjUHe4TyUHocsvDYAMJhnuInG9qW36tpyUvY=
+
+Name: .git/objects/5a/5da00dbcc6bddfd5fd2cd031b0fc3db9def3c4
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 7LIJUd17zrMgKN0bEfnHNgWtplk=
+SHA256-Digest: w/+hxQGDRioCqNc//7eJ/ORWCNVJWcBUQJIC3wZ/uuo=
+
+Name: .git/objects/a1/0f279eeeabf65509f20b45cc3c831a3cfae630
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: gQzI4VSauiGo2X7nQsu1crvrCtI=
+SHA256-Digest: j/7V0PtvVpY5HNdkO+WP/p4NBGrBLNCTUF4dL5+ZTiw=
+
+Name: .git/objects/a1/8b5dd2e4319977c810c7d4a83c435621e22f1d
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: dW2Q7zdbuuZugUho5ZIr7U1F8Gs=
+SHA256-Digest: eEk/GT6amF5HB/kOxGF36fV/U73/pJx/3VQb9uV5jzY=
+
+Name: .git/objects/62/04505f489fd6f69bd2c30fd66f54acb8c6acbb
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: gDWhUByzebmPsVYwvfSNhTlBI/I=
+SHA256-Digest: fIlpV0pZybvdCOenYSa4oaDBkdq8pwSMfRUdIzJhFT4=
+
+Name: .git/objects/9e/dc9971c023dcb915e411ec2457c50112e16434
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: E6tsu+PU/pMozIWwVm7ifKOFVaU=
+SHA256-Digest: RyHbnXmwAPPXwrQHu1bu7gHxX5ukz5Ya4PEagG2r1bU=
+
+Name: .git/objects/be/6aa83cfd00fe9025ac4c8154ff96ea9861fb34
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: hptQ7Sczpy2C7WH6GQU9XdUtz+g=
+SHA256-Digest: pLjbhEBSvPNsdbO6jbXvRPasWN7wnIjhJZTQ9eZ000c=
+
+Name: .git/objects/be/cbd3fb2201f532597a4fab73f9683450a5e312
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: G9nrYRHy3EsEDr4lcDrMjZYs6k0=
+SHA256-Digest: ENg5IC32mo+YR19ZYHiIu9jjDho2Ea0RjbLlCLGBVTI=
+
+Name: .git/objects/44/1a9f1abc8bb56468c7cc59b6fd141f07345857
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: EB68Xce8GBhbhE6usibxhnE/LSw=
+SHA256-Digest: +jQa4ipQ16ARJpSrbEYXyuCH0f1JDJJ7nspPGgBuo5I=
+
+Name: .git/objects/64/d928da98a22194683bbfca7a9314c229e04675
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 9HUmXrmNo8HKtquYJAlhAmWxkts=
+SHA256-Digest: C77YLrbN2yGMkmgel/Gm78wj628c4gE4KFSLWw3mMFU=
+
+Name: .git/objects/ce/05d4009d13642eedcf427128ae3fa7955e855d
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: s3oq0H7qPw7jsuzPBX5ph2YdamA=
+SHA256-Digest: d48qDBsXgP0DzuU/YL3QtV/apu8oKWsOptI0ar9TLPY=
+
+Name: .git/objects/bc/fcd70b4b3fb836a13aea2c0274eff2a97f9139
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: U1yRC0ZBq08wjXa78S3cNwVPt/0=
+SHA256-Digest: 8lNlVuOn8NhcO9zUXzQvcbxxtnpLYHTT5wzUwFrTNAI=
+
+Name: .git/objects/ff/f09fba85ec3e5c89064cf8d3f479519175981f
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Af2rSf13IH+KvCnWCalobBo6cTI=
+SHA256-Digest: jKK761bbF5/R5O4zen5/X8PhJ8aKDFPikpoBx0qq+3E=
+
+Name: .git/objects/7f/dbade8be49cc5332a3268c7be8f06eb2590bdd
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: JTzXxqXt3J4UtzG/jXM86z2Icnw=
+SHA256-Digest: JiroT5jqzYIr43KyJsP/v4dFcyXR8ka/HA1DhEQX4GY=
+
+Name: .git/objects/7f/115cf5abc045f5b2ba3105cf8d7eddd4db014a
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: XkuMXLQD6hC9pjnNbmOhJny6WpI=
+SHA256-Digest: nxhkVsKpsazxqH7G31I61TSmSrEzLxVAHGWTPjJ4liY=
+
+Name: .git/objects/7f/b4c051aacc39ceb431bcb8c10a099ee07e9dba
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: nwqxVJS/S1uo+fn9WtCrIjtcjn8=
+SHA256-Digest: C9lZZp2jfCZ9pGHu7X9hLv9dKY3J3dtzXyuEjiTtSwU=
+
+Name: .git/objects/7f/edcd3f875b2b135747584a37ca7e9112b80d5e
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Auvck1k34g7zmIs/QR1Ohcrn3lg=
+SHA256-Digest: rsYPtdfJIdDFaEQZp+K7l9u1ptd6QG1SkpzGzewEPMo=
+
+Name: .git/objects/7f/20b8efb98f2f4c9176c5e884dceb3e1a92864b
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 17o1v5kKpTzm5nvHGHDauVzaThg=
+SHA256-Digest: R9WatK4U0bb+bPIYX0wFF0lCXxHzHwOLgfY1nCTd3YQ=
+
+Name: .git/objects/06/2cf21e5dc6027db3d18a10c0dce8e8051563d9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 7Gqw3F642HuRSs10VTfKaoB0e68=
+SHA256-Digest: UzbJi1uKLDP2FZ4/FSayDKbAN++/vAdtMafaXVRP1Ec=
+
+Name: .git/objects/06/645b6dec661f4b1c3643e2835c86bfb6bec6b2
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: u16LKD6DaUlZtmqlCfFPOTUOZLM=
+SHA256-Digest: LG2UWbwwJSPtnJMjrtXiRldKDldCvujW3qAmrnpWTCc=
+
+Name: .git/objects/06/458bef17f532980bdc8df43a05e838ada3a6b9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: zelxx0nh9JHIedZhfuPFLTHl+Ig=
+SHA256-Digest: 7jccIr32WIEtS4L+Qvg8Lb2kVI0xcHpd90xsmBvgQss=
+
+Name: .git/objects/57/10d2755570a5fdd97c261e40b50ee4d411c66a
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: k4jsCp53l3eM9mccL+rCLxBPTgk=
+SHA256-Digest: yi7t5pRxDyxeRGmyvvbGw2DEHaYYCdO1DDvn/E1ya3c=
+
+Name: .git/objects/57/e8236827a0cc76f6d032dd048ff7cf6fa1aa5c
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 1Sq8hUSMMVHyNFdVcXS8sM6uD4A=
+SHA256-Digest: aI1K714WiCRg/Z8e8x1GfkEmDTUKWUtCpLbE9pPx/TA=
+
+Name: .git/objects/57/8b498fd564c890f044c1cccd99a330ec2ac811
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: iv5wqnyulQAOXtM939Z8ijJLdAw=
+SHA256-Digest: /o8bySUsUEK7sH1MIZBLWw+Xby1H9QaX5PQGMZH+2ZM=
+
+Name: .git/objects/ba/a1bef3faef2c5cbb8052c20ae8ceddaefa15c3
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: PYSsNXH4dYuwzS3lA0uxWkaa2uM=
+SHA256-Digest: U6VcJAD8cdNaV5BT891mm1ZenSoB8ka+/616zSTFu1s=
+
+Name: .git/objects/db/b1be49089f2585b0e55f8c5ae4a759094f8210
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: mwIHm/05QKieSabRzyh8l0hYkbg=
+SHA256-Digest: o7ZR3Uv2y1gvZ7Zi9HCwkok28BmCd8dyhs8Vlz3PamQ=
+
+Name: .git/objects/e0/183b20dd9863d70ce854b066c0ff8a47517173
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: JFi/LOwBL93YQ8V5L+P0/z4AzUA=
+SHA256-Digest: cLVMvix1ZhkX2npcjjSJKyMRluwcturq/bFUxFUz4K8=
+
+Name: .git/objects/e0/cbb68d4d7380deace5a5a5aa84ea36d8ee5445
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: sAnj81S7X6BTuzGAPsxHqhTioMc=
+SHA256-Digest: Yi9qW0nqDEUHvsvdm8x8BIQRzwRbzeGZFLpqftboEZc=
+
+Name: .git/objects/e0/16d691fe19d95020a086763092713f2c6b62cb
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: tjcharThXaGoYJYIzPg/OpuWra0=
+SHA256-Digest: Rc2GJ8Emh53tDG5wFbsyJjKoBSh+wLCayRstJ2ynsnw=
+
+Name: .git/objects/2c/6b10d0f19f9435a589d0690b8aeaf7f7cc9e45
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: uv6DqoDw6HbjIK+gxLAR/j+iY98=
+SHA256-Digest: iPn4xwV/3t4jGt6Jsvd57bqrxBWuepwC1mGJqcaMveM=
+
+Name: .git/objects/2c/c0196497b50380309951b3b2b7a95cc6de4bf0
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 1qWiIxM3IXwdtaBk2U1iB4BL6sE=
+SHA256-Digest: CmxXvTUxsygJVMG/qyoJ1LDZezZdzmlfT3qef/nFEEg=
+
+Name: .git/objects/2c/a30ce4a9ec146098deb5b8d2ee6e10beb8344b
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 0+sul50Zx9Qddv8TwaUk7EIq/R4=
+SHA256-Digest: qM5yM1iUeL1mBEQqULXS74ZEF8wYC3Lqj582LD8p8HI=
+
+Name: .git/objects/cc/9404cfdff798e56f29c332151eb3603abfe644
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: L/ILVXddM8Fjnt/fNQv+Wd8Tm+s=
+SHA256-Digest: H28h14zX6OM9eisRJN9DTsa6z1tA3mv7YtnIo7QdBas=
+
+Name: .git/objects/81/20ee88d1349be32c05702ebe9d3dfd0cce9533
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: yBE/gmh3dV/b3kGWqfZKFnOGfY8=
+SHA256-Digest: Px5pNAHmj98D2oI5V5svqWgphFoDxik5J7Y4JLs31w8=
+
+Name: .git/objects/3b/a83d3d488d5600fa130ee209cabe446e31b072
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: CM89us8yMR9SEQ2Ti4WGnyKJinU=
+SHA256-Digest: ZxMzieH4FAO9yUZ3wQ31H6Ul9JEmcPUHicWD9uRPKGE=
+
+Name: .git/objects/9a/9a646c3a2678090815de2a126b4b19714b88d1
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: vwxLu1gxJqLahrub0y9bgewpuMc=
+SHA256-Digest: v/0aE59CDV7qxBt7cJq/Jv34vv0AGRUHUZAI80ajYoE=
+
+Name: .git/objects/9a/5a1b99093430cbae7313588b028aa441256bca
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: CDYwLYUNK0BFpH8rvWo00hbfeVE=
+SHA256-Digest: s9/O2afxHsMDTgshsNYJRu5SIgVoKsMSjpHu/+71G34=
+
+Name: .git/objects/9a/25f93743ed3a61a90398fec4423a4d668b7c68
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: MXDWTDAzPArWac0GP2eW05M/Qqc=
+SHA256-Digest: gOxD2AO7FxzuMT+rRIAt0GtgBdO/IeSSqNNF7kt4Vlo=
+
+Name: .git/objects/9a/f4b4d1c0d8c753f4a2eee26d69e7ae747409ef
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: xpCsZSE87VQWbJfHpZmVYy4JHtA=
+SHA256-Digest: aBpnHXaQJDnSyWIsl3Kx8YmuTQ0Hif/MJzpl86HbMIQ=
+
+Name: .git/objects/88/acd91a0ad8ea4a6ecb9b2c8f32cc5a9744edb5
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: yOmHb9ZbZT1UbgpqZKBkDhi1WM4=
+SHA256-Digest: 38NAKyzAM6MxpKojuLbB4zSK2zIaUSdbHnqjBJH2eaw=
+
+Name: .git/objects/87/0e425bee95385bd5f5b1c71b7ba43e29e1fa44
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Ve2rzHx/z7O83iG5EhxEon8/2X4=
+SHA256-Digest: zfyqdTiSIISxkP0htLL5LDSz6AWDKtmwFCT9nwlyB3s=
+
+Name: .git/objects/fc/74eae721a7cc0a2109969f3d87a045f7602112
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 8bNIoRydPendjbXEjgxdAXzvugA=
+SHA256-Digest: AfT3PUqIFhULXy8uudfiXUMcyilvWtZZqcZqzxWdLHw=
+
+Name: .git/objects/fc/c4ca7e541c31e20e2205a35952b1d1c482098d
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: /eaa0dFCagSjpaPNkiu2mDkoYcg=
+SHA256-Digest: 2m5o6G7NyVYMAwyoNIJvw1OqUzt4IggyWxYvtsluWAY=
+
+Name: .git/objects/13/3e627615dade88bf9f0757ea41f230b6c83727
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: E3Ww4CXuXyOWUJMNIhGCgy/U2EE=
+SHA256-Digest: n2cxqj//+XIFbJg1N+1N1/f3nk6JplOm84Nh7Zlh0ZY=
+
+Name: .git/objects/13/cdf1e29251f34562cb49e312d140286ae98d91
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: beunWLjsFAW23QmeUbXFlx/PpaA=
+SHA256-Digest: gjy2UEsWNQjsLtbZ/Erh5zhHR47Hw1VEIrTwYVFSVxo=
+
+Name: .git/objects/fa/44d70710921284fc1dbdd6d68315e496093871
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: mfQ71tY8RQJJQ+P9SSfHolXjkQk=
+SHA256-Digest: UJtTYjBpK2dK6KsAxTWeT2VG57NOLVLM46zenP+Zm8Y=
+
+Name: .git/objects/b6/668090312182df0e9baee3d5c695019c69051e
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: ULCAsuZjNmyyqe1XoSmtbESWC9s=
+SHA256-Digest: OaXv/+ayk0PlcB3oln3lnHWlRbm22AXZQ3tdWQIte+o=
+
+Name: .git/objects/b6/a3409fd4c9b0b6b9f82221384c27cee9172da2
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: +pD2S3k0/2GOQ7oeei91zVzBdT0=
+SHA256-Digest: 1NBXsksFSd1vOeYLp4ZaaqxTBxW5E/GiJgtG9hu0F4w=
+
+Name: .git/objects/d0/f1362e22b3af1e614ed6fe1941eaf7b94196bd
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: go5SqHyKhvzq8m9YwZcgxL5EtJ4=
+SHA256-Digest: ughngKALJ7VNlBIcsE6VqOHoMLiV96Dixv1FPTt06BM=
+
+Name: .git/objects/40/7ad8cbb34a5e9bd5953a782cf5d75c740eb434
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: rtN6IXTZvLUpD++yg7Gcm6fEoSY=
+SHA256-Digest: 5KJ3Znnl+eJHkmHm7/DDUxOyidB6mmCP9nv8DC5E+Eg=
+
+Name: .git/objects/72/a83d46506669059d626a2231a73547a4b5dc6c
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: eNwrVZ1CXNzNDqaInewPp5Hs5DI=
+SHA256-Digest: 8tkws4HN09fncQl2T81E4SgMzCGngsMVK0ir2w9cQvE=
+
+Name: .git/objects/73/1e8d8aa271a95a66998fe698eaab37c5bef045
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: yVPSZSVEeY0i4PIkBwa047AU62o=
+SHA256-Digest: Z0f/i5etvbwaLk6MicVqKuqBWhkuNw+X8dacOd6V+Q0=
+
+Name: .git/objects/73/11200d3477c64f26bc3d37d6d0dcb5fb6069c4
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: x+SvgjwuMPX9mCCryR/RDvqql9s=
+SHA256-Digest: OzOCEKIJiG43HxLdlJoWgUBik7qxjen79vvxil3pqGk=
+
+Name: .git/objects/73/f72933d73bdba05e9c4e9d2958ac3a2065971c
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: TQ5YiywtPnDjuAkRhYfAQ+1E3yY=
+SHA256-Digest: eCpfxralllQPH42i7r+wNyGJHlSmKm4RPT/NkoLSP2o=
+
+Name: .git/objects/73/299755bfc1997185e9b56c91a252c2f95be78f
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: XjkXTFCelgqifV7FxjaNGosgCTk=
+SHA256-Digest: 4cxH+yNv+XxCPb5hUSnjciQGjmihdz10KuGN1gUJKOs=
+
+Name: .git/objects/73/ff152be4cdb36cf42c7b4f305366abfd1a0a5d
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: r1w7kJuk/Z810gQwTWi5nqt7Zig=
+SHA256-Digest: eezkQ5wIOhNffQ940XqHSA9l8ZbUuHXb/BfI2sFQaPU=
+
+Name: .git/objects/73/007f0930a530ee362a60ac1acaac98ddfa3b0e
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: jD5C4RHR3Rj2938f6MSNQvY1Aek=
+SHA256-Digest: ob/tjGLcxqWwDTuptBPOzbq7jOgHDsl5Oho5S+ebgqk=
+
+Name: .git/objects/73/a7796603f945cfd99cfb7001b3e8baa1b254e3
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: EraFcc5hPZ5MjiAZoreMz+FoFpI=
+SHA256-Digest: ERovwnthf4SeuGhwNy9nBQVXnpSewP39x6zaxyU5LbY=
+
+Name: .git/objects/52/293a355fd3c07496395c088ff3f522090dfd2c
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: NUeDT+f9/fqxNFoQ2JUSiD/RIUs=
+SHA256-Digest: mFdD6bRS0WasIYd9lqCsiFnAoQvMtvD8O3VXgCO7l30=
+
+Name: .git/objects/a4/939a087cf064a8b1632e048b00b6d00d52f735
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: deK28rOQL55s/lCxIEV2EkS0S7g=
+SHA256-Digest: idRRb2gaf4sl+DTFvIZfvT8vJeY/VMB8qSL8gUx8vxs=
+
+Name: .git/objects/d3/c51c170e0887694eeb24ceb6a01d671cde33b1
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: AZxQVHTiISdkc6MoeihPJ3dFxyk=
+SHA256-Digest: Qn15gaAQfH6MBapM7FGYRvhSR5fs/hBjA/ZC5r3ehws=
+
+Name: .git/objects/f6/29e19ef2f64760d15002b309b58c59c56b8d22
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: DsHgbfZT9iISyRzYzGKr8txyzzM=
+SHA256-Digest: pR3UUu6AVw3J/BlpyMQh5d66I+PMT+4NV0kXTc/Nhr0=
+
+Name: .git/objects/b9/43cbbc6124815df299e68b6b475c1c17851e76
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: csm9xujSH0NPu1UqCwLwEpS4xcw=
+SHA256-Digest: Vq7PO1JZm/F5vuShDMq9M9kIrZFRw5g4epzmSM3j4ZQ=
+
+Name: .git/objects/b9/7516d90d7ad50a473e344c4052e06d02d4613f
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: rb3lG36T3vwx2DdjgqU3fBgz818=
+SHA256-Digest: RkcZod9Y73jO6joCXUdSwXMKF54lshiXpuuWPtQY4wA=
+
+Name: .git/objects/b9/7c2a1c5b34f4015c85d0538664f449bd9e14e8
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Nk90sJXCS1T23gjNeg1nSX8EHR0=
+SHA256-Digest: Xw84aLMndsTPjVGLUYmWl6EIbAdl3t03RTs4s0BuUcs=
+
+Name: .git/objects/b9/13e255cf4878c4609b47556ac0eeeab4846eab
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: WZf0+BDBTbg0ujlCCQMJ/6T8TuE=
+SHA256-Digest: 7qUd7V9VnZ1L8FsTxgVjpVs1LSi/zhnS8EXN7nzN0X0=
+
+Name: .git/objects/53/0b51b0c71eda525ba900e1cea8b6e092c3907b
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: YFj32+qPU9YoawdHEn8LN0fUMzM=
+SHA256-Digest: Gm+CkauR3Fn7BiBVvTiYG75ON6LfplHH9+HOWAdlfdA=
+
+Name: .git/objects/4a/96b6c4e1e435731c2c12f06c46120f66f15502
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: YCrQnKbjruSmjNaH9lC0tC9ILbM=
+SHA256-Digest: ZAZDkKavrLRPjLNFkOoMDhXQkpIB7fApObyas7Lu/r4=
+
+Name: .git/objects/dc/f23ae3c4db1728098402c739250f7d0502b8ee
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: L+EAi/dwDDWlzvR8R/JIxksN7yU=
+SHA256-Digest: JFOqXBRJC2mlZbxhbDUkdPM4CtL41hNxtFPge861clk=
+
+Name: .git/objects/0f/855c1ab1698fdfe70bc75ffa7c96ee9943d9b0
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Xz1wCp9+QvYgnjEwLMj2wuiIZv0=
+SHA256-Digest: nnJy0VXBifSElyN7pDhsmtnO/RTVmHOJNt0FqUK+m8E=
+
+Name: .git/objects/3e/afc57f09acc30c30ae2bf0556a87f9b42926af
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: OS/XSiaCJhbYLvpZKlZiBdavAAQ=
+SHA256-Digest: /8W2czu45zotde2IhnFIp5+OPJS9YeqoOvtT7jXqdxY=
+
+Name: .git/objects/e6/fb5eb5911ed9d632b68989e1d6e59a90fcb164
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: KWf7/zQH4zHe4M3AZ6QduQ04OjM=
+SHA256-Digest: QfDmLxSm6evYWtcwYAlUhaek179V+y81YGHTMmoGTX4=
+
+Name: .git/objects/e6/714ec25add97354e247184d51feb6ea57051ed
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 4HHxbX12XqULQtBl9sh/xsAcUPQ=
+SHA256-Digest: FCPZm/rutsXQVvy+y52DKkxG1DZ5LtfzQNee1kBZyS4=
+
+Name: .git/objects/8a/8df9c2b41f366c938a1b03012e7843ef9197fa
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Poj9/iKhi3wEtbbT1lHTl8z5Dog=
+SHA256-Digest: rL10YgS3to1+26sOR3pJpJ2NtarGqERAkbn7HhcnWy8=
+
+Name: .git/objects/43/6c9b37f42c6b95ea3f89fa3a52f33762eacc5b
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: McT3jKt+0mSvc7SBYZwhQ83REsg=
+SHA256-Digest: uqQwQ/ttGauAeW86NgWm3H3YoEwptb7GMY7xkjWOnms=
+
+Name: .git/objects/43/5c815b33d1ff4db3055e8a5b06c5098217e88e
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: agANtBq/LnsgQveYARbWtrGPFsQ=
+SHA256-Digest: kxAlErxXU8Pf/S+DH5gildkTZ/oP5fJxQs2fFVdhCSA=
+
+Name: .git/objects/b8/19c02a978c4a98cb5f59beb2326dc8bf8c360f
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 6f5Urn0/ijZLgzAyCobfAUAPSR4=
+SHA256-Digest: KK8zev8wpqkaVPirztPrhLzt5U5pfDJU4H1zzu9jXbs=
+
+Name: .git/objects/b8/676665412b12f73ad01eac1fd7d12645485e31
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 5BGeD9sa8Emf1re9kOHXrIgLWfY=
+SHA256-Digest: 5TUT58fmSJhkPksUir5+IWZxbu0d2GJSe2HJNGe56q0=
+
+Name: .git/objects/01/d3a43ab2b6b16f9f495c0fde30989f3ce16ace
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: +o7W29fgiknyB3n/nEjtE8q+oiM=
+SHA256-Digest: +8kxintKjes3BF1Gb5t5EGDMOWZBvZgaEgY3MsZw0OU=
+
+Name: .git/objects/01/d1eebeeb6ce823837df3ba4c99dffd95276ae9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: tZUjWoMDzPJbgC5Y9EZBN4AjxZ4=
+SHA256-Digest: EL9dwKZhhUQW+bHBlN0MfeIGoEE6t+bZezwFh8fUFgI=
+
+Name: .git/objects/61/6dc2fe98801efc6c2419b7ed48410294016caa
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: RW6pYYOdF+J6p/4D8a80l46xsO8=
+SHA256-Digest: sir7GrHtV9PrIRS4KCUMd6/0eoGMKtqGoL8D7Xd5HJQ=
+
+Name: .git/objects/92/0009bf692c5495372ebde219b0fc6e6acc8a02
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: umOI5pf6lURKH1IBquREUw+XP9g=
+SHA256-Digest: xnWIReRBVWB9YniLHWc+Bieyed4+qTy6Njwnn+gVotQ=
+
+Name: .git/objects/ab/770aa4ad87ff38562f418a20ce7869db4f783b
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: hcR3o0kQhF1v/zilkLfr5I3fg20=
+SHA256-Digest: ko6pTGKSEgswaCZdqPhq2jB5kHTEEQciPr/UWRIYWIY=
+
+Name: .git/objects/ab/376cc5c4a35e267fb7a15cfa61373b3f66e9d0
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 3FlUHabhBV2s8oyfcaixkzWx01Y=
+SHA256-Digest: 0HSk/3MJEARnPoSeOvHK2gaqwDEIaSeOfVpgPqqR5Ag=
+
+Name: .git/objects/55/b1e06d8e9447f2b034b8bd947917f7267b422f
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: hwfc+l/JOLKnYJ0pC6KISoYvs4g=
+SHA256-Digest: 75of1esZwvh58MOi3GoiaAXzU3alFHOuJhxa7pypusA=
+
+Name: .git/objects/3c/87f44ac3232c08f66d3c250c0d570aad2cd760
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: pNOz+1rJWnXznsbB7dIIkIKxWao=
+SHA256-Digest: t2dpGT/x231myabEbvLtu5w2KVdvIQ0wyErsWCOXkOw=
+
+Name: .git/objects/3c/2d4aeecb1b02242089f5952808f16805d185e9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: qUlK+MNxpvZ36K3ipANLfDXeRqk=
+SHA256-Digest: Hp8Et7dqjyCYiZjmaQFdL02NDLBEg43DmliZwEa/HJk=
+
+Name: .git/objects/83/59b8cc9224ae10c1ee0c4646e517d1c17e14c9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: i+H4QtFsmjLNKumu8vukC4epjtk=
+SHA256-Digest: Oi1Kej8FIDlHMHPsuMqF59GbS4DO3BfnHti1ya8gKA0=
+
+Name: .git/objects/79/d54ed995299d082bbfd2627b52128d2d8a3704
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 87UWin3uYJHTTlrKA2vJGhvh5gE=
+SHA256-Digest: 8PgRA9Yu/vRa8ZhdNFQVlB3NLjnQLoPNTt1SFckJs5w=
+
+Name: .git/objects/79/878f472fc2987c409d3d158d924037a7c7dbc9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: a9FxiCo2CeKpO70NTQo9YU36L7w=
+SHA256-Digest: WZ18cKpPTGlwoEVigJzvMAAKOTFdC6+VZjtA7gWNTJQ=
+
+Name: .git/objects/79/cbd25baf5f9b5103644eab8079f32475e0dabf
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: hp9G2z8/7uFgl/afOs/2gQqboeo=
+SHA256-Digest: WrLcT4oM8RuEGZ8Q4T2fVachWgcMqxT7TlUfgh2eAuM=
+
+Name: .git/objects/4c/0be4010a8b43067ce2b4f11d42a502f0175402
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: euA1JB7UGkjmHQau9PCiLoW5o4s=
+SHA256-Digest: yo85OpcP02EpVW62DZTCU+iJ9oTTs+x79fCq/lRidZ8=
+
+Name: .git/objects/2b/99878ed3232051f1827e271379c5f3ed2a18d1
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 4EGfdH892HR5oPKACkCpRhyRKgI=
+SHA256-Digest: +B2QJGhfo2qDDdddu40nnrVAIaxZFA0AFXxb49l+tOk=
+
+Name: .git/objects/a6/8c6735bc023aa0f11648dc606a2cb7425404b8
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: In8IzkXTL3bpUx+Wc/4eBhyYcwk=
+SHA256-Digest: 3cPrL27fa7S963i2C+rmjvnIbhSU/UIJ0ToxBMlJ1/s=
+
+Name: .git/objects/a6/1d6dedb7fcdb14e394d84dc2da55999eda98ce
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 6BALLiEWYpAgq2pMc0OmYpjQ7+k=
+SHA256-Digest: 8g4SZAQLyZ2Mzdeh6qFjzaaES60nxwsbJ1/Mo2qBqU4=
+
+Name: .git/objects/ef/f2ccf26521adebafe347e77c88ae8ac448d8af
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: kHR4NHoFDz3JDAZUf2UQkMU0Wb4=
+SHA256-Digest: 5KCUOJTJxDVf/WtEir1/fI00BhcM3DTPxWrdGJN+SWk=
+
+Name: .git/objects/ef/2dd79ce88745b403aa69af43c9a8d230dfb8c9
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: XGnZ5S5jQ5MclgnYZRT08k/LX04=
+SHA256-Digest: arpEBEzxr6kShh3MBoCymQ3tvIrGh1+CTPJTFTKme7A=
+
+Name: .git/objects/37/60ca80e3098d580f692e8989a5482ca752234e
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: zwA+hto7AiNLN1qOPfDs7hpkBJg=
+SHA256-Digest: tSuExODE3JLgxxqJRjTy8dBo9euoO2MoiGUCFTR4FNU=
+
+Name: .git/objects/37/c04380257f3af566f28ebd829536cb6ae080f4
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: aR/XQYuqi1EMvmisT8nyv+Kqa/8=
+SHA256-Digest: D8731KxKmbMHjfQCYJ5eWITK1hBcrxrlpVcbONfZV/k=
+
+Name: .git/objects/37/d395b016a1ff70755b8f3ce36bcff352f14ca8
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: rA1ccPZuwVOVWyQUdICuucfOXKs=
+SHA256-Digest: BrcPG5DSnDPdW4KfdWYI6uZkmLFIC3X8AwwcsSJC5GM=
+
+Name: .git/logs/HEAD
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: CWE+aBoVY0E8zIeqYwI8cnr0Gj4=
+SHA256-Digest: 9pp6Y9ayk9ySM+zRfBP8+vC8vwk0HuPQUe6gsbfSXy0=
+
+Name: .git/logs/refs/remotes/origin/main
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: b0BZ7Rnq7wjt1bDIzR3YGXA2ijk=
+SHA256-Digest: npRCofKB3QnzjQAelct2JHrCKVhgCa4stl8o1spqqLY=
+
+Name: .git/logs/refs/heads/main
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 9TXZCDXVsl/1dQ/Mq4Es4mJg3HY=
+SHA256-Digest: Z3SOZYY6HhqM7EXtJiqu7nDZS7YcvYUlueHLsLWelqg=
+
+Name: .github/workflows/release.yml
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: k3amkWxv4mOA/ImnOZVkNo/wQ/g=
+SHA256-Digest: crYLww866yvyrXynj3BlFgYGWsTTldyo/CUMo8x4PA4=
+
+Name: META-INF/cose.manifest
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: jv3jtcOVnL10Gi9wN71i+L0Sv38=
+SHA256-Digest: XHmzheMfwXK6GKqSaZa2qNBP6blG7viiFC6KaNwSCg0=
+
+Name: META-INF/cose.sig
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: DHie4RpX6EC3YY/jaHn/trcQKew=
+SHA256-Digest: C//XzhslbI5bpT0rMoxO10SblSVW2Q6IbKUE/DAI2n4=
+
