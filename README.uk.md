@@ -31,7 +31,7 @@ ExamPasser робить скриншот поточної вкладки вру�
 
 ## Встановлення у Chrome або Opera GX
 
-Готові архіви можна завантажити зі сторінки [Releases](https://github.com/AGraves2347/ExamPasser/releases):
+Готові архіви можна завантажити зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases):
 
 - `ExamPasser-chrome.zip` — для Chrome;
 - `ExamPasser-opera.zip` — для Opera GX.
@@ -51,7 +51,7 @@ ExamPasser робить скриншот поточної вкладки вру�
 
 ## Встановлення у Firefox або Zen Browser
 
-Завантаж `FireFox_signed.xpi` зі сторінки [Releases](https://github.com/AGraves2347/ExamPasser/releases). Файл підписаний Mozilla і встановлюється безпосередньо у Firefox або Zen Browser. `ExamPasser-firefox.zip` містить файли розширення в корені архіву для тимчасового встановлення або розроблення.
+Завантаж `FireFox_signed.xpi` зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases). Файл підписаний Mozilla і встановлюється безпосередньо у Firefox або Zen Browser. `ExamPasser-firefox.zip` містить файли розширення в корені архіву для тимчасового встановлення або розроблення.
 
 1. Відкрий `about:addons`.
 2. Натисни шестерню → **Install Add-on From File**.
