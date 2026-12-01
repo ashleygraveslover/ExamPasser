@@ -51,7 +51,7 @@ ExamPasser робить скриншот поточної вкладки вру�
 
 ## Встановлення у Firefox або Zen Browser
 
-Завантаж `FireFox_signed.xpi` зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases). Файл підписаний Mozilla і встановлюється безпосередньо у Firefox або Zen Browser. `ExamPasser-firefox.zip` містить файли розширення в корені архіву для тимчасового встановлення або розроблення.
+Завантаж `FireFox_signed.xpi` зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases). Файл підписаний Mozilla і встановлюється безпосередньо у Firefox або Zen Browser.
 
 1. Відкрий `about:addons`.
 2. Натисни шестерню → **Install Add-on From File**.
