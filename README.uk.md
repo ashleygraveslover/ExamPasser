@@ -31,12 +31,14 @@ ExamPasser робить скриншот поточної вкладки вру�
 
 ## Встановлення у Chrome або Opera GX
 
-Готові архіви можна завантажити зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases):
+Готові архіви можна завантажити зі сторінки [Releases](https://github.com/AGraves2347/ExamPasser/releases):
 
 - `ExamPasser-chrome.zip` — для Chrome;
 - `ExamPasser-opera.zip` — для Opera GX.
 
-Для встановлення розпакованої версії:
+Для Chrome або Opera розпакуй завантажений ZIP, відкрий сторінку розширень браузера, увімкни **Developer mode** і натисни **Load unpacked**. Вибери розпаковану папку, у якій лежить `manifest.json`. За бажанням закріпи ExamPasser на панелі браузера.
+
+Щоб завантажити копію для розроблення з цього репозиторію:
 
 1. Завантаж або клонуй цей репозиторій.
 2. Скопіюй `manifest.chrome.json` у нову папку як `manifest.json` для Chrome або `manifest.opera.json` як `manifest.json` для Opera GX.
@@ -49,7 +51,7 @@ ExamPasser робить скриншот поточної вкладки вру�
 
 ## Встановлення у Firefox або Zen Browser
 
-Завантаж `FireFox_signed.xpi` зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases). Файл уже підписаний Mozilla і встановлюється без повторної перевірки. `ExamPasser-firefox.zip` містить файли розширення для тимчасового встановлення або розроблення.
+Завантаж `FireFox_signed.xpi` зі сторінки [Releases](https://github.com/AGraves2347/ExamPasser/releases). Файл підписаний Mozilla і встановлюється безпосередньо у Firefox або Zen Browser. `ExamPasser-firefox.zip` містить файли розширення в корені архіву для тимчасового встановлення або розроблення.
 
 1. Відкрий `about:addons`.
 2. Натисни шестерню → **Install Add-on From File**.
@@ -57,11 +59,16 @@ ExamPasser робить скриншот поточної вкладки вру�
 
 ## Керування
 
-- Стандартна команда: `Alt+Q`.
-- Альтернативна команда: `Alt+Shift+Q`.
-- Видалення розширення: `Alt+Shift+K` без додаткового підтвердження.
-- У Chrome і Opera гарячу клавішу можна застосувати прямо в меню розширення; сторінка `chrome://extensions/shortcuts` теж підходить.
-- Firefox і Zen не дозволяють розширенню змінювати клавіші самостійно, тому комбінація задається в `about:addons` → меню шестірні → **Керування сполученнями клавіш**.
+Стандартні клавіші залежать від браузера:
+
+| Браузер | Аналіз | Альтернативний аналіз | Видалення |
+| --- | --- | --- | --- |
+| Chrome | `Alt+X` | `Alt+Shift+Q` | `Alt+M` |
+| Opera / Opera GX | `Alt+Q` | `Alt+Shift+Q` | `Alt+Shift+K` |
+| Firefox / Zen | `Alt+Q` | `Alt+Shift+Q` | `Alt+Shift+K` |
+
+Клавіші можуть конфліктувати зі сполученнями браузера або сайтів. У Chrome та Opera змінюй їх на сторінці сполучень клавіш розширень; у Firefox і Zen відкрий `about:addons` → меню шестірні → **Керування сполученнями клавіш**. У Chrome та Opera налаштування клавіш також доступне у вікні ExamPasser.
+
 - Ручний режим запускає аналіз за гарячою клавішею.
 - Автоматичний режим запускає аналіз через вибраний інтервал.
 

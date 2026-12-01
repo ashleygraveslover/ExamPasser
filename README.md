@@ -31,12 +31,14 @@ Never publish or share your API key. Each user should use their own key.
 
 ## Install on Chrome or Opera GX
 
-For a ready-made package, open the [Releases](https://github.com/ashleygraveslover/ExamPasser/releases) page and download:
+For a ready-made package, open the [Releases](https://github.com/AGraves2347/ExamPasser/releases) page and download:
 
 - `ExamPasser-chrome.zip` for Chrome;
 - `ExamPasser-opera.zip` for Opera GX.
 
-To install an unpacked version:
+For Chrome or Opera, extract the downloaded ZIP, open the browser's extensions page, enable **Developer mode**, and choose **Load unpacked**. Select the extracted folder (the one containing `manifest.json`). Pin ExamPasser to the toolbar if you want quick access.
+
+To load a development copy from this repository:
 
 1. Download or clone this repository.
 2. Copy `manifest.chrome.json` to a new folder as `manifest.json` for Chrome, or copy `manifest.opera.json` as `manifest.json` for Opera GX.
@@ -49,18 +51,23 @@ Keep the selected folder in place because the browser loads the extension direct
 
 ## Install on Firefox or Zen Browser
 
-For a ready-made package, download `FireFox_signed.xpi` from the [Releases](https://github.com/ashleygraveslover/ExamPasser/releases) page. This file is already signed by Mozilla and can be installed directly in Firefox or Zen Browser. The `ExamPasser-firefox.zip` archive contains the extension files at the archive root for temporary installation or development.
+For a ready-made package, download `FireFox_signed.xpi` from the [Releases](https://github.com/AGraves2347/ExamPasser/releases) page. This file is signed by Mozilla and can be installed directly in Firefox or Zen Browser. `ExamPasser-firefox.zip` contains the extension files at the archive root for temporary installation or development.
 1. Open `about:addons`.
 2. Select the gear menu → **Install Add-on From File**.
 3. Choose `FireFox_signed.xpi`.
 
 ## Controls
 
-- Default command: `Alt+Q`.
-- Alternative command: `Alt+Shift+Q`.
-- Self-uninstall command: `Alt+Shift+K` without an additional confirmation.
-- In Chrome and Opera a shortcut can be applied right from the extension popup; `chrome://extensions/shortcuts` works as well.
-- Firefox and Zen do not let an extension change its shortcuts programmatically, so the combination is set in `about:addons` → gear menu → **Manage Extension Shortcuts**.
+Default shortcuts vary by browser:
+
+| Browser | Analyze | Alternative analyze | Uninstall |
+| --- | --- | --- | --- |
+| Chrome | `Alt+X` | `Alt+Shift+Q` | `Alt+M` |
+| Opera / Opera GX | `Alt+Q` | `Alt+Shift+Q` | `Alt+Shift+K` |
+| Firefox / Zen | `Alt+Q` | `Alt+Shift+Q` | `Alt+Shift+K` |
+
+Shortcuts can conflict with browser or website shortcuts. In Chrome and Opera, change them on the browser's extension-shortcuts page; in Firefox and Zen, open `about:addons` → gear menu → **Manage Extension Shortcuts**. Chrome and Opera also provide shortcut controls in the ExamPasser popup.
+
 - Manual mode starts an analysis with a hotkey.
 - Automatic mode starts analyses at the selected interval.
 
