@@ -7,7 +7,7 @@ const TRANSLATIONS = {
     tagline: "Найшвидші скріншоти — чесно!!!)", connection: "Підключення", apiKey: "Gemini API Key", hideApiKey: "Сховати API ключ", apiHelpTitle: "Як отримати API-ключ?", apiHelpStep1: "Увійдіть у Google-акаунт.", apiHelpStep2: "Відкрийте Google AI Studio та розділ API keys.", apiHelpStep3: "Натисніть Create API key і скопіюйте ключ.", apiHelpStep4: "Вставте ключ сюди та збережіть налаштування.", apiHelpOpen: "Відкрити Google AI Studio", apiHelpWarning: "Не передавайте API-ключ іншим і не публікуйте його в інтернеті.", systemInstruction: "Системна інструкція", automation: "Автоматизація", workMode: "Режим роботи", manualShort: "Ручний", automaticShort: "Автоматичний", manualMode: "Ручний — за гарячою клавішею", automaticMode: "Автоматичний — за інтервалом", interval: "Інтервал скриншота, секунд", response: "Відповідь", opacity: "Прозорість тексту", controls: "Керування", shortcut: "Гаряча клавіша", shortcutPlaceholder: "Ctrl+Shift+Q", shortcutHelp: "Ручне введення. Приклади: Ctrl+Shift+Q, Alt+Shift+A, Ctrl+Alt+P або F2.", applyShortcut: "Застосувати гарячу клавішу", save: "Зберегти налаштування", shortcutSettings: "Перейти до налаштувань", saved: "Збережено", saveError: "Помилка збереження", shortcutHint: "Натисніть Ctrl/Alt + клавішу", shortcutFormat: "Формат: Ctrl+Shift+Q або F2", shortcutApplied: "Гарячу клавішу встановлено", shortcutFallback: "Відкрийте about:addons → Керування сполученнями клавіш", loadError: "Не вдалося завантажити налаштування", notAssigned: "Не призначена"
   },
   ru: {
-    tagline: "Самые быстрые скриншоты — честно!!!)", connection: "Подключение", apiKey: "Gemini API Key", hideApiKey: "Скрыть API ключ", apiHelpTitle: "Как получить API-ключ?", apiHelpStep1: "Войдите в Google-аккаунт.", apiHelpStep2: "Откройте Google AI Studio и раздел API keys.", apiHelpStep3: "Нажмите Create API key и скопируйте ключ.", apiHelpStep4: "Вставьте ключ сюда и сохраните настройки.", apiHelpOpen: "Открыть Google AI Studio", apiHelpWarning: "Не передавайте API-ключ другим и не публикуйте его в интернете.", systemInstruction: "Системная инструкция", automation: "Автоматизация", workMode: "Режим работы", manualShort: "Ручной", automaticShort: "Автоматический", manualMode: "Ручной — по горячей клавише", automaticMode: "Автоматический — по интервалу", interval: "Интервал скриншота, секунд", response: "Ответ", opacity: "Прозрачность текста", controls: "Управление", shortcut: "Горячая клавиша", shortcutPlaceholder: "Ctrl+Shift+Q", shortcutHelp: "Ручной ввод. Примеры: Ctrl+Shift+Q, Alt+Shift+A, Ctrl+Alt+P или F2.", applyShortcut: "Применить горячую клавишу", save: "Сохранить настройки", shortcutSettings: "Перейти в настройки", saved: "Сохранено", saveError: "Ошибка сохранения", shortcutHint: "Нажмите Ctrl/Alt + клавишу", shortcutFormat: "Формат: Ctrl+Shift+Q или F2", shortcutApplied: "Горячую клавішу встановлено", shortcutFallback: "Откройте about:addons → Управление сочетаниями клавиш", loadError: "Не удалось загрузить настройки", notAssigned: "Не назначена"
+    tagline: "Самые быстрые скриншоты — честно!!!)", connection: "Подключение", apiKey: "Gemini API Key", hideApiKey: "Скрыть API ключ", apiHelpTitle: "Как получить API-ключ?", apiHelpStep1: "Войдите в Google-аккаунт.", apiHelpStep2: "Откройте Google AI Studio и раздел API keys.", apiHelpStep3: "Нажмите Create API key и скопируйте ключ.", apiHelpStep4: "Вставьте ключ сюда и сохраните настройки.", apiHelpOpen: "Открыть Google AI Studio", apiHelpWarning: "Не передавайте API-ключ другим и не публикуйте его в интернете.", systemInstruction: "Системная инструкция", automation: "Автоматизация", workMode: "Режим работы", manualShort: "Ручной", automaticShort: "Автоматический", manualMode: "Ручной — по горячей клавише", automaticMode: "Автоматический — по интервалу", interval: "Интервал скриншота, секунд", response: "Ответ", opacity: "Прозрачность текста", controls: "Управление", shortcut: "Горячая клавиша", shortcutPlaceholder: "Ctrl+Shift+Q", shortcutHelp: "Ручной ввод. Примеры: Ctrl+Shift+Q, Alt+Shift+A, Ctrl+Alt+P или F2.", applyShortcut: "Применить горячую клавишу", save: "Сохранить настройки", shortcutSettings: "Перейти в настройки", saved: "Сохранено", saveError: "Ошибка сохранения", shortcutHint: "Нажмите Ctrl/Alt + клавишу", shortcutFormat: "Формат: Ctrl+Shift+Q или F2", shortcutApplied: "Горячая клавиша установлена", shortcutFallback: "Откройте about:addons → Управление сочетаниями клавиш", loadError: "Не удалось загрузить настройки", notAssigned: "Не назначена"
   },
   en: {
     tagline: "The fastest screenshots — honestly!!!)", connection: "Connection", apiKey: "Gemini API Key", hideApiKey: "Hide API key", apiHelpTitle: "How to get an API key?", apiHelpStep1: "Sign in to your Google account.", apiHelpStep2: "Open Google AI Studio and the API keys section.", apiHelpStep3: "Click Create API key and copy the key.", apiHelpStep4: "Paste the key here and save the settings.", apiHelpOpen: "Open Google AI Studio", apiHelpWarning: "Do not share your API key or publish it online.", systemInstruction: "System instruction", automation: "Automation", workMode: "Working mode", manualShort: "Manual", automaticShort: "Automatic", manualMode: "Manual — with a shortcut", automaticMode: "Automatic — by interval", interval: "Screenshot interval, seconds", response: "Response", opacity: "Text opacity", controls: "Controls", shortcut: "Keyboard shortcut", shortcutPlaceholder: "Ctrl+Shift+Q", shortcutHelp: "Manual input. Examples: Ctrl+Shift+Q, Alt+Shift+A, Ctrl+Alt+P or F2.", applyShortcut: "Apply keyboard shortcut", save: "Save settings", shortcutSettings: "Open settings", saved: "Saved", saveError: "Save error", shortcutHint: "Press Ctrl/Alt + a key", shortcutFormat: "Format: Ctrl+Shift+Q or F2", shortcutApplied: "Keyboard shortcut applied", shortcutFallback: "Open about:addons → Manage Extension Shortcuts", loadError: "Could not load settings", notAssigned: "Not assigned"
@@ -34,6 +34,12 @@ Object.assign(TRANSLATIONS.en, { apiKeyPlaceholder: "Enter your API key here..."
 Object.assign(TRANSLATIONS.uk, { selfUninstallEnabled: "Увімкнути самовидалення", selfUninstallShortcut: "Гаряча клавіша видалення", selfUninstallPlaceholder: "Alt+Shift+K", selfUninstallHelp: "Після натискання розширення видалиться без підтвердження.", applyUninstallShortcut: "Застосувати клавішу видалення" });
 Object.assign(TRANSLATIONS.ru, { selfUninstallEnabled: "Включить самоудаление", selfUninstallShortcut: "Горячая клавиша удаления", selfUninstallPlaceholder: "Alt+Shift+K", selfUninstallHelp: "После нажатия расширение удалится без подтверждения.", applyUninstallShortcut: "Применить клавишу удаления" });
 Object.assign(TRANSLATIONS.en, { selfUninstallEnabled: "Enable self-uninstall", selfUninstallShortcut: "Uninstall shortcut", selfUninstallPlaceholder: "Alt+Shift+K", selfUninstallHelp: "Pressing it will uninstall the extension without confirmation.", applyUninstallShortcut: "Apply uninstall shortcut" });
+Object.assign(TRANSLATIONS.uk, { shortcutBrowserManaged: "Цей браузер не дозволяє розширенню змінювати гарячі клавіші. Призначте клавішу для ExamPasser на сторінці {settings}." });
+Object.assign(TRANSLATIONS.ru, { shortcutBrowserManaged: "Этот браузер не позволяет расширению менять горячие клавиши. Назначьте клавишу для ExamPasser на странице {settings}." });
+Object.assign(TRANSLATIONS.en, { shortcutBrowserManaged: "This browser doesn't let the extension change hotkeys. Assign the key for ExamPasser at {settings}." });
+Object.assign(TRANSLATIONS.uk, { languageLabel: "Мова інтерфейсу", easterEggLabel: "Пасхалка", shortcutUpdateError: "Не вдалося змінити гарячу клавішу" });
+Object.assign(TRANSLATIONS.ru, { languageLabel: "Язык интерфейса", easterEggLabel: "Пасхалка", shortcutUpdateError: "Не удалось изменить горячую клавишу" });
+Object.assign(TRANSLATIONS.en, { languageLabel: "Interface language", easterEggLabel: "Easter egg", shortcutUpdateError: "Could not change the keyboard shortcut" });
 Object.assign(TRANSLATIONS.uk, { restoreDefaultInstruction: "Вставити стандартну інструкцію", hideInstruction: "Сховати інструкцію", showInstruction: "Показати інструкцію" });
 Object.assign(TRANSLATIONS.ru, { restoreDefaultInstruction: "Вставить стандартную инструкцию", hideInstruction: "Скрыть инструкцию", showInstruction: "Показать инструкцию" });
 Object.assign(TRANSLATIONS.en, { restoreDefaultInstruction: "Insert default instruction", hideInstruction: "Hide instruction", showInstruction: "Show instruction" });
@@ -102,6 +108,8 @@ const winterVibeRow = document.getElementById("winter-vibe-row");
 const winterVibeInput = document.getElementById("winter-vibe");
 const snowLayer = document.getElementById("snow-layer");
 const commandsApi = globalThis.browser?.commands ?? chrome.commands;
+const supportsShortcutUpdate = typeof commandsApi?.update === "function";
+const shortcutHelpText = document.querySelector('small[data-i18n="shortcutHelp"]');
 let isCapturingShortcut = false;
 let snowflakeRevealed = false;
 let instructionCollapsed = false;
@@ -258,14 +266,43 @@ document.addEventListener("keydown", (event) => {
 }, true);
 
 async function applyShortcut(value, commandName = "analyze-screen", button = applyShortcutButton) {
+  if (!supportsShortcutUpdate) { openShortcutSettings(); return; }
   const shortcut = normalizeShortcut(value);
   if (!shortcut) { status.textContent = t("shortcutFormat"); return; }
   try {
     const result = await chrome.runtime.sendMessage({ type: "update-shortcut", commandName, shortcut });
+    if (!result?.ok && result?.code === "shortcuts-unsupported") { openShortcutSettings(); return; }
     if (!result?.ok) throw new Error(result?.error || t("shortcutFormat"));
     const targetInput = commandName === "uninstall-extension" ? uninstallShortcutInput : shortcutInput;
     targetInput.value = shortcut; showButtonSuccess(button); status.textContent = t("shortcutApplied");
-  } catch (error) { console.error("ExamPasser shortcut update failed:", error); status.textContent = error?.message || t("shortcutFormat"); }
+  } catch (error) { console.error("ExamPasser shortcut update failed:", error); status.textContent = t("shortcutUpdateError"); }
+}
+
+function getShortcutSettingsUrl() {
+  if (typeof globalThis.browser?.runtime?.getBrowserInfo === "function") return "about:addons";
+  const userAgent = navigator.userAgent;
+  if (/\bOPR\//.test(userAgent)) return "opera://extensions/shortcuts";
+  if (/\bEdg\//.test(userAgent)) return "edge://extensions/shortcuts";
+  if (navigator.brave) return "brave://extensions/shortcuts";
+  return "chrome://extensions/shortcuts";
+}
+
+function getShortcutFallbackText() {
+  const settingsUrl = getShortcutSettingsUrl();
+  if (settingsUrl === "about:addons") return t("shortcutFallback");
+  return t("shortcutBrowserManaged").replace("{settings}", settingsUrl);
+}
+
+function openShortcutSettings() {
+  status.textContent = getShortcutFallbackText();
+  void chrome.tabs.create({ url: getShortcutSettingsUrl() });
+}
+
+function updateShortcutSupportUI() {
+  if (supportsShortcutUpdate) return;
+  if (shortcutHelpText) shortcutHelpText.textContent = getShortcutFallbackText();
+  applyShortcutButton.textContent = t("shortcutSettings");
+  applyUninstallShortcutButton.textContent = t("shortcutSettings");
 }
 
 async function loadSettings() {
@@ -318,11 +355,13 @@ function applyLanguage(language) {
   languageInput.value = selectedLanguage; document.documentElement.lang = selectedLanguage;
   document.querySelectorAll("[data-i18n]").forEach((element) => { const value = TRANSLATIONS[selectedLanguage][element.dataset.i18n]; if (value) element.textContent = value; });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => { const value = TRANSLATIONS[selectedLanguage][element.dataset.i18nPlaceholder]; if (value) element.placeholder = value; });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => { const value = TRANSLATIONS[selectedLanguage][element.dataset.i18nAriaLabel]; if (value) element.setAttribute("aria-label", value); });
   snowflakeTrigger.title = TRANSLATIONS[selectedLanguage].snowflakeHint;
   snowflakeTrigger.setAttribute("aria-label", TRANSLATIONS[selectedLanguage].snowflakeHint);
   updateInstructionLabelText();
   updateInstructionToggleText();
   updateCaptureScopePicker();
+  updateShortcutSupportUI();
   setRandomAnswerLetter();
 }
 
