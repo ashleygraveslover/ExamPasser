@@ -153,12 +153,16 @@ guideToggle.addEventListener("click", () => {
   guideToggle.setAttribute("aria-expanded", String(!expanded));
   if (expanded) {
     guidePanel.classList.remove("open");
-    setTimeout(() => {
-      if (guideToggle.getAttribute("aria-expanded") !== "true") guidePanel.hidden = true;
-    }, 300);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) guidePanel.hidden = true;
   } else {
     guidePanel.hidden = false;
     requestAnimationFrame(() => guidePanel.classList.add("open"));
+  }
+});
+
+guidePanel.addEventListener("transitionend", (event) => {
+  if (event.target === guidePanel && event.propertyName === "grid-template-rows" && guideToggle.getAttribute("aria-expanded") !== "true") {
+    guidePanel.hidden = true;
   }
 });
 
