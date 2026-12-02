@@ -2,6 +2,24 @@
 
 All notable changes to ExamPasser are recorded here.
 
+## [1.0.5.1] - 2026-12-03
+
+### Added
+
+- Added editable Standard and Moodle instruction modes.
+- Show `~` before uncertain answers and explain the marker in the in-extension guide.
+
+### Fixed
+
+- Restored the live answer opacity preview on the active tab.
+- Smoothed the guide-panel collapse and adjusted the spacing between language flags and codes.
+
+### Changed
+
+- Show assigned shortcuts and open the browser's shortcut settings from the popup in Chrome and Opera.
+- Removed the alternate analysis shortcut from all browser manifests.
+- Included the Moodle instruction preset in all browser ZIP packages.
+
 ## [1.0.5] - 2026-12-02
 
 ### Added

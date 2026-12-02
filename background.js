@@ -5,6 +5,8 @@ const DAILY_REQUEST_LIMIT = 500;
 const REPEAT_ANALYSIS_WINDOW_MS = 5 * 60 * 1000;
 const MAX_GEMINI_ATTEMPTS = 1;
 const RETRYABLE_HTTP_STATUSES = new Set([429, 500, 502, 503, 504]);
+const LETTER_ANSWER = /^\p{L}$/u;
+const NUMERIC_ANSWER = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
 console.warn("ExamPasser: capture diagnostics build 2026-11-28");
 const AUTO_CAPTURE_ALARM = "quickpeek-auto-capture";
 const ANALYSIS_SCHEMA = {
@@ -42,6 +44,10 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
 void syncAutoSchedule();
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  if (message?.type === "prepare-answer-preview") {
+    prepareAnswerPreview().then(sendResponse, () => sendResponse(null));
+    return true;
+  }
   if (message?.type !== "update-shortcut" || typeof message.shortcut !== "string") return;
   const commandName = message.commandName === "uninstall-extension" ? "uninstall-extension" : "analyze-screen";
   updateCommandShortcut(message.shortcut, commandName)
@@ -64,7 +70,7 @@ chrome.commands.onCommand.addListener((command) => {
     });
     return;
   }
-  if ((command !== "analyze-screen" && command !== "analyze-screen-safe") || requestInFlight) return;
+  if (command !== "analyze-screen" || requestInFlight) return;
 
   startAnalysis();
 });
@@ -130,7 +136,9 @@ async function analyzeActiveTab() {
 
     const settings = await chrome.storage.local.get({
       apiKey: "",
-      systemInstruction: DEFAULT_SYSTEM_INSTRUCTION,
+      systemInstruction: "",
+      moodleSystemInstruction: "",
+      systemInstructionMode: "other",
       captureScope: "full",
       modelMode: "fast",
       precisionMode: "fast",
@@ -142,10 +150,12 @@ async function analyzeActiveTab() {
       return;
     }
 
+    const moodleMode = settings.systemInstructionMode === "moodle";
+    const systemInstruction = await getSystemInstruction(settings);
     const precisionMode = "precision";
     const imageFormat = precisionMode === "precision" ? "png" : "jpeg";
-    const optionHint = await getOptionHint(tab.id);
-    const selectionModeHint = await getSelectionModeHint(tab.id);
+    const optionHint = moodleMode ? "" : await getOptionHint(tab.id);
+    const selectionModeHint = moodleMode ? "" : await getSelectionModeHint(tab.id);
     const captureOptions = { format: imageFormat };
     if (imageFormat === "jpeg") captureOptions.quality = 90;
     const fullImageDataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, captureOptions);
@@ -166,6 +176,17 @@ async function analyzeActiveTab() {
     const imageBase64 = imageDataUrl.replace(/^data:image\/(?:png|jpeg);base64,/i, "");
     if (!imageBase64) throw new Error("Screenshot data is empty");
 
+    const request = { apiKey, imageBase64, mimeType: imageMimeType, model: GEMINI_MODEL, optionHint, selectionModeHint };
+    if (moodleMode) {
+      const result = await requestGemini({
+        ...request,
+        responseFormat: "moodle",
+        systemInstruction
+      });
+      await sendMessage(tab.id, { type: "show-result", text: formatAnalysisResult(result) });
+      return;
+    }
+
     const repeatAnalysis = await getRepeatAnalysisState(imageBase64);
     const effectivePrecisionMode = repeatAnalysis.shouldThinkAgain ? "precision" : precisionMode;
     const repeatInstruction = repeatAnalysis.shouldThinkAgain
@@ -175,28 +196,18 @@ async function analyzeActiveTab() {
     let text;
     try {
       text = await requestGemini({
-        apiKey,
-        imageBase64,
-        mimeType: imageMimeType,
-        model: GEMINI_MODEL,
+        ...request,
         precisionMode: effectivePrecisionMode,
-        optionHint,
-        selectionModeHint,
-        structuredOutput: true,
-        systemInstruction: enforceCompactInstruction(`${settings.systemInstruction}${repeatInstruction}`)
+        responseFormat: "json",
+        systemInstruction: enforceCompactInstruction(`${systemInstruction}${repeatInstruction}`)
       });
     } catch (error) {
       if (!isStructuredOutputFailure(error)) throw error;
       text = await requestGemini({
-        apiKey,
-        imageBase64,
-        mimeType: imageMimeType,
-        model: GEMINI_MODEL,
+        ...request,
         precisionMode: effectivePrecisionMode,
-        optionHint,
-        selectionModeHint,
-        structuredOutput: false,
-        systemInstruction: `${settings.systemInstruction || DEFAULT_SYSTEM_INSTRUCTION}${repeatInstruction}\n\nВерни только номер или букву правильного варианта. Если варианты без номеров, пронумеруй их сверху вниз. Если это не тест, верни только !.`
+        responseFormat: "plain",
+        systemInstruction: `${systemInstruction}${repeatInstruction}\n\nВерни только номер или букву правильного варианта. Если правильных вариантов несколько, перечисли их через запятую. Если варианты без номеров, пронумеруй их сверху вниз. Если есть вероятный ответ, но ты в нём сомневаешься, поставь ~ перед всем ответом, например ~A. Если это не тест, верни только !.`
       });
     }
     await rememberAnalysisState(imageBase64, text);
@@ -207,6 +218,17 @@ async function analyzeActiveTab() {
       await sendMessage(tab.id, { type: "show-result", text: "?" });
     }
   }
+}
+
+async function getSystemInstruction(settings) {
+  const moodleMode = settings.systemInstructionMode === "moodle";
+  const savedInstruction = moodleMode ? settings.moodleSystemInstruction : settings.systemInstruction;
+  if (typeof savedInstruction === "string" && savedInstruction.trim()) return savedInstruction;
+  if (!moodleMode) return DEFAULT_SYSTEM_INSTRUCTION;
+
+  const response = await fetch(chrome.runtime.getURL("moodle-instruction.txt"));
+  if (!response.ok) throw new Error(`Could not load the Moodle instruction (${response.status})`);
+  return response.text();
 }
 
 async function getRepeatAnalysisState(imageBase64) {
@@ -325,6 +347,13 @@ function isUnsupportedUrl(url = "") {
     /^https?:\/\/(?:[^/]+\.)?chromewebstore\.google\.com/i.test(url);
 }
 
+async function prepareAnswerPreview() {
+  const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+  if (tab?.id == null || isUnsupportedUrl(tab.url)) return null;
+  await ensureContentScript(tab.id);
+  return tab.id;
+}
+
 async function ensureContentScript(tabId) {
   try {
     await chrome.tabs.sendMessage(tabId, { type: "ping" });
@@ -337,7 +366,10 @@ function sendMessage(tabId, message) {
   return chrome.tabs.sendMessage(tabId, message).catch(() => undefined);
 }
 
-async function requestGemini({ apiKey, imageBase64, mimeType, model, precisionMode, optionHint, selectionModeHint, structuredOutput, systemInstruction }) {
+async function requestGemini({ apiKey, imageBase64, mimeType, model, precisionMode, optionHint, selectionModeHint, responseFormat, systemInstruction }) {
+  const structuredOutput = responseFormat === "json";
+  const moodleOutput = responseFormat === "moodle";
+  const compactOutput = responseFormat === "plain";
   for (let attempt = 1; attempt <= MAX_GEMINI_ATTEMPTS; attempt += 1) {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -353,8 +385,8 @@ async function requestGemini({ apiKey, imageBase64, mimeType, model, precisionMo
             systemInstruction: { parts: [{ text: systemInstruction }] },
             generationConfig: {
               ...(structuredOutput ? { responseMimeType: "application/json", responseJsonSchema: ANALYSIS_SCHEMA } : {}),
-              maxOutputTokens: structuredOutput ? 3072 : 128,
-              thinkingConfig: { thinkingLevel: structuredOutput ? "MEDIUM" : "MINIMAL" }
+              maxOutputTokens: compactOutput ? 128 : 3072,
+              thinkingConfig: { thinkingLevel: compactOutput ? "MINIMAL" : "MEDIUM" }
             },
             contents: [{
               role: "user",
@@ -384,11 +416,12 @@ async function requestGemini({ apiKey, imageBase64, mimeType, model, precisionMo
       }
       const candidate = data?.candidates?.[0];
       const parts = Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [];
-      const text = parts
+      const answerText = parts
         .filter((part) => part?.thought !== true && typeof part?.text === "string")
         .map((part) => part.text.trim())
         .filter(Boolean)
-        .join("\n") || parts.find((part) => typeof part?.text === "string" && part.text.trim())?.text;
+        .join("\n");
+      const text = answerText || (moodleOutput ? "" : parts.find((part) => typeof part?.text === "string" && part.text.trim())?.text);
       if (typeof text !== "string" || !text.trim()) throw new Error(`Gemini returned no usable text (${candidate?.finishReason || "no finish reason"})`);
       return structuredOutput
         ? parseStructuredAnalysis(text, selectionModeHint)
@@ -436,7 +469,8 @@ function parsePlainAnalysis(value, optionHint = "", selectionModeHint = "") {
   return {
     taskType: answer === "!" ? "non_test" : "unclear",
     selectionMode: selectionModeHint || "unknown",
-    answers: answer === "!" ? [] : answer === "?" ? [] : answer.split(/\s*,\s*/),
+    answers: normalizeAnswers(parseAnswerLabels(answer), selectionModeHint),
+    hasUncertaintyMarker: answer.startsWith("~"),
     confidence: "low"
   };
 }
@@ -462,34 +496,36 @@ function isStructuredOutputFailure(error) {
 
 function formatAnalysisResult(result) {
   if (!result || result.taskType === "non_test") return "!";
-  const answers = result.answers
-    .filter((answer) => typeof answer === "string" && answer.trim())
-    .map((answer) => answer.trim().replace(/\s+/g, " ").slice(0, 32));
-  if (answers.length === 0) return "?";
-  const text = answers.join(", ");
-  if (answers.every((answer) => answer === "?" || answer === "~")) return "?";
-  return result.confidence === "medium" || result.confidence === "low" ? `~ ${text}` : text;
+  const groups = result.answers.map(parseAnswerLabels);
+  if (groups.length === 0 || groups.some((group) => group.length === 0)) return "?";
+
+  const answers = normalizeAnswers(groups.flat(), result.selectionMode);
+  const separator = answers.every((answer) => LETTER_ANSWER.test(answer)) ? "" : ",";
+  const text = answers.map((answer) => {
+    const uppercase = answer.toUpperCase();
+    return LETTER_ANSWER.test(uppercase) ? uppercase : answer;
+  }).join(separator);
+  const hasUncertaintyMarker = result.hasUncertaintyMarker ?? (result.confidence === "medium" || result.confidence === "low");
+  return hasUncertaintyMarker ? `~${text}` : text;
 }
 
-function compactAnswer(value) {
-  return (String(value).split(/\r?\n/).map((line) => line.trim()).find(Boolean) || "?")
-    .replace(/^(ответ|ответ правильный|правильный ответ)\s*[:\-]\s*/i, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 120) || "?";
+function parseAnswerLabels(value) {
+  const labels = value.trim().replace(/^~\s*/, "").split(/\s*,\s*|\s+/);
+  return labels.every((label) => LETTER_ANSWER.test(label) || NUMERIC_ANSWER.test(label)) ? labels : [];
 }
 
 function extractPlainAnswer(value, optionHint = "") {
-  const lines = String(value)
-    .replace(/```(?:json)?/gi, "")
+  const text = String(value).replace(/```(?:json)?/gi, "").trim();
+  if (parseAnswerLabels(text).length > 0) return text;
+  const lines = text
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean)
     .reverse();
   for (const line of lines) {
-    if (line === "!") return "!";
+    if (line === "!" || line === "?") return line;
     const normalized = line
-      .replace(/^(answer|ответ|final|итог|ответ:|ответ —)\s*/i, "")
+      .replace(/^(?:answer|відповідь|ответ|final|итог)(?:\s*[:—-]\s*|\s+)/i, "")
       .replace(/[.。]+$/, "")
       .trim();
     const normalizedOption = normalizeComparableText(normalized);
@@ -498,9 +534,7 @@ function extractPlainAnswer(value, optionHint = "") {
       .map((option) => option.match(/^(\d+)\.\s*(.+)$/))
       .find((match) => match && normalizeComparableText(match[2]) === normalizedOption);
     if (matchedOption) return matchedOption[1];
-    if (/^[A-Za-zА-Яа-яЁё0-9]+(?:\s*,\s*[A-Za-zА-Яа-яЁё0-9]+)*$/.test(normalized)) {
-      return normalized.slice(0, 120);
-    }
+    if (parseAnswerLabels(normalized).length > 0 || normalized === "!" || normalized === "?") return normalized;
   }
   return "?";
 }

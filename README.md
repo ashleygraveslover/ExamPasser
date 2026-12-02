@@ -60,13 +60,13 @@ For a ready-made package, download `FireFox_signed.xpi` from the [Releases](http
 
 Default shortcuts vary by browser:
 
-| Browser | Analyze | Alternative analyze | Uninstall |
-| --- | --- | --- | --- |
-| Chrome | `Alt+X` | `Alt+Shift+Q` | `Alt+M` |
-| Opera / Opera GX | `Alt+Q` | `Alt+Shift+Q` | `Alt+Shift+K` |
-| Firefox / Zen | `Alt+Q` | `Alt+Shift+Q` | `Alt+Shift+K` |
+| Browser | Analyze | Uninstall |
+| --- | --- | --- |
+| Chrome | `Alt+X` | `Alt+M` |
+| Opera / Opera GX | `Alt+Q` | `Alt+Shift+K` |
+| Firefox / Zen | `Alt+Q` | `Alt+Shift+K` |
 
-Shortcuts can conflict with browser or website shortcuts. In Chrome and Opera, change them on the browser's extension-shortcuts page; in Firefox and Zen, open `about:addons` → gear menu → **Manage Extension Shortcuts**. Chrome and Opera also provide shortcut controls in the ExamPasser popup.
+Shortcuts can conflict with browser or website shortcuts. In Chrome and Opera, click **Open settings** in the ExamPasser popup to open the browser's extension-shortcuts page. In Firefox and Zen, open `about:addons` → gear menu → **Manage Extension Shortcuts**.
 
 - Manual mode starts an analysis with a hotkey.
 - Automatic mode starts analyses at the selected interval.

@@ -36,7 +36,7 @@ jobs:
               fi
             done
           fi
-          common=(background.js content.js popup.html popup.js icon.svg icon-16.png icon-32.png icon-48.png icon-128.png)
+          common=(background.js content.js popup.html popup.js moodle-instruction.txt icon.svg icon-16.png icon-32.png icon-48.png icon-128.png)
 
           for browser in chrome opera firefox; do
             dir="dist/ExamPasser-${browser}"
