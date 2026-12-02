@@ -51,11 +51,11 @@ ExamPasser робить скриншот поточної вкладки вру�
 
 ## Встановлення у Firefox або Zen Browser
 
-Завантаж `FireFox_signed.xpi` зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases). Файл підписаний Mozilla і встановлюється безпосередньо у Firefox або Zen Browser.
+Завантаж `FireFox_signed.xpi` зі сторінки [Releases](https://github.com/ashleygraveslover/ExamPasser/releases), коли там з’явиться підписаний пакет відповідної версії. XPI підписаний Mozilla і встановлюється безпосередньо у Firefox або Zen Browser. `ExamPasser-firefox.zip` містить файли розширення в корені архіву для тимчасового встановлення або розроблення.
 
 1. Відкрий `about:addons`.
 2. Натисни шестерню → **Install Add-on From File**.
-3. Вибери `FireFox_signed.xpi`.
+3. Вибери відповідний за версією `FireFox_signed.xpi` зі сторінки Releases, коли він буде доступний.
 
 ## Керування
 
@@ -82,7 +82,7 @@ ExamPasser робить скриншот поточної вкладки вру�
 - `popup.html` — інтерфейс налаштувань.
 - `popup.js` — логіка налаштувань, локалізація та збереження даних.
 - `icon.svg` і `icon-*.png` — іконки розширення.
-- `FireFox_signed.xpi` — підписаний пакет Firefox для швидкого встановлення.
+- `FireFox_signed.xpi` — підписаний пакет Firefox для швидкого встановлення, коли він доступний для цієї версії.
 
 ## Історія змін
 

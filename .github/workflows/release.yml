@@ -25,6 +25,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          release_tag="${{ inputs.release_tag || github.ref_name }}"
+          if [[ "$release_tag" == v* ]]; then
+            expected_version="${release_tag#v}"
+            for browser in chrome opera firefox; do
+              actual_version="$(jq -r '.version' "manifest.${browser}.json")"
+              if [[ "$actual_version" != "$expected_version" ]]; then
+                echo "${browser} manifest version ${actual_version} does not match release ${expected_version}" >&2
+                exit 1
+              fi
+            done
+          fi
           common=(background.js content.js popup.html popup.js icon.svg icon-16.png icon-32.png icon-48.png icon-128.png)
 
           for browser in chrome opera firefox; do
@@ -37,7 +48,6 @@ jobs:
               zip -qr "../ExamPasser-${browser}.zip" .
             )
           done
-          cp FireFox_signed.xpi dist/FireFox_signed.xpi
 
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
@@ -45,7 +55,6 @@ jobs:
           name: ExamPasser-browser-packages
           path: |
             dist/*.zip
-            dist/FireFox_signed.xpi
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''
@@ -57,4 +66,3 @@ jobs:
           overwrite_files: true
           files: |
             dist/*.zip
-            dist/FireFox_signed.xpi

@@ -1,6 +1,26 @@
 # Changelog
 
-All notable documentation and repository presentation changes are recorded here.
+All notable changes to ExamPasser are recorded here.
+
+## [1.0.5] - 2026-12-02
+
+### Added
+
+- Added an in-extension guide explaining the `!` and `?` indicators and how an analysis request is handled.
+- Added localized language flags that render consistently in Chrome and other Chromium browsers.
+- Added animated, localized popup interactions and clarified the answer preview behavior.
+
+### Fixed
+
+- Improved browser-specific shortcut configuration and error handling across Chrome, Opera, Firefox, and Zen.
+- Fixed the guide panel open and close transitions and several popup layout and animation issues.
+
+### Documentation and packaging
+
+- Updated the English, Ukrainian, and Russian READMEs with current installation, shortcut, and project-structure guidance.
+- Browser ZIP packages now contain the extension files directly at the archive root.
+- Release packages are built from the tagged commit and checked against the release version.
+- The signed Firefox XPI will be attached after a matching Mozilla-signed package is provided.
 
 ## [Unreleased]
 
