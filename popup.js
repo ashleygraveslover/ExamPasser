@@ -34,12 +34,9 @@ Object.assign(TRANSLATIONS.en, { guideTilde: "A leading “~”, as in “~A”,
 Object.assign(TRANSLATIONS.uk, { precisionMode: "Точність аналізу", fastPrecision: "Швидкий режим", precisionPrecision: "Точний режим" });
 Object.assign(TRANSLATIONS.ru, { precisionMode: "Точность анализа", fastPrecision: "Быстрый режим", precisionPrecision: "Точный режим" });
 Object.assign(TRANSLATIONS.en, { precisionMode: "Analysis accuracy", fastPrecision: "Fast mode", precisionPrecision: "Precision mode" });
-Object.assign(TRANSLATIONS.uk, { winterVibe: "Режим зимового вайбу", snowflakeHint: "Відкрити режим зимового вайбу" });
-Object.assign(TRANSLATIONS.ru, { winterVibe: "Режим зимнего вайба", snowflakeHint: "Открыть режим зимнего вайба" });
-Object.assign(TRANSLATIONS.en, { winterVibe: "Winter vibe mode", snowflakeHint: "Unlock winter vibe mode" });
-Object.assign(TRANSLATIONS.uk, { easterActivated: "Пасхалку активовано" });
-Object.assign(TRANSLATIONS.ru, { easterActivated: "Пасхалка активирована" });
-Object.assign(TRANSLATIONS.en, { easterActivated: "Easter egg activated" });
+Object.assign(TRANSLATIONS.uk, { winterVibe: "Режим зимового вайбу" });
+Object.assign(TRANSLATIONS.ru, { winterVibe: "Режим зимнего вайба" });
+Object.assign(TRANSLATIONS.en, { winterVibe: "Winter vibe mode" });
 Object.assign(TRANSLATIONS.uk, { apiKeyPlaceholder: "Тут введіть ваш API-ключ..." });
 Object.assign(TRANSLATIONS.ru, { apiKeyPlaceholder: "Введите здесь ваш API-ключ..." });
 Object.assign(TRANSLATIONS.en, { apiKeyPlaceholder: "Enter your API key here..." });
@@ -119,12 +116,7 @@ const languageMenu = document.getElementById("language-menu");
 const languageOptions = [...document.querySelectorAll(".language-option")];
 const status = document.getElementById("status");
 const systemInstructionLabel = document.getElementById("system-instruction-label");
-const systemInstructionLabelText = document.getElementById("system-instruction-label-text");
-const easterLetter = document.getElementById("easter-letter");
-const easterNotice = document.getElementById("easter-notice");
 const toggleInstructionButton = document.getElementById("toggle-instruction");
-const snowflakeTrigger = document.getElementById("snowflake-trigger");
-const winterVibeRow = document.getElementById("winter-vibe-row");
 const winterVibeInput = document.getElementById("winter-vibe");
 const snowLayer = document.getElementById("snow-layer");
 const commandsApi = globalThis.browser?.commands ?? globalThis.chrome?.commands;
@@ -133,13 +125,20 @@ const shortcutSettingsUrl = getBrowserShortcutSettingsUrl();
 const browserShortcutValues = [...document.querySelectorAll("[data-shortcut-command]")];
 let browserShortcutAssignments;
 let isCapturingShortcut = false;
-let snowflakeRevealed = false;
 let instructionCollapsed = false;
 let instructionMode = "other";
 let moodleInstruction = "";
-let snowDrainTimer = 0;
-let snowCleanupTimer = 0;
-const SNOWFLAKE_POSITION = { top: "auto", right: "auto", left: "18px", bottom: "12px" };
+let snowRafId = 0;
+let snowLastTime = 0;
+let snowCanvas = null;
+let snowCtx = null;
+let snowResizeObserver = null;
+let snowMutationObserver = null;
+let snowflakes = [];
+const snowBanks = new Map();
+let snowWidth = 0;
+let snowHeight = 0;
+let snowShedTimer = 0;
 const buttonFeedbackTimers = new WeakMap();
 let settingsSaveTimer = 0;
 let answerPreviewTabRequest = null;
@@ -292,22 +291,8 @@ restoreDefaultInstructionButton.addEventListener("click", () => {
   showButtonSuccess(restoreDefaultInstructionButton);
   status.textContent = t("restoreDefaultInstruction");
 });
-easterLetter.addEventListener("click", activateEasterEgg);
-easterLetter.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter" && event.key !== " ") return;
-  event.preventDefault();
-  activateEasterEgg();
-});
-snowflakeTrigger.addEventListener("click", unlockWinterVibe);
 winterVibeInput.addEventListener("change", () => {
-  if (winterVibeInput.checked) startSnow();
-  else {
-    winterVibeRow.hidden = true;
-    snowflakeTrigger.hidden = true;
-    snowflakeRevealed = false;
-    systemInstructionLabel.setAttribute("aria-expanded", "false");
-    drainSnow();
-  }
+  renderSnow();
   void chrome.storage.local.set({ winterVibe: winterVibeInput.checked });
 });
 captureModeInput.addEventListener("change", () => { updateCaptureModeState(); scheduleSettingsSave(); });
@@ -424,7 +409,7 @@ function renderShortcutNote() {
 
 async function loadSettings() {
   try {
-    const settings = await chrome.storage.local.get({ apiKey: "", apiKeyHidden: false, language: DEFAULT_LANGUAGE, systemInstruction: "", moodleSystemInstruction: "", systemInstructionMode: "other", systemInstructionCollapsed: false, captureScope: "full", captureMode: "manual", captureIntervalSeconds: 60, modelMode: "fast", precisionMode: "fast", opacity: DEFAULT_OPACITY, answerPosition: "bottom-right", winterVibe: false, selfUninstallEnabled: true });
+    const settings = await chrome.storage.local.get({ apiKey: "", apiKeyHidden: false, language: DEFAULT_LANGUAGE, systemInstruction: "", moodleSystemInstruction: "", systemInstructionMode: "other", systemInstructionCollapsed: false, captureScope: "full", captureMode: "manual", captureIntervalSeconds: 60, modelMode: "fast", precisionMode: "fast", opacity: DEFAULT_OPACITY, answerPosition: "bottom-right", winterVibe: true, selfUninstallEnabled: true });
     apiKeyInput.value = typeof settings.apiKey === "string" ? settings.apiKey : "";
     hideApiKeyInput.checked = settings.apiKeyHidden === true;
     apiKeyInput.type = hideApiKeyInput.checked ? "password" : "text";
@@ -439,7 +424,7 @@ async function loadSettings() {
     updateOpacitySliderStyle();
     answerPositionInput.value = settings.answerPosition === "bottom-left" ? "bottom-left" : "bottom-right";
     updateAnswerPositionState();
-    winterVibeInput.checked = settings.winterVibe === true;
+    winterVibeInput.checked = settings.winterVibe !== false;
     selfUninstallEnabledInput.checked = settings.selfUninstallEnabled !== false;
     renderSnow();
     await loadInstructionSettings(settings);
@@ -515,9 +500,6 @@ function applyLanguage(language) {
   document.querySelectorAll("[data-i18n]").forEach((element) => { const value = TRANSLATIONS[selectedLanguage][element.dataset.i18n]; if (value) element.textContent = value; });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => { const value = TRANSLATIONS[selectedLanguage][element.dataset.i18nPlaceholder]; if (value) element.placeholder = value; });
   document.querySelectorAll("[data-i18n-title]").forEach((element) => { const value = TRANSLATIONS[selectedLanguage][element.dataset.i18nTitle]; if (value) { element.title = value; element.setAttribute("aria-label", value); } });
-  snowflakeTrigger.title = TRANSLATIONS[selectedLanguage].snowflakeHint;
-  snowflakeTrigger.setAttribute("aria-label", TRANSLATIONS[selectedLanguage].snowflakeHint);
-  updateInstructionLabelText();
   updateInstructionToggleText();
   updateCaptureScopePicker();
   renderShortcutNote();
@@ -535,13 +517,6 @@ function updateLanguagePicker(language) {
     const selected = option.dataset.value === language;
     option.setAttribute("aria-selected", String(selected));
   });
-}
-
-function updateInstructionLabelText() {
-  const text = t("systemInstruction");
-  if (!systemInstructionLabelText || !easterLetter || !text) return;
-  easterLetter.textContent = text.charAt(0);
-  systemInstructionLabelText.textContent = text.slice(1);
 }
 
 function t(key) { const language = languageInput?.value === "en" ? "en" : languageInput?.value === "ru" ? "ru" : DEFAULT_LANGUAGE; return TRANSLATIONS[language][key] || TRANSLATIONS[DEFAULT_LANGUAGE][key] || key; }
@@ -713,121 +688,378 @@ async function updateAnswerPreview() {
   }
 }
 
-function activateEasterEgg() {
-  revealSnowflake();
-  easterNotice.classList.remove("active");
-  void easterNotice.offsetWidth;
-  easterNotice.textContent = t("easterActivated");
-  easterNotice.classList.add("active");
-  setTimeout(() => easterNotice.classList.remove("active"), 3000);
-}
-
-function revealSnowflake() {
-  if (!snowflakeTrigger.hidden) return;
-  Object.assign(snowflakeTrigger.style, SNOWFLAKE_POSITION);
-  snowflakeRevealed = true;
-  snowflakeTrigger.hidden = false;
-  systemInstructionLabel.setAttribute("aria-expanded", "true");
-}
-
-function unlockWinterVibe() {
-  winterVibeRow.hidden = false;
-  snowflakeTrigger.hidden = true;
-  snowflakeRevealed = false;
-  winterVibeInput.checked = true;
-  startSnow();
-  void chrome.storage.local.set({ winterVibe: true });
-  winterVibeInput.focus();
-}
-
 function renderSnow() {
+  document.body.classList.toggle("winter-vibe-active", winterVibeInput.checked);
   if (winterVibeInput.checked) startSnow();
-  else drainSnow();
+  else stopSnow();
 }
 
 function startSnow() {
-  const wasDraining = snowLayer.classList.contains("draining") || snowLayer.classList.contains("fading");
-  const existingSnowflakes = snowLayer.querySelectorAll(".snowflake");
-  clearSnowTimers();
-  snowLayer.classList.remove("draining", "fading");
-  snowLayer.classList.add("active");
-  if (existingSnowflakes.length && wasDraining) {
-    appendSnowflakes(12);
-    return;
+  if (snowRafId) return;
+  snowCanvas = document.createElement("canvas");
+  snowCanvas.className = "snow-canvas";
+  snowLayer.replaceChildren(snowCanvas);
+  snowCtx = snowCanvas.getContext("2d");
+
+  if (typeof ResizeObserver === "function") {
+    snowResizeObserver = new ResizeObserver(handleSnowResize);
+    snowResizeObserver.observe(snowLayer);
   }
-  if (existingSnowflakes.length) return;
+  if (typeof MutationObserver === "function") {
+    snowMutationObserver = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        if (mutation.target === snowLayer || mutation.target.classList?.contains("snow-bank-canvas")) continue;
+        if (mutation.type === "childList") {
+          const onlyBankChange = [...mutation.addedNodes, ...mutation.removedNodes]
+            .every((node) => node.nodeType === 1 && node.classList?.contains("snow-bank-canvas"));
+          if (onlyBankChange) continue;
+        }
+        syncSnowBankHosts();
+        break;
+      }
+    });
+    snowMutationObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["hidden", "class"],
+      childList: true,
+      subtree: true
+    });
+  }
+  window.addEventListener("resize", handleSnowResize);
+
+  syncSnowBankHosts();
+  resizeSnowCanvas();
+  initSnowflakes();
+  snowShedTimer = 7 + Math.random() * 6;
+
+  snowLastTime = performance.now();
+  snowRafId = requestAnimationFrame(tickSnow);
+}
+
+function stopSnow() {
+  if (snowRafId) cancelAnimationFrame(snowRafId);
+  snowRafId = 0;
+  snowLastTime = 0;
+  if (snowResizeObserver) {
+    snowResizeObserver.disconnect();
+    snowResizeObserver = null;
+  }
+  if (snowMutationObserver) {
+    snowMutationObserver.disconnect();
+    snowMutationObserver = null;
+  }
+  window.removeEventListener("resize", handleSnowResize);
   snowLayer.replaceChildren();
-  const bank = document.createElement("div");
-  bank.className = "snow-bank";
-  snowLayer.append(bank);
-  appendSnowflakes(26);
-}
-
-function appendSnowflakes(count) {
-  const fragment = document.createDocumentFragment();
-  const snowDuration = 8.5;
-  for (let index = 0; index < count; index += 1) {
-    const flake = document.createElement("span");
-    flake.className = "snowflake";
-    flake.textContent = index % 5 === 0 ? "✦" : "❄";
-    flake.style.left = `${Math.random() * 100}%`;
-    flake.style.setProperty("--snow-drift", `${Math.round(Math.random() * 70 - 35)}px`);
-    flake.style.setProperty("--snow-duration", `${snowDuration}s`);
-    flake.style.setProperty("--snow-delay", `${(index / count) * snowDuration}s`);
-    flake.style.fontSize = `${8 + Math.random() * 8}px`;
-    fragment.append(flake);
+  for (const bank of snowBanks.values()) {
+    bank.canvas.remove();
   }
-  snowLayer.append(fragment);
+  snowBanks.clear();
+  snowCanvas = null;
+  snowCtx = null;
+  snowflakes = [];
+  snowShedTimer = 0;
 }
 
-function drainSnow() {
-  clearSnowTimers();
-  if (!snowLayer.childElementCount) {
-    snowLayer.classList.remove("active", "draining", "fading");
+function getSnowBankHosts() {
+  return [...document.querySelectorAll(".section, #guide-panel.open, .language-menu:not([hidden]), .select-menu:not([hidden])")];
+}
+
+function syncSnowBankHosts() {
+  const activeHosts = new Set(getSnowBankHosts());
+  for (const [host, bank] of snowBanks.entries()) {
+    if (activeHosts.has(host)) continue;
+    bank.canvas.remove();
+    if (snowResizeObserver) snowResizeObserver.unobserve(host);
+    snowBanks.delete(host);
+  }
+  for (const host of activeHosts) {
+    if (snowBanks.has(host)) continue;
+    if (host.classList.contains("section")) host.classList.add("snow-bank-host");
+    const isMenu = host.classList.contains("language-menu") || host.classList.contains("select-menu");
+    const canvas = document.createElement("canvas");
+    canvas.className = isMenu ? "snow-bank-canvas menu-bank" : "snow-bank-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    host.append(canvas);
+    const bank = {
+      canvas,
+      ctx: canvas.getContext("2d"),
+      width: 0,
+      height: 18,
+      heights: null,
+      target: null,
+      progress: 0,
+      isMenu
+    };
+    snowBanks.set(host, bank);
+    if (snowResizeObserver) snowResizeObserver.observe(host);
+    resizeSnowBank(host, bank);
+  }
+}
+
+function handleSnowResize(entries) {
+  if (!Array.isArray(entries)) {
+    resizeSnowCanvas();
+    for (const [host, bank] of snowBanks.entries()) resizeSnowBank(host, bank);
     return;
   }
-  snowLayer.classList.remove("active");
-  snowLayer.classList.add("draining");
-  drainExistingSnowflakes();
-  snowDrainTimer = setTimeout(() => {
-    snowLayer.classList.add("fading");
-    snowDrainTimer = 0;
-    snowCleanupTimer = setTimeout(() => {
-      snowLayer.replaceChildren();
-      snowLayer.classList.remove("draining", "fading");
-      snowCleanupTimer = 0;
-    }, 6000);
-  }, 15000);
+  for (const entry of entries) {
+    if (entry.target === snowLayer) resizeSnowCanvas();
+    else {
+      const bank = snowBanks.get(entry.target);
+      if (bank) resizeSnowBank(entry.target, bank);
+    }
+  }
 }
 
-function drainExistingSnowflakes() {
-  const layerRect = snowLayer.getBoundingClientRect();
-  snowLayer.querySelectorAll(".snowflake").forEach((flake) => {
-    const rect = flake.getBoundingClientRect();
-    const left = rect.left - layerRect.left;
-    const top = rect.top - layerRect.top;
-    const endTop = Math.max(top, layerRect.height - rect.height + 4);
-    const endLeft = left + (Math.random() * 48 - 24);
-    const duration = Math.max(900, Math.min(5000, 1200 + (endTop - top) * 8));
-
-    flake.getAnimations().forEach((animation) => animation.cancel());
-    flake.style.animation = "none";
-    flake.style.left = `${left}px`;
-    flake.style.top = `${top}px`;
-    flake.style.transform = "none";
-    flake.animate(
-      [
-        { left: `${left}px`, top: `${top}px`, transform: "rotate(0deg)" },
-        { left: `${endLeft}px`, top: `${endTop}px`, transform: "rotate(360deg)" }
-      ],
-      { duration, easing: "ease-in", fill: "forwards" }
-    );
-  });
+function resizeSnowCanvas() {
+  if (!snowCanvas || !snowCtx) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  snowWidth = Math.max(1, snowLayer.clientWidth || document.documentElement.clientWidth);
+  snowHeight = Math.max(1, snowLayer.clientHeight || document.documentElement.clientHeight);
+  snowCanvas.width = Math.round(snowWidth * dpr);
+  snowCanvas.height = Math.round(snowHeight * dpr);
+  snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-function clearSnowTimers() {
-  if (snowDrainTimer) clearTimeout(snowDrainTimer);
-  if (snowCleanupTimer) clearTimeout(snowCleanupTimer);
-  snowDrainTimer = 0;
-  snowCleanupTimer = 0;
+function resizeSnowBank(host, bank) {
+  if (!bank.ctx) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const inset = bank.isMenu ? 12 : 16;
+  const nextWidth = Math.max(24, Math.round(host.clientWidth - inset));
+  bank.height = bank.canvas.clientHeight || 18;
+  if (nextWidth !== bank.width || !bank.heights) {
+    bank.width = nextWidth;
+    initSnowBankProfile(bank);
+  }
+  bank.canvas.width = Math.round(bank.width * dpr);
+  bank.canvas.height = Math.round(bank.height * dpr);
+  bank.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function initSnowBankProfile(bank) {
+  const cols = Math.max(18, Math.ceil(bank.width / 2));
+  bank.heights = new Float32Array(cols);
+  bank.target = new Float32Array(cols);
+  const p1 = Math.random() * Math.PI * 2;
+  const p2 = Math.random() * Math.PI * 2;
+  const p3 = Math.random() * Math.PI * 2;
+  const baseScale = bank.isMenu ? 0.72 : 1;
+  for (let i = 0; i < cols; i += 1) {
+    const t = i / (cols - 1);
+    const edgeFade = Math.min(1, t / 0.08) * Math.min(1, (1 - t) / 0.08);
+    const smoothEdge = edgeFade * edgeFade * (3 - 2 * edgeFade);
+    const wave = (5.2
+      + 1.5 * Math.sin(t * Math.PI * 5 + p1)
+      + 0.95 * Math.sin(t * Math.PI * 11 + p2)
+      + 0.6 * Math.cos(t * Math.PI * 19 + p3)) * baseScale;
+    bank.target[i] = Math.max(1.2, wave) * smoothEdge;
+  }
+}
+
+function initSnowflakes() {
+  const area = Math.max(1, snowWidth * snowHeight);
+  const count = Math.max(45, Math.min(110, Math.round(area / 3600)));
+  snowflakes = [];
+  for (let i = 0; i < count; i += 1) {
+    snowflakes.push(createSnowflake(Math.random() * snowHeight));
+  }
+}
+
+function createSnowflake(initialY = -6) {
+  const radius = 0.75 + Math.random() * 1.85;
+  return {
+    x: Math.random() * Math.max(1, snowWidth),
+    y: initialY,
+    r: radius,
+    speedY: 16 + radius * 10 + Math.random() * 10,
+    driftX: (Math.random() - 0.5) * 8,
+    swayAmp: 5 + Math.random() * 12,
+    swayFreq: 0.7 + Math.random() * 1.1,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.25 + Math.random() * 0.6,
+    soft: radius > 1.45 || Math.random() < 0.4
+  };
+}
+
+function tickSnow(now) {
+  if (!winterVibeInput.checked || !snowCtx) {
+    stopSnow();
+    return;
+  }
+  const dt = Math.min(0.05, Math.max(0.001, (now - snowLastTime) / 1000));
+  snowLastTime = now;
+  const elapsed = now / 1000;
+
+  const bankRects = [];
+  for (const bank of snowBanks.values()) {
+    if (!bank.heights || bank.width <= 0) continue;
+    const rect = bank.canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) bankRects.push({ bank, rect });
+  }
+
+  maybeShedSnow(dt, bankRects);
+
+  snowCtx.clearRect(0, 0, snowWidth, snowHeight);
+  for (let i = 0; i < snowflakes.length; i += 1) {
+    const flake = snowflakes[i];
+    if (flake.ephemeral) {
+      flake.speedY = Math.min(62, flake.speedY + dt * 16);
+      flake.driftX *= Math.max(0, 1 - dt * 1.1);
+    }
+    flake.y += flake.speedY * dt;
+    flake.x += (flake.driftX + Math.sin(elapsed * flake.swayFreq + flake.phase) * flake.swayAmp) * dt;
+
+    if (flake.x < -8) flake.x = snowWidth + 8;
+    else if (flake.x > snowWidth + 8) flake.x = -8;
+
+    for (let b = 0; b < bankRects.length; b += 1) {
+      const { bank, rect } = bankRects[b];
+      if (flake.skipDepositUntilY && flake.y < flake.skipDepositUntilY) continue;
+      if (flake.y >= rect.bottom - 2 && flake.y <= rect.bottom + flake.speedY * dt + 2) {
+        if (flake.x >= rect.left && flake.x <= rect.right) {
+          depositSnowAt(bank, (flake.x - rect.left) / Math.max(1, rect.width), flake.r * 0.22);
+        }
+      }
+    }
+
+    if (flake.y > snowHeight + 8) {
+      if (flake.ephemeral) {
+        snowflakes.splice(i, 1);
+        i -= 1;
+      } else {
+        snowflakes[i] = createSnowflake(-4 - Math.random() * 12);
+      }
+      continue;
+    }
+
+    if (flake.soft) {
+      snowCtx.fillStyle = `rgba(235, 247, 255, ${flake.alpha * 0.24})`;
+      snowCtx.beginPath();
+      snowCtx.arc(flake.x, flake.y, flake.r * 2.1, 0, Math.PI * 2);
+      snowCtx.fill();
+    }
+    snowCtx.fillStyle = `rgba(255, 255, 255, ${flake.alpha})`;
+    snowCtx.beginPath();
+    snowCtx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+    snowCtx.fill();
+  }
+
+  for (const bank of snowBanks.values()) {
+    if (!bank.ctx || !bank.heights || !bank.target) continue;
+    updateSnowBank(bank, dt);
+    drawSnowBank(bank);
+  }
+
+  snowRafId = requestAnimationFrame(tickSnow);
+}
+
+function maybeShedSnow(dt, bankRects) {
+  snowShedTimer -= dt;
+  if (snowShedTimer > 0) return;
+  snowShedTimer = 8 + Math.random() * 8;
+
+  const candidates = bankRects.filter(({ bank, rect }) => bank.progress > 0.4 && rect.bottom > 0 && rect.top < snowHeight);
+  if (!candidates.length) return;
+
+  const { bank, rect } = candidates[Math.floor(Math.random() * candidates.length)];
+  const cols = bank.heights.length;
+  if (cols < 12) return;
+
+  const fromLeft = Math.random() < 0.5;
+  const dir = fromLeft ? -1 : 1;
+  const center = fromLeft
+    ? 2 + Math.floor(Math.random() * 4)
+    : cols - 3 - Math.floor(Math.random() * 4);
+
+  const shedX = fromLeft ? rect.left + 2 : rect.right - 2;
+  const shedY = rect.bottom - Math.max(1.2, bank.heights[center]);
+  const spread = 3;
+  for (let offset = -spread; offset <= spread; offset += 1) {
+    const idx = center + offset;
+    if (idx <= 1 || idx >= cols - 2) continue;
+    const falloff = 1 - Math.abs(offset) / (spread + 1);
+    bank.heights[idx] = Math.max(0.3, bank.heights[idx] - 1.1 * falloff);
+  }
+
+  const count = 4 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < count; i += 1) {
+    const radius = 0.85 + Math.random() * 1.3;
+    snowflakes.push({
+      x: shedX + dir * Math.random() * 4,
+      y: shedY + Math.random() * 3,
+      r: radius,
+      speedY: 18 + radius * 8 + Math.random() * 8,
+      driftX: dir * (16 + Math.random() * 14),
+      swayAmp: 2 + Math.random() * 4,
+      swayFreq: 1.0 + Math.random() * 0.9,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.55 + Math.random() * 0.35,
+      soft: radius > 1.35 || Math.random() < 0.45,
+      ephemeral: true,
+      skipDepositUntilY: rect.bottom + 10
+    });
+  }
+}
+
+function depositSnowAt(bank, normX, amount) {
+  const cols = bank.heights.length;
+  const center = Math.round(normX * (cols - 1));
+  const spread = 3;
+  const cap = bank.isMenu ? 8.0 : 10.5;
+  for (let offset = -spread; offset <= spread; offset += 1) {
+    const idx = center + offset;
+    if (idx <= 1 || idx >= cols - 2) continue;
+    const falloff = 1 - Math.abs(offset) / (spread + 1);
+    const maxAllowed = Math.min(cap, bank.target[idx] + 1.6);
+    bank.heights[idx] = Math.min(maxAllowed, bank.heights[idx] + amount * falloff);
+  }
+}
+
+function updateSnowBank(bank, dt) {
+  bank.progress = Math.min(1, bank.progress + dt / 14);
+  const cols = bank.heights.length;
+  const blend = Math.min(1, dt * 1.4);
+  for (let i = 0; i < cols; i += 1) {
+    const baseTarget = bank.target[i] * bank.progress;
+    if (bank.heights[i] < baseTarget) {
+      bank.heights[i] += (baseTarget - bank.heights[i]) * blend;
+    }
+  }
+  for (let i = 1; i < cols - 1; i += 1) {
+    bank.heights[i] = bank.heights[i] * 0.92 + (bank.heights[i - 1] + bank.heights[i + 1]) * 0.04;
+  }
+}
+
+function drawSnowBank(bank) {
+  const { ctx, width: w, height: h, heights, progress } = bank;
+  const cols = heights.length;
+  const step = w / (cols - 1);
+
+  ctx.clearRect(0, 0, w, h);
+  if (progress < 0.01) return;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(0, h);
+  ctx.lineTo(0, h - heights[0]);
+  for (let i = 0; i < cols - 1; i += 1) {
+    const x1 = i * step;
+    const y1 = h - heights[i];
+    const x2 = (i + 1) * step;
+    const y2 = h - heights[i + 1];
+    ctx.quadraticCurveTo(x1, y1, (x1 + x2) * 0.5, (y1 + y2) * 0.5);
+  }
+  ctx.lineTo(w, h - heights[cols - 1]);
+  ctx.lineTo(w, h);
+  ctx.closePath();
+
+  const grad = ctx.createLinearGradient(0, h - 10, 0, h);
+  grad.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+  grad.addColorStop(0.65, "rgba(235, 247, 255, 0.92)");
+  grad.addColorStop(1, "rgba(210, 236, 255, 0.88)");
+  ctx.shadowColor = "rgba(210, 240, 255, 0.55)";
+  ctx.shadowBlur = 4;
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.restore();
 }

@@ -2,6 +2,15 @@
 
 All notable changes to ExamPasser are recorded here.
 
+## [1.0.6] - 2026-12-05
+
+### Added
+
+- Promoted Winter Vibe Mode from a hidden easter egg to a permanent setting enabled by default (`winterVibe` in `chrome.storage.local`).
+- Added a pill toggle switch for Winter Vibe Mode in the Controls section.
+- Added frosted-ice glass styling (`backdrop-filter`, icy borders, and inner glow) across all panels and dropdown menus when Winter Vibe Mode is active.
+- Added canvas-based snowfall with dynamic snowbank accumulation on top of all visible panels, cards, and dropdown menus, plus occasional snow sliding off menu edges.
+
 ## [1.0.5.1] - 2026-12-03
 
 ### Added

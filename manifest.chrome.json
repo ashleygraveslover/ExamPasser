@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ExamPasser",
-  "version": "1.0.5.1",
+  "version": "1.0.6",
   "description": "Analyze the visible area of the current tab with Gemini.",
   "permissions": ["activeTab", "storage", "scripting", "alarms"],
   "host_permissions": ["<all_urls>", "https://generativelanguage.googleapis.com/*"],

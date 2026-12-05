@@ -45,12 +45,12 @@
     .language-flag-en::before { inset: 0; background: linear-gradient(90deg, transparent 35%, #fff 35% 65%, transparent 65%), linear-gradient(transparent 27%, #fff 27% 73%, transparent 73%), linear-gradient(31deg, transparent 40%, #fff 40% 47%, #d9273e 47% 53%, #fff 53% 60%, transparent 60%), linear-gradient(149deg, transparent 40%, #fff 40% 47%, #d9273e 47% 53%, #fff 53% 60%, transparent 60%); }
     .language-flag-en::after { inset: 0; background: linear-gradient(90deg, transparent 45%, #d9273e 45% 55%, transparent 55%), linear-gradient(transparent 42%, #d9273e 42% 58%, transparent 58%); }
     @keyframes language-change { 0% { transform: scale(1); } 45% { transform: scale(1.06); box-shadow: 0 0 0 3px #7968ff33, 0 0 16px #7968ff44; } 100% { transform: scale(1); } }
-    .section { margin-top: 13px; padding: 11px; border: 1px solid #2b2a3d; border-radius: 13px; background: #191927; }
-    .guide-panel { display: grid; grid-template-rows: 0fr; margin-bottom: 0; opacity: 0; transition: grid-template-rows .34s cubic-bezier(.22, .75, .25, 1), opacity .24s ease, margin-bottom .34s cubic-bezier(.22, .75, .25, 1); }
+    .section { margin-top: 13px; padding: 11px; border: 1px solid #2b2a3d; border-radius: 13px; background: #191927; transition: background .35s ease, border-color .35s ease, box-shadow .35s ease, backdrop-filter .35s ease; }
+    .guide-panel { position: relative; display: grid; grid-template-rows: 0fr; margin-bottom: 0; opacity: 0; transition: grid-template-rows .34s cubic-bezier(.22, .75, .25, 1), opacity .24s ease, margin-bottom .34s cubic-bezier(.22, .75, .25, 1); }
     .guide-panel.open { grid-template-rows: 1fr; margin-bottom: 13px; opacity: 1; }
     .guide-panel + .section { margin-top: 0; }
     .guide-panel-clip { min-height: 0; overflow: hidden; }
-    .guide-panel-inner { padding: 9px 10px; border: 1px solid #2b2a3d; border-radius: 10px; background: #191927; color: #aaa6c0; font-size: 10px; line-height: 1.45; opacity: 0; transform: translateY(-5px); transition: opacity .22s ease, transform .34s cubic-bezier(.22, .75, .25, 1); }
+    .guide-panel-inner { padding: 9px 10px; border: 1px solid #2b2a3d; border-radius: 10px; background: #191927; color: #aaa6c0; font-size: 10px; line-height: 1.45; opacity: 0; transform: translateY(-5px); transition: opacity .22s ease, transform .34s cubic-bezier(.22, .75, .25, 1), background .35s ease, border-color .35s ease, box-shadow .35s ease, backdrop-filter .35s ease; }
     .guide-panel.open .guide-panel-inner { opacity: 1; transform: translateY(0); }
     .guide-panel p { margin: 0 0 6px; }
     .guide-panel p:last-child { margin-bottom: 0; }
@@ -193,28 +193,44 @@
     .instruction-label-row label.label-animate { animation: instruction-label-swap .3s ease; }
     @keyframes instruction-label-swap { 0% { opacity: .35; transform: translateY(3px); } 100% { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { .instruction-content { transition: none; } .instruction-toggle.feedback-show, .instruction-toggle.feedback-hide { animation: none; } }
-    .snowflake-trigger { position: absolute; z-index: 25; width: 26px; height: 26px; margin: 0; padding: 0; border: 1px solid #8fdcff66; border-radius: 50%; color: #dff8ff; background: #4daeff33; box-shadow: 0 0 14px #62dfff66; font-size: 16px; line-height: 1; }
-    .snowflake-trigger:hover { filter: brightness(1.2); transform: rotate(12deg) scale(1.08); }
-    .snowflake-trigger:active { background: #4e8dff; border-color: #8fdcff; }
-    #system-instruction-label { cursor: default; }
-    #system-instruction-label:focus-visible { outline: 2px solid #72d9ff; outline-offset: 3px; border-radius: 3px; }
-    #system-instruction-label .easter-letter { cursor: pointer; }
-    #system-instruction-label .easter-letter:hover { color: #c9c4d8; text-shadow: 0 0 5px #c9c4d844; }
-    #system-instruction-label .easter-letter:focus-visible { outline: 2px solid #57e39a; outline-offset: 2px; border-radius: 3px; }
-    .easter-notice { position: fixed; z-index: 60; top: 10px; left: 10px; max-width: calc(100% - 20px); padding: 7px 10px; border: 1px solid #57e39a99; border-radius: 8px; color: #8ff0b8; background: #153326ee; box-shadow: 0 5px 18px #0b241788, 0 0 12px #57e39a33; font-size: 11px; font-weight: 700; opacity: 0; pointer-events: none; transform: translateX(-130%); }
-    .easter-notice.active { animation: easter-notice-slide 2.8s cubic-bezier(.22, .8, .25, 1) both; }
-    @keyframes easter-notice-slide { 0% { opacity: 0; transform: translateX(-130%); } 16% { opacity: 1; transform: translateX(0); } 68% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateX(calc(100vw - 10px)); } }
-    .winter-vibe-row { margin-top: 8px; color: #dff8ff; }
-    .winter-vibe-row input { accent-color: transparent; }
-    .snow-layer { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
-    .snow-layer.active, .snow-layer.draining { opacity: 1; }
-    .snow-layer.fading { opacity: 0; transition: opacity 6s ease; }
-    .winter-vibe-row[hidden] { display: none !important; }
-    .snow-bank { position: absolute; right: -5%; bottom: -8px; left: -5%; height: 19px; border-radius: 50% 50% 0 0 / 70% 70% 0 0; background: radial-gradient(ellipse at 18% 35%, #fff 0 12%, transparent 13%), radial-gradient(ellipse at 57% 20%, #eafaff 0 15%, transparent 16%), linear-gradient(180deg, #f8fdff, #bfeeff); box-shadow: 0 -3px 12px #b8efff99; transition: opacity 6s ease, transform 6s ease; }
-    .snow-layer.fading .snow-bank { opacity: 0; transform: translateY(8px) scale(.96); }
-    .snowflake { position: absolute; top: -24px; left: 0; color: #f4fcff; text-shadow: 0 0 8px #a9edff; font-size: 12px; line-height: 1; animation: snow-fall var(--snow-duration) linear var(--snow-delay) infinite; animation-fill-mode: both; }
-    @keyframes snow-fall { from { transform: translate3d(0, -24px, 0) rotate(0deg); } to { transform: translate3d(var(--snow-drift), calc(100vh + 18px), 0) rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .snowflake { animation-duration: 8s; } }
+    .winter-vibe-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 11px 0 0; padding-top: 10px; border-top: 1px solid #2b2a3d; color: #dcd8f6; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .toggle-switch { position: relative; display: inline-flex; flex: 0 0 auto; width: 36px; height: 20px; }
+    .toggle-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+    .toggle-track { position: relative; width: 100%; height: 100%; border: 1px solid #35344c; border-radius: 999px; background: #11111b; transition: background .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .toggle-track::after { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #9692ae; content: ""; transition: transform .25s cubic-bezier(.22, .8, .25, 1), background .25s ease, box-shadow .25s ease; }
+    .toggle-switch input:checked + .toggle-track { border-color: #7968ff; background: linear-gradient(135deg, #715fff, #4e8dff); box-shadow: 0 0 12px #5d55da55; }
+    .toggle-switch input:checked + .toggle-track::after { transform: translateX(16px); background: #fff; box-shadow: 0 0 6px #ffffff88; }
+    .toggle-switch input:focus-visible + .toggle-track { box-shadow: 0 0 0 3px #7968ff44; }
+    .snow-bank-host { position: relative; }
+    .snow-layer { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
+    .snow-canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+    .snow-bank-canvas { position: absolute; left: 8px; bottom: calc(100% - 1px); z-index: 21; display: block; width: calc(100% - 16px); height: 18px; pointer-events: none; }
+    .snow-bank-canvas.menu-bank { left: 6px; width: calc(100% - 12px); }
+    body.winter-vibe-active .section,
+    body.winter-vibe-active .guide-panel-inner {
+      background: linear-gradient(180deg, rgba(190, 228, 255, 0.085) 0%, rgba(22, 27, 46, 0.72) 28%, rgba(16, 19, 34, 0.78) 100%);
+      border-color: rgba(186, 228, 255, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 18px rgba(155, 215, 255, 0.12), 0 8px 24px rgba(4, 8, 20, 0.45);
+      backdrop-filter: blur(12px) saturate(125%);
+      -webkit-backdrop-filter: blur(12px) saturate(125%);
+    }
+    body.winter-vibe-active .language-menu,
+    body.winter-vibe-active .select-menu {
+      background: linear-gradient(180deg, rgba(185, 225, 255, 0.11) 0%, rgba(16, 21, 38, 0.88) 32%, rgba(13, 16, 30, 0.92) 100%);
+      border-color: rgba(192, 232, 255, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 0 14px rgba(160, 220, 255, 0.14), 0 12px 28px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+    }
+    body.winter-vibe-active .guide-toggle,
+    body.winter-vibe-active .language-toggle,
+    body.winter-vibe-active .select-toggle {
+      background: rgba(24, 30, 50, 0.72);
+      border-color: rgba(186, 228, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
   </style>
 </head>
 <body>
@@ -273,9 +289,8 @@
       <button class="mode-button" type="button" data-mode="moodle" aria-pressed="false" disabled>Moodle</button>
     </div>
     <div class="instruction-label-row">
-      <label id="system-instruction-label" for="system-instruction" aria-expanded="true"><span id="easter-letter" class="easter-letter" role="button" tabindex="0" aria-label="Пасхалка">С</span><span id="system-instruction-label-text">истемна інструкція</span></label>
+      <label id="system-instruction-label" for="system-instruction" data-i18n="systemInstruction">Системна інструкція</label>
       <button id="toggle-instruction" class="instruction-toggle" type="button" aria-expanded="true">Сховати</button>
-      <button id="snowflake-trigger" class="snowflake-trigger" type="button" hidden aria-label="Відкрити режим зимового вайбу" title="Відкрити режим зимового вайбу">❄</button>
     </div>
     <div id="instruction-content" class="instruction-content" aria-hidden="false">
       <div class="instruction-content-inner">
@@ -283,10 +298,6 @@
         <button id="restore-default-instruction" class="secondary" type="button" data-i18n="restoreDefaultInstruction" disabled>Вставити початкову інструкцію</button>
       </div>
     </div>
-    <label id="winter-vibe-row" class="checkbox-row winter-vibe-row" hidden>
-      <input id="winter-vibe" type="checkbox">
-      <span data-i18n="winterVibe">Режим зимового вайбу</span>
-    </label>
   </section>
   <section class="section">
     <div class="section-title" data-i18n="automation">Автоматизація</div>
@@ -335,7 +346,7 @@
       <option value="bottom-left">bottom-left</option>
     </select>
   </section>
-  <section class="section">
+  <section id="controls-section" class="section snow-bank-host">
     <div class="section-title" data-i18n="controls">Керування</div>
     <div id="browser-shortcuts" hidden>
       <dl class="browser-shortcut-list">
@@ -356,9 +367,15 @@
     <label class="checkbox-row"><input id="self-uninstall-enabled" type="checkbox" checked><span data-i18n="selfUninstallEnabled">Увімкнути самовидалення</span></label>
     <small data-i18n="selfUninstallHelp">Після натискання розширення видалиться без підтвердження.</small>
     <button id="apply-uninstall-shortcut" class="secondary" type="button" data-i18n="applyUninstallShortcut">Застосувати клавішу видалення</button>
+    <label id="winter-vibe-row" class="winter-vibe-row" for="winter-vibe">
+      <span data-i18n="winterVibe">Режим зимового вайбу</span>
+      <span class="toggle-switch">
+        <input id="winter-vibe" type="checkbox" role="switch">
+        <span class="toggle-track" aria-hidden="true"></span>
+      </span>
+    </label>
   </section>
   <div id="status" role="status" aria-live="polite"></div>
-  <div id="easter-notice" class="easter-notice" role="status" aria-live="polite" data-i18n="easterActivated">Пасхалку активовано</div>
   <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
   <script src="popup.js"></script>
 </body>
