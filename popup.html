@@ -112,12 +112,6 @@
     .position-button { padding: 7px 2px; font-size: 10px; white-space: nowrap; }
     .interval-field.hidden { display: none; }
     small { display: block; margin-top: 6px; color: #817d99; font-size: 10px; line-height: 1.35; }
-    #shortcut-note { margin-top: 8px; color: #f0c675; }
-    #shortcut-note[hidden] { display: none; }
-    .browser-shortcut-list { display: grid; gap: 6px; margin: 0; color: #aaa6c0; font-size: 11px; }
-    .browser-shortcut-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-    .browser-shortcut-list dd { margin: 0; text-align: right; }
-    .browser-shortcut-list kbd { color: #e2dcff; font-family: inherit; font-weight: 600; white-space: nowrap; }
     .range-row { display: flex; align-items: center; gap: 9px; }
     .range-shell { position: relative; flex: 1; min-width: 0; height: 18px; }
     input[type="range"] { position: relative; z-index: 1; appearance: none; -moz-appearance: none; -webkit-appearance: none; height: 18px; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; }
@@ -142,14 +136,11 @@
     button:active, button.pressed { transform: translateY(1px) scale(.985); color: #fff; background: linear-gradient(135deg, #604fd1, #3979df); box-shadow: 0 0 0 2px #8f83ff44, 0 4px 12px #5d55da55; }
     button.secondary { margin-top: 8px; color: #c9c4ff; background: #222139; border: 1px solid #393653; box-shadow: none; }
     button.secondary:active, button.secondary.pressed { color: #fff; background: #302d50; border-color: #7968ff; box-shadow: 0 0 0 2px #7968ff33, 0 4px 12px #5d55da44; }
-    #apply-shortcut, #apply-uninstall-shortcut, #restore-default-instruction { transition: transform .24s cubic-bezier(.22, .8, .25, 1), color .24s ease, background .24s ease, border-color .24s ease, box-shadow .24s ease, filter .24s ease; }
-    #apply-shortcut, #apply-uninstall-shortcut, #restore-default-instruction { --apply-button-start: #222139; --apply-button-end: #222139; background: linear-gradient(135deg, var(--apply-button-start), var(--apply-button-end)); transition: --apply-button-start .65s ease, --apply-button-end .65s ease, transform .24s cubic-bezier(.22, .8, .25, 1), color .24s ease, border-color .24s ease, box-shadow .24s ease, filter .24s ease; }
-    #apply-shortcut.success, #apply-uninstall-shortcut.success, #restore-default-instruction.success { --apply-button-start: #35c878; --apply-button-end: #19a968; background: linear-gradient(135deg, var(--apply-button-start), var(--apply-button-end)); }
-    #apply-shortcut:hover, #apply-uninstall-shortcut:hover, #restore-default-instruction:hover { transform: translateY(-1px); box-shadow: 0 5px 14px #5d55da33; }
-    #apply-shortcut:active, #apply-uninstall-shortcut:active, #restore-default-instruction:active { transform: translateY(1px) scale(.982); transition-duration: .1s; }
-    #apply-shortcut.success, #apply-uninstall-shortcut.success { animation: apply-button-success .8s cubic-bezier(.22, .8, .25, 1); }
+    #restore-default-instruction { --apply-button-start: #222139; --apply-button-end: #222139; background: linear-gradient(135deg, var(--apply-button-start), var(--apply-button-end)); transition: --apply-button-start .65s ease, --apply-button-end .65s ease, transform .24s cubic-bezier(.22, .8, .25, 1), color .24s ease, border-color .24s ease, box-shadow .24s ease, filter .24s ease; }
+    #restore-default-instruction.success { --apply-button-start: #35c878; --apply-button-end: #19a968; background: linear-gradient(135deg, var(--apply-button-start), var(--apply-button-end)); }
+    #restore-default-instruction:hover { transform: translateY(-1px); box-shadow: 0 5px 14px #5d55da33; }
+    #restore-default-instruction:active { transform: translateY(1px) scale(.982); transition-duration: .1s; }
     #restore-default-instruction.success { animation: restore-button-success .8s cubic-bezier(.22, .8, .25, 1); }
-    @keyframes apply-button-success { 0% { transform: scale(1); } 35% { transform: scale(1.025); box-shadow: 0 0 0 3px #57e39a33, 0 7px 18px #23bd7544; } 100% { transform: scale(1); } }
     @keyframes restore-button-success { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-1px); box-shadow: 0 0 0 2px #57e39a33, 0 7px 18px #23bd7544; } }
     button.success { color: #fff; background: linear-gradient(135deg, #35c878, #19a968); border-color: #57e39a; box-shadow: 0 0 0 2px #57e39a33, 0 7px 18px #23bd7544; }
     button.success { transition: color .55s ease, background .55s ease, border-color .55s ease, box-shadow .55s ease, transform .55s ease; }
@@ -193,7 +184,24 @@
     .instruction-label-row label.label-animate { animation: instruction-label-swap .3s ease; }
     @keyframes instruction-label-swap { 0% { opacity: .35; transform: translateY(3px); } 100% { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { .instruction-content { transition: none; } .instruction-toggle.feedback-show, .instruction-toggle.feedback-hide { animation: none; } }
-    .winter-vibe-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 11px 0 0; padding-top: 10px; border-top: 1px solid #2b2a3d; color: #dcd8f6; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .toggle-row, .winter-vibe-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 11px 0 0; padding-top: 10px; border-top: 1px solid #2b2a3d; color: #dcd8f6; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .hotkey-list { display: grid; gap: 8px; }
+    .hotkey-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hotkey-label { flex: 1; min-width: 0; color: #aaa6c0; font-size: 11px; font-weight: 600; }
+    .hotkey-control { display: grid; grid-template-columns: 132px 24px; align-items: center; gap: 4px; }
+    .hotkey-recorder { min-height: 24px; margin: 0; padding: 5px 8px; border: 1px solid #35344c; border-radius: 7px; color: #f4f2ff; background: #11111b; box-shadow: none; font-size: 10px; font-weight: 600; text-align: center; overflow-wrap: anywhere; transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, color .2s ease; }
+    .hotkey-recorder:hover { border-color: #7968ff; background: #171629; filter: none; }
+    .hotkey-recorder:active { transform: none; background: #171629; box-shadow: none; }
+    .hotkey-recorder.recording { border-color: #7968ff; color: #c9c4ff; background: #222139; box-shadow: 0 0 0 3px #7968ff33; }
+    .hotkey-recorder.empty { color: #817d99; }
+    .hotkey-clear { width: 24px; height: 24px; margin: 0; padding: 0; display: grid; place-items: center; border: 1px solid #35344c; border-radius: 7px; color: #9692ae; background: #11111b; box-shadow: none; font-size: 13px; line-height: 1; }
+    .hotkey-clear:hover { color: #ff8794; border-color: #ff5c6c88; background: #261822; filter: none; }
+    .hotkey-clear:active { transform: scale(.94); box-shadow: none; }
+    body.winter-vibe-active .hotkey-recorder,
+    body.winter-vibe-active .hotkey-clear {
+      background: rgba(17, 22, 38, 0.72);
+      border-color: rgba(186, 228, 255, 0.28);
+    }
     .toggle-switch { position: relative; display: inline-flex; flex: 0 0 auto; width: 36px; height: 20px; }
     .toggle-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
     .toggle-track { position: relative; width: 100%; height: 100%; border: 1px solid #35344c; border-radius: 999px; background: #11111b; transition: background .25s ease, border-color .25s ease, box-shadow .25s ease; }
@@ -345,28 +353,56 @@
       <option value="bottom-right">bottom-right</option>
       <option value="bottom-left">bottom-left</option>
     </select>
+    <label id="answers-hidden-row" class="toggle-row" for="answers-hidden">
+      <span data-i18n="hideAnswers">Приховати відповіді</span>
+      <span class="toggle-switch">
+        <input id="answers-hidden" type="checkbox" role="switch">
+        <span class="toggle-track" aria-hidden="true"></span>
+      </span>
+    </label>
   </section>
-  <section id="controls-section" class="section snow-bank-host">
-    <div class="section-title" data-i18n="controls">Керування</div>
-    <div id="browser-shortcuts" hidden>
-      <dl class="browser-shortcut-list">
-        <div><dt data-i18n="analyzeShortcut">Запуск аналізу</dt><dd><kbd data-shortcut-command="analyze-screen">—</kbd></dd></div>
-        <div><dt data-i18n="selfUninstallShortcut">Гаряча клавіша видалення</dt><dd><kbd data-shortcut-command="uninstall-extension">—</kbd></dd></div>
-      </dl>
-      <button id="open-shortcut-settings" class="secondary" type="button" data-i18n="shortcutSettings">Перейти до налаштувань</button>
+  <section id="controls-section" class="section snow-bank-host" aria-labelledby="controls-title">
+    <div id="controls-title" class="section-title" data-i18n="controls">Керування</div>
+    <div class="hotkey-list">
+      <div class="hotkey-row">
+        <span id="hotkey-analyze-label" class="hotkey-label" data-i18n="analyzeShortcut">Запуск аналізу</span>
+        <div class="hotkey-control">
+          <button type="button" class="hotkey-recorder" data-hotkey-action="analyze" aria-describedby="hotkey-analyze-label" disabled>—</button>
+          <button type="button" class="hotkey-clear" data-hotkey-clear="analyze" data-i18n-title="hotkeyClear" title="Очистити" aria-label="Очистити" aria-describedby="hotkey-analyze-label" disabled>×</button>
+        </div>
+      </div>
+      <div class="hotkey-row">
+        <span id="hotkey-toggle-label" class="hotkey-label" data-i18n="hotkeyToggleAnswers">Приховати / показати</span>
+        <div class="hotkey-control">
+          <button type="button" class="hotkey-recorder" data-hotkey-action="toggleAnswers" aria-describedby="hotkey-toggle-label" disabled>—</button>
+          <button type="button" class="hotkey-clear" data-hotkey-clear="toggleAnswers" data-i18n-title="hotkeyClear" title="Очистити" aria-label="Очистити" aria-describedby="hotkey-toggle-label" disabled>×</button>
+        </div>
+      </div>
+      <div class="hotkey-row">
+        <span id="hotkey-opacity-down-label" class="hotkey-label" data-i18n="hotkeyOpacityDown">Прозоріше</span>
+        <div class="hotkey-control">
+          <button type="button" class="hotkey-recorder" data-hotkey-action="opacityDown" aria-describedby="hotkey-opacity-down-label" disabled>—</button>
+          <button type="button" class="hotkey-clear" data-hotkey-clear="opacityDown" data-i18n-title="hotkeyClear" title="Очистити" aria-label="Очистити" aria-describedby="hotkey-opacity-down-label" disabled>×</button>
+        </div>
+      </div>
+      <div class="hotkey-row">
+        <span id="hotkey-opacity-up-label" class="hotkey-label" data-i18n="hotkeyOpacityUp">Менш прозоро</span>
+        <div class="hotkey-control">
+          <button type="button" class="hotkey-recorder" data-hotkey-action="opacityUp" aria-describedby="hotkey-opacity-up-label" disabled>—</button>
+          <button type="button" class="hotkey-clear" data-hotkey-clear="opacityUp" data-i18n-title="hotkeyClear" title="Очистити" aria-label="Очистити" aria-describedby="hotkey-opacity-up-label" disabled>×</button>
+        </div>
+      </div>
+      <div class="hotkey-row">
+        <span id="hotkey-uninstall-label" class="hotkey-label" data-i18n="selfUninstallShortcut">Гаряча клавіша видалення</span>
+        <div class="hotkey-control">
+          <button type="button" class="hotkey-recorder" data-hotkey-action="uninstall" aria-describedby="hotkey-uninstall-label" disabled>—</button>
+          <button type="button" class="hotkey-clear" data-hotkey-clear="uninstall" data-i18n-title="hotkeyClear" title="Очистити" aria-label="Очистити" aria-describedby="hotkey-uninstall-label" disabled>×</button>
+        </div>
+      </div>
     </div>
-    <div id="shortcut-editor">
-      <label for="shortcut" data-i18n="shortcut">Гаряча клавіша</label>
-      <input id="shortcut" type="text" autocomplete="off" spellcheck="false" placeholder="Ctrl+Shift+Q" data-i18n-placeholder="shortcutPlaceholder">
-      <small data-i18n="shortcutHelp">Ручне введення. Приклади: Ctrl+Shift+Q, Alt+Shift+A, Ctrl+Alt+P або F2.</small>
-      <button id="apply-shortcut" class="secondary" type="button" data-i18n="applyShortcut">Застосувати гарячу клавішу</button>
-      <small id="shortcut-note" role="status" hidden></small>
-      <label for="uninstall-shortcut" data-i18n="selfUninstallShortcut">Гаряча клавіша видалення</label>
-      <input id="uninstall-shortcut" type="text" autocomplete="off" spellcheck="false" placeholder="Alt+Shift+K" data-i18n-placeholder="selfUninstallPlaceholder">
-    </div>
-    <label class="checkbox-row"><input id="self-uninstall-enabled" type="checkbox" checked><span data-i18n="selfUninstallEnabled">Увімкнути самовидалення</span></label>
-    <small data-i18n="selfUninstallHelp">Після натискання розширення видалиться без підтвердження.</small>
-    <button id="apply-uninstall-shortcut" class="secondary" type="button" data-i18n="applyUninstallShortcut">Застосувати клавішу видалення</button>
+    <button id="reset-hotkeys" class="secondary" type="button" data-i18n="resetHotkeys" disabled>Скинути за замовчуванням</button>
+    <label class="checkbox-row"><input id="self-uninstall-enabled" type="checkbox" aria-describedby="self-uninstall-help" checked><span data-i18n="selfUninstallEnabled">Увімкнути самовидалення</span></label>
+    <small id="self-uninstall-help" data-i18n="selfUninstallHelp">Після натискання розширення видалиться без підтвердження.</small>
     <label id="winter-vibe-row" class="winter-vibe-row" for="winter-vibe">
       <span data-i18n="winterVibe">Режим зимового вайбу</span>
       <span class="toggle-switch">
@@ -377,6 +413,7 @@
   </section>
   <div id="status" role="status" aria-live="polite"></div>
   <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
+  <script src="hotkeys.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

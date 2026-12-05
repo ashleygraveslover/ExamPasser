@@ -36,7 +36,7 @@ jobs:
               fi
             done
           fi
-          common=(background.js content.js popup.html popup.js moodle-instruction.txt icon.svg icon-16.png icon-32.png icon-48.png icon-128.png)
+          common=(background.js content.js hotkeys.js popup.html popup.js moodle-instruction.txt icon.svg icon-16.png icon-32.png icon-48.png icon-128.png)
 
           for browser in chrome opera firefox; do
             dir="dist/ExamPasser-${browser}"
@@ -63,6 +63,7 @@ jobs:
           tag_name: ${{ inputs.release_tag || github.ref_name }}
           target_commitish: ${{ github.sha }}
           generate_release_notes: false
+          body: See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/CHANGELOG.md) for the changes in this release.
           overwrite_files: true
           files: |
             dist/*.zip

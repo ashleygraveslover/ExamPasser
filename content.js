@@ -1,6 +1,7 @@
 (() => {
+  const hotkeySettings = globalThis.examPasserHotkeys;
   const singletonKey = "__uiStateReady";
-  if (globalThis[singletonKey]) return;
+  if (!hotkeySettings || globalThis[singletonKey]) return;
   globalThis[singletonKey] = true;
 
   let host = null;
@@ -16,7 +17,31 @@
   let previewHideTimer = null;
   let previewVersion = 0;
 
-  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  let answersHidden = false;
+  let currentOpacity = 0.45;
+  let selfUninstallEnabled = false;
+  let hotkeys = null;
+  const hotkeyHandlers = {
+    toggleAnswers() {
+      answersHidden = !answersHidden;
+      applyOverlayVisibility();
+      void chrome.storage.local.set({ answersHidden }).catch(() => {});
+    },
+    changeOpacity(amount) {
+      currentOpacity = Math.round(normalizePreviewOpacity(currentOpacity + amount) * 100) / 100;
+      applyLiveOpacity();
+      void chrome.storage.local.set({ opacity: currentOpacity }).catch(() => {});
+    }
+  };
+
+  void Promise.all([
+    loadOverlaySettings(),
+    hotkeySettings.watchBindings((bindings) => { hotkeys = bindings; })
+  ]).catch(() => {});
+
+  if (window === window.top) chrome.runtime.onMessage.addListener(handleTabMessage);
+
+  function handleTabMessage(message, _sender, sendResponse) {
     if (message?.type === "ping") {
       sendResponse({ ok: true });
       return;
@@ -35,21 +60,59 @@
     if (message?.type === "show-result") showResult(message.text);
     if (message?.type === "preview-answer") showPreview(message);
     if (message?.type === "preview-answer-clear") clearPreview();
-  });
+  }
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
-    if (areaName === "local" && changes.answerPosition) void applyIndicatorPosition();
+    if (areaName !== "local") return;
+    if (changes.answerPosition) void applyIndicatorPosition();
+    if (changes.answersHidden) {
+      answersHidden = changes.answersHidden.newValue === true;
+      applyOverlayVisibility();
+    }
+    if (changes.opacity) {
+      currentOpacity = normalizePreviewOpacity(changes.opacity.newValue);
+      applyLiveOpacity();
+    }
+    if (changes.selfUninstallEnabled) {
+      selfUninstallEnabled = changes.selfUninstallEnabled.newValue !== false;
+    }
   });
+
+  window.addEventListener("keydown", (event) => {
+    if (!chrome.runtime?.id) return;
+    hotkeySettings.handleKeydown(event, hotkeys, hotkeyHandlers, selfUninstallEnabled);
+  }, true);
+
+  async function loadOverlaySettings() {
+    const settings = await chrome.storage.local.get({ answersHidden: false, opacity: 0.45, selfUninstallEnabled: true });
+    answersHidden = settings.answersHidden === true;
+    currentOpacity = normalizePreviewOpacity(settings.opacity);
+    selfUninstallEnabled = settings.selfUninstallEnabled !== false;
+    applyOverlayVisibility();
+    applyLiveOpacity();
+  }
+
+  function applyOverlayVisibility() {
+    if (host) host.style.display = answersHidden ? "none" : "";
+    if (previewHost) previewHost.style.display = answersHidden ? "none" : "";
+  }
+
+  function applyLiveOpacity() {
+    if (label) label.style.opacity = String(currentOpacity);
+    if (previewLabel) previewLabel.style.opacity = String(currentOpacity);
+  }
 
   function ensureOverlay() {
     clearTimeout(hideTimer);
     if (host?.isConnected && label) {
       host.style.opacity = "1";
+      applyOverlayVisibility();
       return;
     }
     host = document.createElement("div");
     host.setAttribute("aria-hidden", "true");
     host.style.cssText = "position:fixed;bottom:8px;right:10px;z-index:9999;pointer-events:none;user-select:none;transition:opacity 220ms ease;opacity:1;";
+    if (answersHidden) host.style.display = "none";
     shadow = host.attachShadow({ mode: "closed" });
     indicatorContainer = document.createElement("span");
     indicatorContainer.style.cssText = "all:initial;display:block;position:relative;box-sizing:border-box;max-width:70vw;overflow:visible;color:#777;font:11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;";
@@ -78,6 +141,7 @@
     previewHost = document.createElement("div");
     previewHost.setAttribute("aria-hidden", "true");
     previewHost.style.cssText = "position:fixed;bottom:8px;right:10px;z-index:9999;pointer-events:none;user-select:none;opacity:1;transition:opacity 120ms ease;";
+    if (answersHidden) previewHost.style.display = "none";
     previewShadow = previewHost.attachShadow({ mode: "closed" });
     previewContainer = document.createElement("span");
     previewContainer.style.cssText = "all:initial;display:block;position:relative;box-sizing:border-box;max-width:70vw;overflow:visible;color:#777;font:11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;";
@@ -117,6 +181,7 @@
     setPreviewPosition(message?.answerPosition === "bottom-left" ? "bottom-left" : "bottom-right");
     applyAnswerLabelStyle(previewLabel, message?.text || "Д, Б", message?.opacity);
     previewHost.style.opacity = "1";
+    applyOverlayVisibility();
     previewHideTimer = setTimeout(() => {
       if (version === previewVersion) clearPreview();
     }, 3000);

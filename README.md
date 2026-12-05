@@ -31,17 +31,17 @@ Never publish or share your API key. Each user should use their own key.
 
 ## Install on Chrome or Opera GX
 
-For a ready-made package, open the [Releases](https://github.com/ashleygraveslover/ExamPasser/releases) page and download:
+Download the ZIP for your browser from the latest release. [Releases](https://github.com/ashleygraveslover/ExamPasser/releases)
 
-- `ExamPasser-chrome.zip` for Chrome;
-- `ExamPasser-opera.zip` for Opera GX.
+- Chrome [ExamPasser-chrome.zip](https://github.com/ashleygraveslover/ExamPasser/releases/latest/download/ExamPasser-chrome.zip)
+- Opera GX [ExamPasser-opera.zip](https://github.com/ashleygraveslover/ExamPasser/releases/latest/download/ExamPasser-opera.zip)
 
 For Chrome or Opera, extract the downloaded ZIP, open the browser's extensions page, enable **Developer mode**, and choose **Load unpacked**. Select the extracted folder (the one containing `manifest.json`). Pin ExamPasser to the toolbar if you want quick access.
 
 To load a development copy from this repository:
 
 1. Download or clone this repository.
-2. Copy `manifest.chrome.json` to a new folder as `manifest.json` for Chrome, or copy `manifest.opera.json` as `manifest.json` for Opera GX.
+2. In the downloaded or cloned folder, copy the manifest for your browser to `manifest.json`. [Chrome manifest](manifest.chrome.json) · [Opera manifest](manifest.opera.json)
 3. Open `chrome://extensions` in Chrome or `opera://extensions` in Opera GX.
 4. Enable **Developer mode**.
 5. Click **Load unpacked** and select the prepared folder.
@@ -51,22 +51,23 @@ Keep the selected folder in place because the browser loads the extension direct
 
 ## Install on Firefox or Zen Browser
 
-For a ready-made package, download `FireFox_signed.xpi` from the [Releases](https://github.com/ashleygraveslover/ExamPasser/releases) page when the matching signed package is available. The XPI is signed by Mozilla and installs directly in Firefox or Zen Browser. `ExamPasser-firefox.zip` contains the extension files at the archive root for temporary installation or development.
-1. Open `about:addons`.
-2. Select the gear menu → **Install Add-on From File**.
-3. Choose the matching `FireFox_signed.xpi` from Releases when available.
+1. Download the current Firefox package. [ExamPasser-firefox.zip](https://github.com/ashleygraveslover/ExamPasser/releases/latest/download/ExamPasser-firefox.zip)
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on…** and select the ZIP. The add-on stays loaded until the browser restarts.
+
+For permanent installation of version `1.0.5.1`, download the Mozilla-signed XPI and select it from the gear menu in `about:addons` under **Install Add-on From File**. [FireFox_signed.xpi for v1.0.5.1](https://github.com/ashleygraveslover/ExamPasser/releases/download/v1.0.5.1/FireFox_signed.xpi)
 
 ## Controls
 
-Default shortcuts vary by browser:
+| Action | Default shortcut |
+| --- | --- |
+| Run analysis | `Z` |
+| Hide / show answers | `X` |
+| More transparent | `C` |
+| Less transparent | `V` |
+| Uninstall | `M` |
 
-| Browser | Analyze | Uninstall |
-| --- | --- | --- |
-| Chrome | `Alt+X` | `Alt+M` |
-| Opera / Opera GX | `Alt+Q` | `Alt+Shift+K` |
-| Firefox / Zen | `Alt+Q` | `Alt+Shift+K` |
-
-Shortcuts can conflict with browser or website shortcuts. In Chrome and Opera, click **Open settings** in the ExamPasser popup to open the browser's extension-shortcuts page. In Firefox and Zen, open `about:addons` → gear menu → **Manage Extension Shortcuts**.
+In **Controls**, click a shortcut field and press the new combination to save it. Use **×** to clear that field or **Reset to defaults** to reset all five shortcuts. Shortcuts work while a supported tab or the extension popup has focus. The uninstall shortcut requires **Enable self-uninstall**.
 
 - Manual mode starts an analysis with a hotkey.
 - Automatic mode starts analyses at the selected interval.
@@ -82,6 +83,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the project history.
 - `manifest.firefox.json` — Firefox/Zen Browser manifest.
 - `background.js` — background logic, screenshots, scheduling, and Gemini requests.
 - `content.js` — isolated answer overlay.
+- `hotkeys.js` — shortcut defaults, storage, and keyboard handling shared by the popup and content script.
 - `popup.html` — settings UI.
 - `popup.js` — settings logic, localization, and persistence.
 - `icon.svg` — extension icon.

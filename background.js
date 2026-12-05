@@ -9,6 +9,8 @@ const LETTER_ANSWER = /^\p{L}$/u;
 const NUMERIC_ANSWER = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
 console.warn("ExamPasser: capture diagnostics build 2026-11-28");
 const AUTO_CAPTURE_ALARM = "quickpeek-auto-capture";
+const MANIFEST = chrome.runtime.getManifest();
+const CONTENT_SCRIPT = MANIFEST.content_scripts[0];
 const ANALYSIS_SCHEMA = {
   type: "object",
   properties: {
@@ -20,6 +22,9 @@ const ANALYSIS_SCHEMA = {
 };
 
 chrome.runtime.onInstalled.addListener(async (details) => {
+  if (MANIFEST.background.service_worker && (details.reason === "install" || details.reason === "update")) {
+    void initializeOpenTabs();
+  }
   if (details.reason !== "install") return;
   const settings = await chrome.storage.local.get(["captureMode", "captureIntervalSeconds", "language"]);
   const defaults = {};
@@ -44,36 +49,27 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
 void syncAutoSchedule();
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  if (message?.type === "trigger-analyze") {
+    if (!requestInFlight) startAnalysis();
+    sendResponse({ ok: true });
+    return;
+  }
+  if (message?.type === "trigger-uninstall") {
+    chrome.storage.local.get({ selfUninstallEnabled: true }).then(async ({ selfUninstallEnabled }) => {
+      if (selfUninstallEnabled !== false) await uninstallSelf();
+      sendResponse({ ok: true });
+    }).catch(() => {
+      sendResponse({ ok: false });
+    });
+    return true;
+  }
   if (message?.type === "prepare-answer-preview") {
     prepareAnswerPreview().then(sendResponse, () => sendResponse(null));
     return true;
   }
-  if (message?.type !== "update-shortcut" || typeof message.shortcut !== "string") return;
-  const commandName = message.commandName === "uninstall-extension" ? "uninstall-extension" : "analyze-screen";
-  updateCommandShortcut(message.shortcut, commandName)
-    .then(() => sendResponse({ ok: true, shortcut: message.shortcut }))
-    .catch((error) => sendResponse({
-      ok: false,
-      code: error?.code === "shortcut-unsupported" ? "shortcut-unsupported" : "shortcut-error",
-      browserFamily: error?.browserFamily ?? detectBrowserFamily(),
-      error: error?.message || "Shortcut update failed"
-    }));
-  return true;
 });
 
 let requestInFlight = false;
-
-chrome.commands.onCommand.addListener((command) => {
-  if (command === "uninstall-extension") {
-    void chrome.storage.local.get({ selfUninstallEnabled: true }).then(({ selfUninstallEnabled }) => {
-      if (selfUninstallEnabled !== false) void uninstallSelf();
-    });
-    return;
-  }
-  if (command !== "analyze-screen" || requestInFlight) return;
-
-  startAnalysis();
-});
 
 async function uninstallSelf() {
   const managementApi = globalThis.browser?.management ?? chrome.management;
@@ -354,12 +350,34 @@ async function prepareAnswerPreview() {
   return tab.id;
 }
 
+async function initializeOpenTabs() {
+  try {
+    const tabs = await chrome.tabs.query({});
+    const accessible = tabs.filter(({ id, url }) => id != null && url && !isUnsupportedUrl(url));
+    await Promise.allSettled(accessible.map(({ id }) => ensureContentScript(id)));
+  } catch (error) {
+    console.warn("ExamPasser: could not enable hotkeys on open tabs", error);
+  }
+}
+
 async function ensureContentScript(tabId) {
   try {
-    await chrome.tabs.sendMessage(tabId, { type: "ping" });
+    const response = await chrome.tabs.sendMessage(tabId, { type: "ping" }, { frameId: 0 });
+    if (response?.ok) return;
   } catch {
-    await chrome.scripting.executeScript({ target: { tabId }, files: ["content.js"] });
+    // An already open tab may have no content script yet.
   }
+
+  const files = CONTENT_SCRIPT.js;
+  if (CONTENT_SCRIPT.all_frames) {
+    try {
+      await chrome.scripting.executeScript({ target: { tabId, allFrames: true }, files });
+      return;
+    } catch {
+      // Chromium can reject injection when one of the frames is restricted.
+    }
+  }
+  await chrome.scripting.executeScript({ target: { tabId }, files });
 }
 
 function sendMessage(tabId, message) {
@@ -575,40 +593,4 @@ function getPacificDateKey(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
   const values = Object.fromEntries(parts.filter(({ type }) => type !== "literal").map(({ type, value }) => [type, value]));
   return `${values.year}-${values.month}-${values.day}`;
-}
-
-function getCommandsApi() {
-  return globalThis.browser?.commands ?? globalThis.chrome?.commands;
-}
-
-function detectBrowserFamily() {
-  // Firefox and Zen expose the `browser` namespace (and getBrowserInfo) globally.
-  if (globalThis.browser?.runtime?.getBrowserInfo) return "gecko";
-  const userAgent = globalThis.navigator?.userAgent ?? "";
-  return /Firefox\/|Zen\//i.test(userAgent) ? "gecko" : "chromium";
-}
-
-async function updateCommandShortcut(shortcut, commandName = "analyze-screen") {
-  const commandsApi = getCommandsApi();
-  if (typeof commandsApi?.update !== "function") {
-    // Firefox and Zen only expose commands.getAll/onCommand, so the shortcut
-    // has to be changed by the user in the browser's own settings. The popup
-    // turns this code into localized, browser-specific instructions.
-    const error = new Error("Programmatic shortcut updates are not supported by this browser");
-    error.code = "shortcut-unsupported";
-    error.browserFamily = detectBrowserFamily();
-    throw error;
-  }
-  const details = { name: commandName, shortcut };
-  if (commandsApi.update.length < 2) {
-    await commandsApi.update(details);
-    return;
-  }
-  await new Promise((resolve, reject) => {
-    commandsApi.update(details, () => {
-      const runtimeError = globalThis.chrome?.runtime?.lastError;
-      if (runtimeError) reject(new Error(runtimeError.message));
-      else resolve();
-    });
-  });
 }

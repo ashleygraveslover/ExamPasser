@@ -2,6 +2,19 @@
 
 All notable changes to ExamPasser are recorded here.
 
+## [1.0.6.1] - 2026-12-06
+
+### Changed
+
+- Combined all five shortcuts in Controls. Each shortcut can be recorded or cleared individually, and one button resets the full set.
+- Set `Z` for analysis, `X` for answer visibility, `C` and `V` for opacity, and `M` for self-uninstall.
+- Analysis and self-uninstall use the shared extension shortcut handler. Self-uninstall requires the option to be enabled in Controls.
+
+### Fixed
+
+- Enabled shortcuts on already-open tabs and in embedded frames in Chrome and Opera.
+- Added direct download links for each browser and clarified temporary Firefox installation in all three READMEs.
+
 ## [1.0.6] - 2026-12-05
 
 ### Added

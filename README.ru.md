@@ -31,17 +31,17 @@ ExamPasser делает скриншот текущей вкладки вруч�
 
 ## Установка в Chrome или Opera GX
 
-Готовые архивы можно скачать на странице [Releases](https://github.com/ashleygraveslover/ExamPasser/releases):
+Скачай ZIP для своего браузера из последнего релиза. [Releases](https://github.com/ashleygraveslover/ExamPasser/releases)
 
-- `ExamPasser-chrome.zip` — для Chrome;
-- `ExamPasser-opera.zip` — для Opera GX.
+- Chrome [ExamPasser-chrome.zip](https://github.com/ashleygraveslover/ExamPasser/releases/latest/download/ExamPasser-chrome.zip)
+- Opera GX [ExamPasser-opera.zip](https://github.com/ashleygraveslover/ExamPasser/releases/latest/download/ExamPasser-opera.zip)
 
 Для Chrome или Opera распакуй скачанный ZIP, открой страницу расширений браузера, включи **Developer mode** и нажми **Load unpacked**. Выбери распакованную папку с файлом `manifest.json`. При желании закрепи ExamPasser на панели браузера.
 
 Чтобы загрузить копию для разработки из этого репозитория:
 
 1. Скачай или клонируй этот репозиторий.
-2. Скопируй `manifest.chrome.json` в новую папку как `manifest.json` для Chrome или `manifest.opera.json` как `manifest.json` для Opera GX.
+2. В папке с репозиторием скопируй манифест своего браузера под именем `manifest.json`. [Манифест Chrome](manifest.chrome.json) · [Манифест Opera](manifest.opera.json)
 3. Открой `chrome://extensions` в Chrome или `opera://extensions` в Opera GX.
 4. Включи **Developer mode**.
 5. Нажми **Load unpacked** и выбери подготовленную папку.
@@ -51,23 +51,23 @@ ExamPasser делает скриншот текущей вкладки вруч�
 
 ## Установка в Firefox или Zen Browser
 
-Скачай `FireFox_signed.xpi` со страницы [Releases](https://github.com/ashleygraveslover/ExamPasser/releases), когда там появится пакет с соответствующей версией. XPI подписан Mozilla и устанавливается напрямую в Firefox или Zen Browser. `ExamPasser-firefox.zip` содержит файлы расширения в корне архива для временной установки или разработки.
+1. Скачай актуальный пакет для Firefox. [ExamPasser-firefox.zip](https://github.com/ashleygraveslover/ExamPasser/releases/latest/download/ExamPasser-firefox.zip)
+2. Открой `about:debugging#/runtime/this-firefox`.
+3. Нажми **Load Temporary Add-on…** и выбери ZIP. Расширение будет работать до перезапуска браузера.
 
-1. Открой `about:addons`.
-2. Нажми шестерёнку → **Install Add-on From File**.
-3. Выбери подходящий по версии `FireFox_signed.xpi` со страницы Releases, когда он будет доступен.
+Для постоянной установки версии `1.0.5.1` скачай XPI, подписанный Mozilla. В `about:addons` открой меню шестерёнки, выбери **Install Add-on From File** и укажи скачанный файл. [FireFox_signed.xpi для v1.0.5.1](https://github.com/ashleygraveslover/ExamPasser/releases/download/v1.0.5.1/FireFox_signed.xpi)
 
 ## Управление
 
-Стандартные клавиши зависят от браузера:
+| Действие | Клавиша по умолчанию |
+| --- | --- |
+| Запуск анализа | `Z` |
+| Скрыть / показать ответы | `X` |
+| Прозрачнее | `C` |
+| Менее прозрачно | `V` |
+| Удаление | `M` |
 
-| Браузер | Анализ | Удаление |
-| --- | --- | --- |
-| Chrome | `Alt+X` | `Alt+M` |
-| Opera / Opera GX | `Alt+Q` | `Alt+Shift+K` |
-| Firefox / Zen | `Alt+Q` | `Alt+Shift+K` |
-
-Сочетания клавиш могут конфликтовать с браузером или сайтами. В Chrome и Opera нажми **Перейти в настройки** в окне ExamPasser, чтобы открыть страницу сочетаний клавиш браузера. В Firefox и Zen открой `about:addons` → меню шестерёнки → **Управление сочетаниями клавиш**.
+В разделе **Управление** нажми на поле и введи новое сочетание, чтобы сохранить его. Кнопка **×** очищает поле, а **Сбросить по умолчанию** восстанавливает все пять сочетаний. Горячие клавиши работают, когда в фокусе поддерживаемая вкладка или окно расширения. Сочетание для удаления срабатывает при установленном флажке **Включить самоудаление**.
 
 - Ручной режим запускает анализ по горячей клавише.
 - Автоматический режим запускает анализ через выбранный интервал.
@@ -79,10 +79,11 @@ ExamPasser делает скриншот текущей вкладки вруч�
 - `manifest.firefox.json` — manifest для Firefox/Zen Browser.
 - `background.js` — фоновая логика, скриншоты, расписание и запросы к Gemini.
 - `content.js` — изолированный оверлей ответа.
+- `hotkeys.js` — общие для окна расширения и скрипта страницы настройки и обработка горячих клавиш.
 - `popup.html` — интерфейс настроек.
 - `popup.js` — логика настроек, локализация и сохранение данных.
 - `icon.svg` и `icon-*.png` — иконки расширения.
-- `FireFox_signed.xpi` — подписанный пакет Firefox для быстрой установки, когда он доступен для этой версии.
+- `FireFox_signed.xpi` — подписанный пакет Firefox версии `1.0.5.1`.
 
 ## История изменений
 

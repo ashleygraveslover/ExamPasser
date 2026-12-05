@@ -6,17 +6,17 @@ const TRANSLATIONS = {
   uk: {
     systemInstructionMode: "Режим системної інструкції",
     systemInstructionStandard: "Стандарт",
-    tagline: "Найшвидші відповіді — чесно!!!)", connection: "Підключення", apiKey: "Gemini API Key", hideApiKey: "Сховати API ключ", apiHelpTitle: "Як отримати API-ключ?", apiHelpStep1: "Увійдіть у Google-акаунт.", apiHelpStep2: "Відкрийте Google AI Studio та розділ API keys.", apiHelpStep3: "Натисніть Create API key і скопіюйте ключ.", apiHelpStep4: "Вставте ключ сюди; він збережеться автоматично.", apiHelpOpen: "Відкрити Google AI Studio", apiHelpWarning: "Не передавайте API-ключ іншим і не публікуйте його в інтернеті.", systemInstruction: "Системна інструкція", automation: "Автоматизація", workMode: "Режим роботи", manualShort: "Ручний", automaticShort: "Автоматичний", manualMode: "Ручний — за гарячою клавішею", automaticMode: "Автоматичний — за інтервалом", interval: "Інтервал скриншота, секунд", response: "Відповідь", opacity: "Прозорість тексту", controls: "Керування", shortcut: "Гаряча клавіша", shortcutPlaceholder: "Ctrl+Shift+Q", shortcutHelp: "Ручне введення. Приклади: Ctrl+Shift+Q, Alt+Shift+A, Ctrl+Alt+P або F2.", applyShortcut: "Застосувати гарячу клавішу", save: "Зберегти налаштування", shortcutSettings: "Перейти до налаштувань", saved: "Збережено", saveError: "Помилка збереження", shortcutHint: "Натисніть Ctrl/Alt + клавішу", shortcutFormat: "Формат: Ctrl+Shift+Q або F2", shortcutApplied: "Гарячу клавішу встановлено", shortcutFallback: "Відкрийте about:addons → Керування сполученнями клавіш", loadError: "Не вдалося завантажити налаштування", notAssigned: "Не призначена"
+    tagline: "Найшвидші відповіді — чесно!!!)", connection: "Підключення", apiKey: "Gemini API Key", hideApiKey: "Сховати API ключ", apiHelpTitle: "Як отримати API-ключ?", apiHelpStep1: "Увійдіть у Google-акаунт.", apiHelpStep2: "Відкрийте Google AI Studio та розділ API keys.", apiHelpStep3: "Натисніть Create API key і скопіюйте ключ.", apiHelpStep4: "Вставте ключ сюди; він збережеться автоматично.", apiHelpOpen: "Відкрити Google AI Studio", apiHelpWarning: "Не передавайте API-ключ іншим і не публікуйте його в інтернеті.", systemInstruction: "Системна інструкція", automation: "Автоматизація", workMode: "Режим роботи", manualShort: "Ручний", automaticShort: "Автоматичний", manualMode: "Ручний — за гарячою клавішею", automaticMode: "Автоматичний — за інтервалом", interval: "Інтервал скриншота, секунд", response: "Відповідь", opacity: "Прозорість тексту", controls: "Керування", save: "Зберегти налаштування", saved: "Збережено", saveError: "Помилка збереження", loadError: "Не вдалося завантажити налаштування"
   },
   ru: {
     systemInstructionMode: "Режим системной инструкции",
     systemInstructionStandard: "Стандарт",
-    tagline: "Самые быстрые ответы — честно!!!)", connection: "Подключение", apiKey: "Gemini API Key", hideApiKey: "Скрыть API ключ", apiHelpTitle: "Как получить API-ключ?", apiHelpStep1: "Войдите в Google-аккаунт.", apiHelpStep2: "Откройте Google AI Studio и раздел API keys.", apiHelpStep3: "Нажмите Create API key и скопируйте ключ.", apiHelpStep4: "Вставьте ключ сюда; он сохранится автоматически.", apiHelpOpen: "Открыть Google AI Studio", apiHelpWarning: "Не передавайте API-ключ другим и не публикуйте его в интернете.", systemInstruction: "Системная инструкция", automation: "Автоматизация", workMode: "Режим работы", manualShort: "Ручной", automaticShort: "Автоматический", manualMode: "Ручной — по горячей клавише", automaticMode: "Автоматический — по интервалу", interval: "Интервал скриншота, секунд", response: "Ответ", opacity: "Прозрачность текста", controls: "Управление", shortcut: "Горячая клавиша", shortcutPlaceholder: "Ctrl+Shift+Q", shortcutHelp: "Ручной ввод. Примеры: Ctrl+Shift+Q, Alt+Shift+A, Ctrl+Alt+P или F2.", applyShortcut: "Применить горячую клавишу", save: "Сохранить настройки", shortcutSettings: "Перейти в настройки", saved: "Сохранено", saveError: "Ошибка сохранения", shortcutHint: "Нажмите Ctrl/Alt + клавишу", shortcutFormat: "Формат: Ctrl+Shift+Q или F2", shortcutApplied: "Горячую клавішу встановлено", shortcutFallback: "Откройте about:addons → Управление сочетаниями клавиш", loadError: "Не удалось загрузить настройки", notAssigned: "Не назначена"
+    tagline: "Самые быстрые ответы — честно!!!)", connection: "Подключение", apiKey: "Gemini API Key", hideApiKey: "Скрыть API ключ", apiHelpTitle: "Как получить API-ключ?", apiHelpStep1: "Войдите в Google-аккаунт.", apiHelpStep2: "Откройте Google AI Studio и раздел API keys.", apiHelpStep3: "Нажмите Create API key и скопируйте ключ.", apiHelpStep4: "Вставьте ключ сюда; он сохранится автоматически.", apiHelpOpen: "Открыть Google AI Studio", apiHelpWarning: "Не передавайте API-ключ другим и не публикуйте его в интернете.", systemInstruction: "Системная инструкция", automation: "Автоматизация", workMode: "Режим работы", manualShort: "Ручной", automaticShort: "Автоматический", manualMode: "Ручной — по горячей клавише", automaticMode: "Автоматический — по интервалу", interval: "Интервал скриншота, секунд", response: "Ответ", opacity: "Прозрачность текста", controls: "Управление", save: "Сохранить настройки", saved: "Сохранено", saveError: "Ошибка сохранения", loadError: "Не удалось загрузить настройки"
   },
   en: {
     systemInstructionMode: "System instruction mode",
     systemInstructionStandard: "Standard",
-    tagline: "The fastest answers — honestly!!!)", connection: "Connection", apiKey: "Gemini API Key", hideApiKey: "Hide API key", apiHelpTitle: "How to get an API key?", apiHelpStep1: "Sign in to your Google account.", apiHelpStep2: "Open Google AI Studio and the API keys section.", apiHelpStep3: "Click Create API key and copy the key.", apiHelpStep4: "Paste the key here; it will be saved automatically.", apiHelpOpen: "Open Google AI Studio", apiHelpWarning: "Do not share your API key or publish it online.", systemInstruction: "System instruction", automation: "Automation", workMode: "Working mode", manualShort: "Manual", automaticShort: "Automatic", manualMode: "Manual — with a shortcut", automaticMode: "Automatic — by interval", interval: "Screenshot interval, seconds", response: "Response", opacity: "Text opacity", controls: "Controls", shortcut: "Keyboard shortcut", shortcutPlaceholder: "Ctrl+Shift+Q", shortcutHelp: "Manual input. Examples: Ctrl+Shift+Q, Alt+Shift+A, Ctrl+Alt+P or F2.", applyShortcut: "Apply keyboard shortcut", save: "Save settings", shortcutSettings: "Open settings", saved: "Saved", saveError: "Save error", shortcutHint: "Press Ctrl/Alt + a key", shortcutFormat: "Format: Ctrl+Shift+Q or F2", shortcutApplied: "Keyboard shortcut applied", shortcutFallback: "Open about:addons → Manage Extension Shortcuts", loadError: "Could not load settings", notAssigned: "Not assigned"
+    tagline: "The fastest answers — honestly!!!)", connection: "Connection", apiKey: "Gemini API Key", hideApiKey: "Hide API key", apiHelpTitle: "How to get an API key?", apiHelpStep1: "Sign in to your Google account.", apiHelpStep2: "Open Google AI Studio and the API keys section.", apiHelpStep3: "Click Create API key and copy the key.", apiHelpStep4: "Paste the key here; it will be saved automatically.", apiHelpOpen: "Open Google AI Studio", apiHelpWarning: "Do not share your API key or publish it online.", systemInstruction: "System instruction", automation: "Automation", workMode: "Working mode", manualShort: "Manual", automaticShort: "Automatic", manualMode: "Manual — with a shortcut", automaticMode: "Automatic — by interval", interval: "Screenshot interval, seconds", response: "Response", opacity: "Text opacity", controls: "Controls", save: "Save settings", saved: "Saved", saveError: "Save error", loadError: "Could not load settings"
   }
 };
 Object.assign(TRANSLATIONS.uk, { apiHelpTitle: "Де отримати API-ключ?" });
@@ -37,12 +37,15 @@ Object.assign(TRANSLATIONS.en, { precisionMode: "Analysis accuracy", fastPrecisi
 Object.assign(TRANSLATIONS.uk, { winterVibe: "Режим зимового вайбу" });
 Object.assign(TRANSLATIONS.ru, { winterVibe: "Режим зимнего вайба" });
 Object.assign(TRANSLATIONS.en, { winterVibe: "Winter vibe mode" });
+Object.assign(TRANSLATIONS.uk, { hideAnswers: "Приховати відповіді", hotkeyToggleAnswers: "Приховати / показати", hotkeyOpacityDown: "Прозоріше", hotkeyOpacityUp: "Менш прозоро", pressHotkey: "Натисніть клавіші...", hotkeyDisabled: "Вимкнено", hotkeyClear: "Очистити", hotkeyConflict: "Цю комбінацію вже призначено іншій дії.", resetHotkeys: "Скинути за замовчуванням" });
+Object.assign(TRANSLATIONS.ru, { hideAnswers: "Скрыть ответы", hotkeyToggleAnswers: "Скрыть / показать", hotkeyOpacityDown: "Прозрачнее", hotkeyOpacityUp: "Менее прозрачно", pressHotkey: "Нажмите комбинацию...", hotkeyDisabled: "Отключено", hotkeyClear: "Очистить", hotkeyConflict: "Эта комбинация уже назначена другому действию.", resetHotkeys: "Сбросить по умолчанию" });
+Object.assign(TRANSLATIONS.en, { hideAnswers: "Hide answers", hotkeyToggleAnswers: "Hide / show", hotkeyOpacityDown: "More transparent", hotkeyOpacityUp: "Less transparent", pressHotkey: "Press keys...", hotkeyDisabled: "Disabled", hotkeyClear: "Clear", hotkeyConflict: "This shortcut is already assigned to another action.", resetHotkeys: "Reset to defaults" });
 Object.assign(TRANSLATIONS.uk, { apiKeyPlaceholder: "Тут введіть ваш API-ключ..." });
 Object.assign(TRANSLATIONS.ru, { apiKeyPlaceholder: "Введите здесь ваш API-ключ..." });
 Object.assign(TRANSLATIONS.en, { apiKeyPlaceholder: "Enter your API key here..." });
-Object.assign(TRANSLATIONS.uk, { selfUninstallEnabled: "Увімкнути самовидалення", selfUninstallShortcut: "Гаряча клавіша видалення", selfUninstallPlaceholder: "Alt+Shift+K", selfUninstallHelp: "Після натискання розширення видалиться без підтвердження.", applyUninstallShortcut: "Застосувати клавішу видалення" });
-Object.assign(TRANSLATIONS.ru, { selfUninstallEnabled: "Включить самоудаление", selfUninstallShortcut: "Горячая клавиша удаления", selfUninstallPlaceholder: "Alt+Shift+K", selfUninstallHelp: "После нажатия расширение удалится без подтверждения.", applyUninstallShortcut: "Применить клавишу удаления" });
-Object.assign(TRANSLATIONS.en, { selfUninstallEnabled: "Enable self-uninstall", selfUninstallShortcut: "Uninstall shortcut", selfUninstallPlaceholder: "Alt+Shift+K", selfUninstallHelp: "Pressing it will uninstall the extension without confirmation.", applyUninstallShortcut: "Apply uninstall shortcut" });
+Object.assign(TRANSLATIONS.uk, { selfUninstallEnabled: "Увімкнути самовидалення", selfUninstallShortcut: "Гаряча клавіша видалення", selfUninstallHelp: "Після натискання розширення видалиться без підтвердження." });
+Object.assign(TRANSLATIONS.ru, { selfUninstallEnabled: "Включить самоудаление", selfUninstallShortcut: "Горячая клавиша удаления", selfUninstallHelp: "После нажатия расширение удалится без подтверждения." });
+Object.assign(TRANSLATIONS.en, { selfUninstallEnabled: "Enable self-uninstall", selfUninstallShortcut: "Uninstall shortcut", selfUninstallHelp: "Pressing it will uninstall the extension without confirmation." });
 Object.assign(TRANSLATIONS.uk, { restoreDefaultInstruction: "Вставити початкову інструкцію", hideInstruction: "Сховати інструкцію", showInstruction: "Показати інструкцію" });
 Object.assign(TRANSLATIONS.ru, { restoreDefaultInstruction: "Вставить исходную инструкцию", hideInstruction: "Скрыть инструкцию", showInstruction: "Показать инструкцию" });
 Object.assign(TRANSLATIONS.en, { restoreDefaultInstruction: "Insert default instruction", hideInstruction: "Hide instruction", showInstruction: "Show instruction" });
@@ -58,12 +61,9 @@ Object.assign(TRANSLATIONS.en, { captureArea: "Screenshot area", fullViewport: "
 Object.assign(TRANSLATIONS.uk, { answerPosition: "Місце відповіді", bottomRight: "Правий нижній кут", bottomLeft: "Лівий нижній кут" });
 Object.assign(TRANSLATIONS.ru, { answerPosition: "Место ответа", bottomRight: "Правый нижний угол", bottomLeft: "Левый нижний угол" });
 Object.assign(TRANSLATIONS.en, { answerPosition: "Answer position", bottomRight: "Bottom-right corner", bottomLeft: "Bottom-left corner" });
-Object.assign(TRANSLATIONS.uk, { analyzeShortcut: "Запуск аналізу", shortcutSettingsFallback: "Відкрийте {url} в адресному рядку браузера." });
-Object.assign(TRANSLATIONS.ru, { analyzeShortcut: "Запуск анализа", shortcutSettingsFallback: "Открой {url} в адресной строке браузера." });
-Object.assign(TRANSLATIONS.en, { analyzeShortcut: "Run analysis", shortcutSettingsFallback: "Open {url} in your browser’s address bar." });
-Object.assign(TRANSLATIONS.uk, { shortcutUnsupportedGecko: "Firefox і Zen не дозволяють розширенню змінювати клавіші. Змініть її вручну: about:addons → ⚙ → Керування сполученнями клавіш.", shortcutUnsupportedChromium: "Цей браузер не підтримує програмну зміну клавіш. Змініть її на сторінці chrome://extensions/shortcuts.", shortcutInvalid: "Браузер відхилив цю комбінацію. Спробуйте іншу.", shortcutReloadNeeded: "Розширення не відповідає. Перезавантажте його на сторінці керування розширеннями і спробуйте ще раз.", shortcutCopied: "Комбінацію скопійовано — вставте її в налаштуваннях браузера." });
-Object.assign(TRANSLATIONS.ru, { shortcutUnsupportedGecko: "Firefox и Zen не позволяют расширению менять клавиши. Смени её вручную: about:addons → ⚙ → Управление сочетаниями клавиш.", shortcutUnsupportedChromium: "Этот браузер не поддерживает программную смену клавиш. Смени её на странице chrome://extensions/shortcuts.", shortcutInvalid: "Браузер отклонил эту комбинацию. Попробуй другую.", shortcutReloadNeeded: "Расширение не отвечает. Перезагрузи его на странице управления расширениями и попробуй снова.", shortcutCopied: "Комбинация скопирована — вставь её в настройках браузера." });
-Object.assign(TRANSLATIONS.en, { shortcutUnsupportedGecko: "Firefox and Zen do not let an extension change its shortcuts. Change it manually: about:addons → ⚙ → Manage Extension Shortcuts.", shortcutUnsupportedChromium: "This browser does not support programmatic shortcut changes. Change it at chrome://extensions/shortcuts.", shortcutInvalid: "The browser rejected this combination. Try another one.", shortcutReloadNeeded: "The extension is not responding. Reload it on the extension management page and try again.", shortcutCopied: "Combination copied — paste it into the browser settings." });
+Object.assign(TRANSLATIONS.uk, { analyzeShortcut: "Запуск аналізу" });
+Object.assign(TRANSLATIONS.ru, { analyzeShortcut: "Запуск анализа" });
+Object.assign(TRANSLATIONS.en, { analyzeShortcut: "Run analysis" });
 const apiKeyInput = document.getElementById("api-key");
 const hideApiKeyInput = document.getElementById("hide-api-key");
 const apiHelpToggle = document.getElementById("api-help-toggle");
@@ -104,12 +104,7 @@ const rareEasterEggByLanguage = {
 const answerPositionInput = document.getElementById("answer-position");
 const answerPositionSwitch = document.getElementById("answer-position-switch");
 const positionButtons = [...document.querySelectorAll(".position-button")];
-const shortcutInput = document.getElementById("shortcut");
-const applyShortcutButton = document.getElementById("apply-shortcut");
-const shortcutNote = document.getElementById("shortcut-note");
 const selfUninstallEnabledInput = document.getElementById("self-uninstall-enabled");
-const uninstallShortcutInput = document.getElementById("uninstall-shortcut");
-const applyUninstallShortcutButton = document.getElementById("apply-uninstall-shortcut");
 const languageInput = document.getElementById("language");
 const languageToggle = document.getElementById("language-toggle");
 const languageMenu = document.getElementById("language-menu");
@@ -117,14 +112,28 @@ const languageOptions = [...document.querySelectorAll(".language-option")];
 const status = document.getElementById("status");
 const systemInstructionLabel = document.getElementById("system-instruction-label");
 const toggleInstructionButton = document.getElementById("toggle-instruction");
+const answersHiddenInput = document.getElementById("answers-hidden");
+const hotkeyRecorders = [...document.querySelectorAll("[data-hotkey-action]")];
+const hotkeyClearButtons = [...document.querySelectorAll("[data-hotkey-clear]")];
+const resetHotkeysButton = document.getElementById("reset-hotkeys");
 const winterVibeInput = document.getElementById("winter-vibe");
 const snowLayer = document.getElementById("snow-layer");
-const commandsApi = globalThis.browser?.commands ?? globalThis.chrome?.commands;
-const supportsProgrammaticShortcuts = typeof commandsApi?.update === "function";
-const shortcutSettingsUrl = getBrowserShortcutSettingsUrl();
-const browserShortcutValues = [...document.querySelectorAll("[data-shortcut-command]")];
-let browserShortcutAssignments;
-let isCapturingShortcut = false;
+const hotkeySettings = globalThis.examPasserHotkeys;
+const hotkeyHandlers = {
+  toggleAnswers() {
+    answersHiddenInput.checked = !answersHiddenInput.checked;
+    void chrome.storage.local.set({ answersHidden: answersHiddenInput.checked }).catch(reportSaveError);
+  },
+  changeOpacity(amount) {
+    const next = Math.round(normalizeOpacity(normalizeOpacity(opacityInput.value) + amount) * 100) / 100;
+    opacityInput.value = String(next);
+    opacityValue.textContent = next.toFixed(2);
+    updateOpacitySliderStyle();
+    void chrome.storage.local.set({ opacity: next }).catch(reportSaveError);
+  }
+};
+let hotkeys = null;
+let recordingHotkeyAction = null;
 let instructionCollapsed = false;
 let instructionMode = "other";
 let moodleInstruction = "";
@@ -144,26 +153,26 @@ let settingsSaveTimer = 0;
 let answerPreviewTabRequest = null;
 let answerPreviewTabId = null;
 
-if (shortcutSettingsUrl) {
-  document.getElementById("shortcut-editor").hidden = true;
-  document.getElementById("browser-shortcuts").hidden = false;
-  applyUninstallShortcutButton.hidden = true;
-  document.getElementById("open-shortcut-settings").addEventListener("click", async () => {
-    try {
-      await chrome.tabs.create({ url: shortcutSettingsUrl });
-    } catch {
-      status.textContent = t("shortcutSettingsFallback").replace("{url}", shortcutSettingsUrl);
-    }
-  });
-}
-
 applyLanguage(DEFAULT_LANGUAGE);
 void loadSettings();
-void loadShortcut().then(() => renderShortcutNote());
+void hotkeySettings.watchBindings((bindings) => {
+  hotkeys = bindings;
+  renderHotkeys();
+}).catch(() => { status.textContent = t("loadError"); });
 void loadRequestUsage();
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName === "local" && (changes.dailyRequestCount || changes.dailyRequestDate)) void loadRequestUsage();
+  if (areaName !== "local") return;
+  if (changes.dailyRequestCount || changes.dailyRequestDate) void loadRequestUsage();
+  if (changes.answersHidden) answersHiddenInput.checked = changes.answersHidden.newValue === true;
+  if (changes.opacity) {
+    opacityInput.value = String(normalizeOpacity(changes.opacity.newValue));
+    opacityValue.textContent = Number(opacityInput.value).toFixed(2);
+    updateOpacitySliderStyle();
+  }
+  if (changes.selfUninstallEnabled) {
+    selfUninstallEnabledInput.checked = changes.selfUninstallEnabled.newValue !== false;
+  }
 });
 
 languageInput.addEventListener("change", async () => {
@@ -295,6 +304,51 @@ winterVibeInput.addEventListener("change", () => {
   renderSnow();
   void chrome.storage.local.set({ winterVibe: winterVibeInput.checked });
 });
+answersHiddenInput.addEventListener("change", () => {
+  void chrome.storage.local.set({ answersHidden: answersHiddenInput.checked });
+});
+selfUninstallEnabledInput.addEventListener("change", () => {
+  void chrome.storage.local.set({ selfUninstallEnabled: selfUninstallEnabledInput.checked }).catch(reportSaveError);
+});
+hotkeyRecorders.forEach((button) => {
+  button.addEventListener("click", () => {
+    const action = button.dataset.hotkeyAction;
+    setRecordingHotkey(recordingHotkeyAction === action ? null : action);
+  });
+});
+hotkeyClearButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    void saveHotkeys({ [button.dataset.hotkeyClear]: "" });
+  });
+});
+resetHotkeysButton.addEventListener("click", async () => {
+  if (await saveHotkeys(hotkeySettings.defaults)) showButtonSuccess(resetHotkeysButton);
+});
+document.addEventListener("click", (event) => {
+  if (recordingHotkeyAction && !event.target.closest(".hotkey-control")) setRecordingHotkey(null);
+});
+document.addEventListener("keydown", (event) => {
+  if (!recordingHotkeyAction) {
+    hotkeySettings.handleKeydown(event, hotkeys, hotkeyHandlers, selfUninstallEnabledInput.checked);
+    return;
+  }
+  if (!event.isTrusted) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (event.repeat) return;
+  if (event.key === "Escape") {
+    setRecordingHotkey(null);
+    return;
+  }
+  const combination = hotkeySettings.getKeyCombination(event);
+  if (!combination) return;
+  const binding = combination === "Backspace" || combination === "Delete" ? "" : combination;
+  if (binding && Object.entries(hotkeys).some(([action, value]) => action !== recordingHotkeyAction && value === binding)) {
+    status.textContent = t("hotkeyConflict");
+    return;
+  }
+  void saveHotkeys({ [recordingHotkeyAction]: binding });
+}, true);
 captureModeInput.addEventListener("change", () => { updateCaptureModeState(); scheduleSettingsSave(); });
 modeButtons.forEach((button) => button.addEventListener("click", () => {
   captureModeInput.value = button.dataset.mode;
@@ -310,7 +364,7 @@ positionButtons.forEach((button) => button.addEventListener("click", () => {
 
 async function persistSettings() {
   try {
-    await chrome.storage.local.set({ apiKey: apiKeyInput.value.trim(), apiKeyHidden: hideApiKeyInput.checked, language: languageInput.value === "en" ? "en" : languageInput.value === "ru" ? "ru" : DEFAULT_LANGUAGE, systemInstructionCollapsed: instructionCollapsed, captureScope: captureScopeInput.value === "test" ? "test" : "full", captureMode: captureModeInput.value === "automatic" ? "automatic" : "manual", captureIntervalSeconds: normalizeInterval(captureIntervalInput.value), modelMode: "fast", precisionMode: "precision", opacity: normalizeOpacity(opacityInput.value), answerPosition: answerPositionInput.value === "bottom-left" ? "bottom-left" : "bottom-right", winterVibe: winterVibeInput.checked, selfUninstallEnabled: selfUninstallEnabledInput.checked });
+    await chrome.storage.local.set({ apiKey: apiKeyInput.value.trim(), apiKeyHidden: hideApiKeyInput.checked, language: languageInput.value === "en" ? "en" : languageInput.value === "ru" ? "ru" : DEFAULT_LANGUAGE, systemInstructionCollapsed: instructionCollapsed, captureScope: captureScopeInput.value === "test" ? "test" : "full", captureMode: captureModeInput.value === "automatic" ? "automatic" : "manual", captureIntervalSeconds: normalizeInterval(captureIntervalInput.value), modelMode: "fast", precisionMode: "precision", opacity: normalizeOpacity(opacityInput.value), answerPosition: answerPositionInput.value === "bottom-left" ? "bottom-left" : "bottom-right", winterVibe: winterVibeInput.checked });
   } catch { status.textContent = t("saveError"); }
 }
 function scheduleSettingsSave() {
@@ -318,98 +372,9 @@ function scheduleSettingsSave() {
   settingsSaveTimer = setTimeout(() => void persistSettings(), 250);
 }
 
-applyShortcutButton.addEventListener("click", () => void applyShortcut(shortcutInput.value));
-applyUninstallShortcutButton.addEventListener("click", () => void applyShortcut(uninstallShortcutInput.value, "uninstall-extension", applyUninstallShortcutButton));
-selfUninstallEnabledInput.addEventListener("change", scheduleSettingsSave);
-shortcutInput.addEventListener("keydown", (event) => {
-  const capturedShortcut = getShortcutFromEvent(event);
-  if (capturedShortcut) { event.preventDefault(); shortcutInput.value = capturedShortcut; status.textContent = t("shortcutHint"); return; }
-  if (event.key === "Enter") { event.preventDefault(); void applyShortcut(shortcutInput.value); }
-});
-shortcutInput.addEventListener("focus", () => { isCapturingShortcut = true; status.textContent = t("shortcutHint"); });
-shortcutInput.addEventListener("blur", () => { isCapturingShortcut = false; });
-uninstallShortcutInput.addEventListener("keydown", (event) => {
-  const capturedShortcut = getShortcutFromEvent(event);
-  if (capturedShortcut) { event.preventDefault(); uninstallShortcutInput.value = capturedShortcut; status.textContent = t("shortcutHint"); return; }
-  if (event.key === "Enter") { event.preventDefault(); void applyShortcut(uninstallShortcutInput.value, "uninstall-extension", applyUninstallShortcutButton); }
-});
-document.addEventListener("keydown", (event) => {
-  if (!isCapturingShortcut) return;
-  const capturedShortcut = getShortcutFromEvent(event);
-  if (!capturedShortcut) return;
-  event.preventDefault(); event.stopPropagation(); shortcutInput.value = capturedShortcut; status.textContent = t("shortcutHint");
-}, true);
-
-async function applyShortcut(value, commandName = "analyze-screen", button = applyShortcutButton) {
-  const shortcut = normalizeShortcut(value);
-  if (!shortcut) { status.textContent = t("shortcutFormat"); return; }
-  const targetInput = commandName === "uninstall-extension" ? uninstallShortcutInput : shortcutInput;
-  if (!supportsProgrammaticShortcuts) {
-    await showManualShortcutRoute(shortcut, targetInput);
-    return;
-  }
-  try {
-    const result = await chrome.runtime.sendMessage({ type: "update-shortcut", commandName, shortcut });
-    if (result?.code === "shortcut-unsupported") { await showManualShortcutRoute(shortcut, targetInput); return; }
-    if (!result?.ok) throw new Error(result?.error || t("shortcutFormat"));
-    targetInput.value = shortcut; renderShortcutNote(); showButtonSuccess(button); status.textContent = t("shortcutApplied");
-  } catch (error) {
-    console.error("ExamPasser shortcut update failed:", error);
-    status.textContent = describeShortcutError(error);
-  }
-}
-
-function describeShortcutError(error) {
-  const message = String(error?.message ?? "");
-  if (/establish connection|receiving end|message port closed/i.test(message)) return t("shortcutReloadNeeded");
-  if (/invalid|not a valid|already in use|duplicate|conflict/i.test(message)) return t("shortcutInvalid");
-  return message || t("shortcutFormat");
-}
-
-async function showManualShortcutRoute(shortcut, targetInput) {
-  // The browser refuses programmatic updates, so keep the requested combination
-  // selected for copying and point the user to the native shortcut settings.
-  targetInput.value = shortcut;
-  targetInput.focus();
-  targetInput.select();
-  renderShortcutNote();
-  const instructions = shortcutUnsupportedMessage();
-  status.textContent = instructions;
-  try {
-    await navigator.clipboard.writeText(shortcut);
-    status.textContent = `${instructions} ${t("shortcutCopied")}`;
-  } catch {
-    // Copying is a convenience only; the instructions above are enough on their own.
-  }
-}
-
-function detectBrowserFamily() {
-  // Firefox and Zen expose the `browser` namespace (and getBrowserInfo) globally.
-  if (globalThis.browser?.runtime?.getBrowserInfo) return "gecko";
-  const userAgent = globalThis.navigator?.userAgent ?? "";
-  return /Firefox\/|Zen\//i.test(userAgent) ? "gecko" : "chromium";
-}
-
-function getBrowserShortcutSettingsUrl() {
-  if (supportsProgrammaticShortcuts || detectBrowserFamily() === "gecko") return "";
-  const userAgent = globalThis.navigator?.userAgent ?? "";
-  return /OPR\//i.test(userAgent) ? "opera://extensions/shortcuts" : "chrome://extensions/shortcuts";
-}
-
-function shortcutUnsupportedMessage() {
-  return t(detectBrowserFamily() === "gecko" ? "shortcutUnsupportedGecko" : "shortcutUnsupportedChromium");
-}
-
-function renderShortcutNote() {
-  if (!shortcutNote) return;
-  if (supportsProgrammaticShortcuts || shortcutSettingsUrl) { shortcutNote.hidden = true; shortcutNote.textContent = ""; return; }
-  shortcutNote.textContent = shortcutUnsupportedMessage();
-  shortcutNote.hidden = false;
-}
-
 async function loadSettings() {
   try {
-    const settings = await chrome.storage.local.get({ apiKey: "", apiKeyHidden: false, language: DEFAULT_LANGUAGE, systemInstruction: "", moodleSystemInstruction: "", systemInstructionMode: "other", systemInstructionCollapsed: false, captureScope: "full", captureMode: "manual", captureIntervalSeconds: 60, modelMode: "fast", precisionMode: "fast", opacity: DEFAULT_OPACITY, answerPosition: "bottom-right", winterVibe: true, selfUninstallEnabled: true });
+    const settings = await chrome.storage.local.get({ apiKey: "", apiKeyHidden: false, language: DEFAULT_LANGUAGE, systemInstruction: "", moodleSystemInstruction: "", systemInstructionMode: "other", systemInstructionCollapsed: false, captureScope: "full", captureMode: "manual", captureIntervalSeconds: 60, modelMode: "fast", precisionMode: "fast", opacity: DEFAULT_OPACITY, answerPosition: "bottom-right", answersHidden: false, winterVibe: true, selfUninstallEnabled: true });
     apiKeyInput.value = typeof settings.apiKey === "string" ? settings.apiKey : "";
     hideApiKeyInput.checked = settings.apiKeyHidden === true;
     apiKeyInput.type = hideApiKeyInput.checked ? "password" : "text";
@@ -425,6 +390,7 @@ async function loadSettings() {
     answerPositionInput.value = settings.answerPosition === "bottom-left" ? "bottom-left" : "bottom-right";
     updateAnswerPositionState();
     winterVibeInput.checked = settings.winterVibe !== false;
+    answersHiddenInput.checked = settings.answersHidden === true;
     selfUninstallEnabledInput.checked = settings.selfUninstallEnabled !== false;
     renderSnow();
     await loadInstructionSettings(settings);
@@ -466,33 +432,6 @@ function getPacificDateKey(date = new Date()) {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
-async function loadShortcut() {
-  try {
-    const commands = await commandsApi.getAll();
-    if (shortcutSettingsUrl) {
-      browserShortcutAssignments = commands;
-      renderBrowserShortcutAssignments();
-      return;
-    }
-    const command = commands.find(({ name }) => name === "analyze-screen");
-    const uninstallCommand = commands.find(({ name }) => name === "uninstall-extension");
-    // Unassigned commands stay empty so the localized placeholder shows the example.
-    shortcutInput.value = command?.shortcut || "";
-    uninstallShortcutInput.value = uninstallCommand?.shortcut || "";
-  } catch {
-    if (shortcutSettingsUrl) status.textContent = t("loadError");
-    else shortcutInput.value = "Alt+Q";
-  }
-}
-
-function renderBrowserShortcutAssignments() {
-  if (!browserShortcutAssignments) return;
-  for (const element of browserShortcutValues) {
-    const command = browserShortcutAssignments.find(({ name }) => name === element.dataset.shortcutCommand);
-    element.textContent = command?.shortcut || t("notAssigned");
-  }
-}
-
 function applyLanguage(language) {
   const selectedLanguage = TRANSLATIONS[language] ? language : DEFAULT_LANGUAGE;
   languageInput.value = selectedLanguage; document.documentElement.lang = selectedLanguage;
@@ -502,8 +441,7 @@ function applyLanguage(language) {
   document.querySelectorAll("[data-i18n-title]").forEach((element) => { const value = TRANSLATIONS[selectedLanguage][element.dataset.i18nTitle]; if (value) { element.title = value; element.setAttribute("aria-label", value); } });
   updateInstructionToggleText();
   updateCaptureScopePicker();
-  renderShortcutNote();
-  renderBrowserShortcutAssignments();
+  renderHotkeys();
   setRandomAnswerLetter();
 }
 
@@ -520,6 +458,48 @@ function updateLanguagePicker(language) {
 }
 
 function t(key) { const language = languageInput?.value === "en" ? "en" : languageInput?.value === "ru" ? "ru" : DEFAULT_LANGUAGE; return TRANSLATIONS[language][key] || TRANSLATIONS[DEFAULT_LANGUAGE][key] || key; }
+
+function setRecordingHotkey(action) {
+  recordingHotkeyAction = action;
+  if (status.textContent === t("hotkeyConflict")) status.textContent = "";
+  renderHotkeys();
+}
+
+function reportSaveError() {
+  status.textContent = t("saveError");
+}
+
+async function saveHotkeys(bindings) {
+  setRecordingHotkey(null);
+  try {
+    await hotkeySettings.saveBindings(bindings);
+    return true;
+  } catch {
+    reportSaveError();
+    return false;
+  }
+}
+
+function formatHotkeyDisplay(hotkeyString) {
+  if (!hotkeyString) return t("hotkeyDisabled");
+  return hotkeyString.split("+").join(" + ");
+}
+
+function renderHotkeys() {
+  for (const button of hotkeyRecorders) {
+    const action = button.dataset.hotkeyAction;
+    const isRecording = recordingHotkeyAction === action;
+    const value = hotkeys?.[action];
+    button.disabled = !hotkeys;
+    button.classList.toggle("recording", isRecording);
+    button.classList.toggle("empty", !isRecording && !value);
+    button.setAttribute("aria-pressed", String(isRecording));
+    button.textContent = isRecording ? t("pressHotkey") : hotkeys ? formatHotkeyDisplay(value) : "—";
+  }
+  for (const button of hotkeyClearButtons) button.disabled = !hotkeys;
+  resetHotkeysButton.disabled = !hotkeys;
+}
+
 function showButtonSuccess(button) {
   const previousTimer = buttonFeedbackTimers.get(button);
   if (previousTimer) clearTimeout(previousTimer);
@@ -614,27 +594,6 @@ function resizeInstructionInput() {
   instructionInput.style.height = `${instructionInput.scrollHeight}px`;
 }
 function normalizeInterval(value) { const number = Number(value); if (!Number.isFinite(number)) return 60; return Math.min(86400, Math.max(20, Math.round(number))); }
-
-function normalizeShortcut(value) {
-  const parts = String(value).split("+").map((part) => part.trim()).filter(Boolean); if (parts.length === 0 || parts.length > 3) return "";
-  const key = parts.at(-1).toUpperCase();
-  const modifiers = parts.slice(0, -1).map((part) => { const normalized = part.toLowerCase(); return normalized === "ctrl" ? "Ctrl" : normalized === "alt" ? "Alt" : normalized === "shift" ? "Shift" : ""; });
-  if (modifiers.some((modifier) => !modifier || modifiers.indexOf(modifier) !== modifiers.lastIndexOf(modifier))) return "";
-  const allowedKey = /^[A-Z0-9]$/.test(key) || /^(F[1-9]|F1[0-9]|Home|End|PageUp|PageDown|Space|Insert|Delete|Up|Down|Left|Right|Comma|Period)$/.test(key);
-  if (!allowedKey) return "";
-  if (modifiers.length === 0) return /^F(?:[1-9]|1[0-9])$/.test(key) ? key : "";
-  if (!modifiers.includes("Ctrl") && !modifiers.includes("Alt")) return "";
-  return [...modifiers, key].join("+");
-}
-
-function getShortcutFromEvent(event) {
-  const modifiers = []; if (event.ctrlKey) modifiers.push("Ctrl"); if (event.altKey) modifiers.push("Alt"); if (event.shiftKey) modifiers.push("Shift");
-  const keyMap = { " ": "Space", ",": "Comma", ".": "Period", ArrowUp: "Up", ArrowDown: "Down", ArrowLeft: "Left", ArrowRight: "Right" };
-  const key = keyMap[event.key] || (event.key.length === 1 ? event.key.toUpperCase() : event.key);
-  const isValidKey = /^[A-Z0-9]$/.test(key) || /^(F[1-9]|F1[0-9]|Home|End|PageUp|PageDown|Space|Insert|Delete|Up|Down|Left|Right|Comma|Period)$/.test(key);
-  if (!isValidKey || (!modifiers.includes("Ctrl") && !modifiers.includes("Alt"))) return "";
-  return [...modifiers, key].join("+");
-}
 
 function normalizeOpacity(value) { const number = Number(value); if (!Number.isFinite(number)) return DEFAULT_OPACITY; return Math.min(1, Math.max(0.1, Math.round(number / 0.05) * 0.05)); }
 
